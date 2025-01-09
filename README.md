@@ -11,7 +11,7 @@ N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du proje
 - Nollet Zakary
 - Godin Eliot
 - Deprez-Ponthieux Alex
-- Golliot Louiss
+- Golliot Louis
 
 # Sujet
 
