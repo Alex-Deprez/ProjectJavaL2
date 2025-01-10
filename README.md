@@ -63,7 +63,7 @@ Mise en commun des points de vues sur la conception des jeux et on a commenc√© √
 ### Objectifs pour la semaine
 - l'implementation des tuiles  (alex)
 - l'implementation des biomes (Zakary)
-- l'implementation des positions, direction (Louis)
+- l'implementation des positions, direction (Louis) (done a review)
 - l'implementation des ressources (Zakary)
 - l'implementation du Plateau (Eliot)
 
