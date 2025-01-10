@@ -58,7 +58,8 @@ Mise en commun des points de vues sur la conception des jeux et on a commencé �
 - Questionnement sur la gestion des tuiles. 
 - Pour les batiments , comment on les gere enum ou super classes ?  (super classes)
 - Gestion des ressources (enum)
-- Solution apporté : voir uml 
+- Solution apporté : voir uml
+
 ### Objectifs pour la semaine
 - l'implementation des tuiles  (alex)
 - l'implementation des biomes (Zakary)
