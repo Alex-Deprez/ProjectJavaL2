@@ -6,8 +6,8 @@ public class Position{
 
     // Constructeur :
     public Position(int x,int y){
-        this.x = x-1;
-        this.y = y-1;
+        this.x = x;
+        this.y = y;
     }
 
     /**
@@ -43,7 +43,7 @@ public class Position{
     }
 
     public String toString(){
-        return "x: "+this.getX()+1+" y: "+this.getY()+1;
+        return "x: "+this.getX()+" y: "+this.getY();
     }
 
 }
