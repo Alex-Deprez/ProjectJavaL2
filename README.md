@@ -49,13 +49,22 @@ Pour chaque semaine on y trouvera :
 - ce qui a été réalisé, les difficultés rencontrées et comment elles ont été surmontées (on attend du contenu, pas uniquement une phrase du type "tous les objectifs ont été atteints")
 - la liste des objectifs à réaliser d'ici à la prochaine séance encadrée
 
-## Semaine 1
+## Semaine 1 
 
 ### Ce qui a été réalisé
+Mise en commun des points de vues sur la conception des jeux et on a commencé à importé les modules déjà code sur des projets précédents (Othello) 
 
 ### Difficultés rencontrées
-
+- Questionnement sur la gestion des tuiles. 
+- Pour les batiments , comment on les gere enum ou super classes ?  (super classes)
+- Gestion des ressources (enum)
+- Solution apporté : voir uml 
 ### Objectifs pour la semaine
+- l'implementation des tuiles  (alex)
+- l'implementation des biomes (Zakary)
+- l'implementation des positions, direction (Louis)
+- l'implementation des ressources (Zakary)
+- l'implementation du Plateau (Eliot)
 
 ## Semaine 2
 
