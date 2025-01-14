@@ -21,5 +21,9 @@ public class TuileTest {
 		assertEquals(this.p1,this.t1.getPosition());
 		assertFalse(this.p1.equals(this.t2.getPosition()));
 	}
-
+	@Test
+	public void testGetBiomes() {
+		assertEquals(this.t1.getBiome(),Biomes.SEA);
+		assertEquals(this.t2.getBiome(),Biomes.FOREST);
+	}
 }
