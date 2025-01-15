@@ -3,16 +3,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TuileTest {
+public class CellTest {
 
-	private Tuile t1;
-	private Tuile t2;
+	private Cell t1;
+	private Cell t2;
 	private Position p1;
     
 	@BeforeEach
 	public void before() {
-		this.t1 = new Tuile(new Position(5,2));
-		this.t2 = new Tuile(new Position(6,2),Biomes.FOREST);
+		this.t1 = new Cell(new Position(5,2),Biome.SEA);
+		this.t2 = new Cell(new Position(6,2),Biome.FOREST);
 		this.p1 = new Position(5,2);
 	}
 
@@ -23,7 +23,7 @@ public class TuileTest {
 	}
 	@Test
 	public void testGetBiomes() {
-		assertEquals(this.t1.getBiome(),Biomes.SEA);
-		assertEquals(this.t2.getBiome(),Biomes.FOREST);
+		assertEquals(this.t1.getBiome(),Biome.SEA);
+		assertEquals(this.t2.getBiome(),Biome.FOREST);
 	}
 }
