@@ -11,8 +11,11 @@ public enum Biome {
     PASTURAGE("Pasturage",Resource.SHEEP/*,GOLD_YELLOW*/),
     AGR_FIELD("Agricultural Field",Resource.WHEAT/*,BRIGTH_GREEN*/),
     MOUNTAIN("Mountain",Resource.ORE/*,BROWN*/);
+	
+	private String name;
+	private Resource resource;
 
-
+	
 
     private Biome(String name, Resource resource/*, Color color*/){
         this.name = name;
