@@ -12,6 +12,7 @@ public enum Biome {
     AGR_FIELD("Agricultural Field",Resource.WHEAT/*,BRIGTH_GREEN*/),
     MOUNTAIN("Mountain",Resource.ORE/*,BROWN*/);
 	
+	// ATTRIBUTES
 	private String name;
 	private Resource resource;
 
