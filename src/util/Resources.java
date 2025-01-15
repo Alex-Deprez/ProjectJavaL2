@@ -1,9 +1,13 @@
+// define PACKAGE
 package util;
 
-public enum Resources {
-    WHEAT,
-    ORE,
+
+
+/** Resource class */
+public enum Resource {
+    NONE,
+    WOOD,
     SHEEP,
-    WOOD;
-    
+    WHEAT,
+    ORE;
 }

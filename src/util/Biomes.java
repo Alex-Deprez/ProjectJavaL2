@@ -1,22 +1,42 @@
+// define PACKAGE
 package util;
 
-public enum Biomes {
-    FOREST(Resources.WOOD),        
-    MOUNTAIN(Resources.ORE),          
-    PASTURE(Resources.SHEEP),      
-    FIELD(Resources.WHEAT), 
-    SEA(null);       
-      
-    private final Resources resource;
 
-    Biomes(Resources resource) {
+
+/** Biome class */
+public enum Biome {
+
+    SEA("Sea",Resource.NONE/*,BLUE*/),
+    FOREST("Forest",Resource.WOOD/*,GREEN*/),
+    PASTURAGE("Pasturage",Resource.SHEEP/*,GOLD_YELLOW*/),
+    AGR_FIELD("Agricultural Field",Resource.WHEAT/*,BRIGTH_GREEN*/),
+    MOUNTAIN("Mountain",Resource.ORE/*,BROWN*/);
+
+
+
+    private Biome(String name, Resource resource/*, Color color*/){
+        this.name = name;
         this.resource = resource;
-       
+        //this.color = color;
     }
 
-    public Resources getResource() {
-        return resource;
+
+
+    public String getName(){
+        return this.name;
     }
 
-    
+    public Resource getResource(){
+        return this.resource;
+    }
+
+    /*public Color getColor(){
+        return this.color;
+    }*/
+
+
+
+    public String toString(){
+        return this.getName() + "biome";
+    }
 }
