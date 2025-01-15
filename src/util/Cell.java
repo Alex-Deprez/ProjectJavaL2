@@ -3,24 +3,25 @@ package util;
 
 
 
-
-/* class description */
-public class Tuile {
-	private Position position;
-	//private Batiment batiment;
-	private Biomes biome;
+/* Cell class */
+public class Cell {
+	
+	// ATTRIBUTES
+    private Position position;
+	//private Building building;
+	private Biome biome;
     
-	public Tuile(Position pos) {
-		this.position = pos;  
-		this.biome = Biomes.SEA;  
+	public Cell(Position pos) {
+		this.position = pos;
+		this.biome = null;
    }
     
     /** description (parameterized)
      * @param type description
      * @param type description
      */
-	public Tuile(Position pos,Biomes biome) {
-   	this.position = pos;   
+	public Cell(Position pos,Biome biome) {
+		this.position = pos;
  		this.biome = biome;
 	}
 
@@ -30,24 +31,24 @@ public class Tuile {
      * @return description (no need if type is void)
      * @throws Exception
      */
-	public Biomes getBiome() {
+	public Biome getBiome() {
         return this.biome;
-   }
+    }
 	public Position getPosition() {
         return position;
-   }
+    }
 	public Boolean is_empty() {
         return !(this.biome == null);
-   }
-	/*public Batiment getBatiment() {
-        return this.batiment;
-   }
-	public void putBatiment(Batiment batiment) {
-   	this.batiment = batiment;
-   }*/
+    }
+	/*public Batiment getBuilding() {
+        return this.building;
+    }
+	public void putBatiment(Building building) {
+		this.building = building;
+    }*/
 	/*Nous n'avons pas encore discuter de l'implementation des exploitations. Donc je met la méthode en
 	todo*/	
-	public void upBat(){
+	public void upBuilding(){
 		//TODO
 	}
 }
