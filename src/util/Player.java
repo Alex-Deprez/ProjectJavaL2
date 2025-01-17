@@ -3,15 +3,15 @@ package util;
 public abstract class Player {
     
     private String name;
-    private Color color;
+    //private Color color;
     
     /** constructor (parameterized)
      * @param String name, player's name
      * @param Color color, player's color
      */
-    public Player(String name, Color color) {
+    public Player(String name/*, Color color*/) {
         this.name = name;
-        this.color = color;
+        //this.color = color;
     }
 
 
@@ -26,7 +26,7 @@ public abstract class Player {
     /** get player's color
      * @return player's color
      */
-    public Color getColor() {
+    /*public Color getColor() {
         return this.color;
-    }
+    }*/
 }
