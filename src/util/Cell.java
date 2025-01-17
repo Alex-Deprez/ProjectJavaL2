@@ -11,7 +11,9 @@ public class Cell {
 	private Biome biome;
 
 
-    
+    public Cell() {
+    	this(null);
+    }
     /** description (parameterized)
      * @param type description
      * @param type description
@@ -19,7 +21,6 @@ public class Cell {
 	public Cell(Biome biome) {
 		this.biome = biome;
 		this.building = null;
-
 	}
 
     /**
