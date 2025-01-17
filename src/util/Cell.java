@@ -48,7 +48,7 @@ public class Cell {
     	if(this.biome != null){
     		str += this.getBiome();
     		if(this.building != null){
-    			str += ", " + this.getBuilding()
+    			str += ", " + this.getBuilding();
     		}
     	}
     	return str;
