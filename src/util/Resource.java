@@ -1,9 +1,9 @@
 package util;
 
-public enum Resources {
+public enum Resource {
     WHEAT,
     ORE,
     SHEEP,
-    WOOD;
-    
+    WOOD,
+    NONE;
 }
