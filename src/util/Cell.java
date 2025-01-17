@@ -23,7 +23,7 @@ public class Cell {
 		this.biome = biome;
 		this.building = null;
 
-
+	}
     /**
      * description
      * @param name description

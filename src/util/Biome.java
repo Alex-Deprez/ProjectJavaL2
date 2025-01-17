@@ -18,7 +18,7 @@ public enum Biome {
 
 	
 
-    private Biome(String name, Resource resource/*, Color color*/){
+    Biome(String name, Resource resource/*, Color color*/){
         this.name = name;
         this.resource = resource;
         //this.color = color;
