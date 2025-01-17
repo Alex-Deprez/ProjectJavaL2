@@ -3,21 +3,26 @@ package util;
 
 
 
-
-/* class description */
+/* Cell class */
 public class Cell {
+	
+	// ATTRIBUTES
 	private Building building;
 	private Biome biome;
-
-
+    
+	public Cell() {
+		this.biome = null;
+   }
+    
     /** description (parameterized)
      * @param type description
      * @param type description
      */
+
 	public Cell(Biome biome) {
 		this.biome = biome;
 		this.building = null;
-	}
+
 
     /**
      * description
@@ -27,6 +32,7 @@ public class Cell {
      */
 	public Biome getBiome() {
         return this.biome;
+
    }
 	
 	public Boolean is_empty() {
@@ -38,8 +44,14 @@ public class Cell {
 	public void setBuilding(Building building) {
    	this.building = building;
    }
+	/*public Batiment getBuilding() {
+        return this.building;
+    }
+	public void putBatiment(Building building) {
+		this.building = building;
+    }*/
 	/*Nous n'avons pas encore discuter de l'implementation des exploitations. Donc je met la méthode en
-	todo*/
+	todo*/	
 	public void upBuilding(){
 		//TODO
 	}

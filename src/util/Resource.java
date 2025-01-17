@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 package util;
 
 public enum Resource {
@@ -7,3 +8,4 @@ public enum Resource {
     WOOD,
     NONE;
 }
+

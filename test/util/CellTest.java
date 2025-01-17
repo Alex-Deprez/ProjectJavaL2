@@ -19,8 +19,9 @@ public class CellTest {
 	public void TestGetBatiment() {
 		//TODO
 	}
+
 	@Test
-	public void testGetBiome() {
+	public void testGetBiomes() {
 		assertEquals(this.t1.getBiome(),Biome.SEA);
 		assertEquals(this.t2.getBiome(),Biome.FOREST);
 	}
