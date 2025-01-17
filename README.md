@@ -49,6 +49,9 @@ Pour chaque semaine on y trouvera :
 - ce qui a été réalisé, les difficultés rencontrées et comment elles ont été surmontées (on attend du contenu, pas uniquement une phrase du type "tous les objectifs ont été atteints")
 - la liste des objectifs à réaliser d'ici à la prochaine séance encadrée
 
+## UML
+[le diagramme UML](https://lucid.app/lucidchart/36c2de95-641b-4f96-a240-348c1bc9b026/edit?view_items=EY8HoqgV.m3v&invitationId=inv_259f2f97-9eee-4309-bf2f-817356e93e57)
+
 ## Semaine 1 
 
 ### Ce qui a été réalisé
@@ -63,17 +66,24 @@ Mise en commun des points de vues sur la conception des jeux et on a commencé �
 ### Objectifs pour la semaine
 - l'implementation des tuiles  (alex)
 - l'implementation des biomes (Zakary)
-- l'implementation des positions, direction (Louis) (done a review)
+- l'implementation des positions, direction (Louis) 
 - l'implementation des ressources (Zakary)
 - l'implementation du Plateau (Eliot)
 
 ## Semaine 2
 
 ### Ce qui a été réalisé
+Début du code de la génération de la map par Eliot et Alex, apres discussion de l'algorithmique ensemble.Pendant ce temps Louis et Zakary ont avancé sur la suite, c'est a dire commencer a modèliser les bâtiments.
 
 ### Difficultés rencontrées
+- comment on gere le cout de construction -> pas dans batiment mais dans la verification de si on peut poser un batiment lors du jeu 
+- comment on produit les ressources -> par le joueur dnas une liste de ce qu'il posséde comme tuiles
 
 ### Objectifs pour la semaine
+- implementation des bâtiments pour le jeu demeter
+- implementation des bâtiments pour le jeu ares 
+- finir la generation du Plateau
+- faire la classe joueur (commencer)
 
 ## Semaine 3
 
