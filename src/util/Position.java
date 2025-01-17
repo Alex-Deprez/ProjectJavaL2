@@ -1,45 +1,46 @@
-package util ; 
-public class Position{
-    // attribut de la classe :
+package util;
+
+public class Position {
+    
     private int x;
     private int y;
-
-    // Constructeur :
-    public Position(int x,int y){
+    
+    /** constructor (parameterized)
+     * @param int x, position's x coordinates (column in the game)
+     * @param int y, position's y coordinates (row in the game)
+     */
+    public Position(int x, int y) {
         this.x = x;
         this.y = y;
     }
 
-    /**
-     * retrun the value of abcices 
-     * @return absices
+
+
+    /** get the x coordinate
+     * @return the x coordinate
      */
-    public int getX(){
+    public int getX() {
         return this.x;
     }
 
-    /**
-     * retrun the value of ordonate 
-     * @return ordonate
+    /** get the y coordinate
+     * @return the y coordinate
      */
-    public int getY(){
+    public int getY() {
         return this.y;
     }
 
 
-    
-    /**
-     * return the equality on two object 
-     * @return if the position are similar than an other 
+
+    /** equals (proprietary)
+     * @return <true> if this.'coordinates' are the same as o.'coordinates', <false> otherwise
      */
-    public boolean equals(Object o ){
-        if(!(o instanceof Position)){
+    public boolean equals(Object o) {
+        if (!(o instanceof Position)){
             return false;
         }
         Position other = (Position) o;
-        boolean sameX = this.getX() == other.getX();
-        boolean sameY = this.getY() == other.getY();
-        return sameX && sameY;
+        return (this.x == other.x) && (this.y == other.y);
     }
 
     public String toString(){

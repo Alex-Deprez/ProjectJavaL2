@@ -1,21 +1,10 @@
-// define PACKAGE
 package util;
 
-
-// IMPORTS packages
-//import pack1.*;
-
-
-
-/** class description */
 public class Board {
     
-    // ATTRIBUTES
     private int xAxis;
     private int yAxis;
     private Cell[][] grid;
-    
-
 
     /** constructor (parameterized)
      * @param int xAxis, x axis size
@@ -26,6 +15,8 @@ public class Board {
         this.yAxis = yAxis;
         this.grid = new Cell[yAxis][xAxis];
     }
+
+
 
     public int getXAxis(){
         return this.xAxis;

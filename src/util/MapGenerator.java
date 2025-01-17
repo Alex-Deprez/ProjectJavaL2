@@ -7,7 +7,7 @@ public class MapGenerator {
 	private static final int SEA_FACTOR = 2/3;
 	private static final int BIOME_MIN = 2;
 
-	private static final Direction[] directions = {Direction.N, Direction.S, Direction.W, Direction.E}
+	private static final Direction[] directions = {Direction.N, Direction.S, Direction.W, Direction.E};
 	
     //private static final int CONSTANT = 8;    
 	
@@ -18,7 +18,7 @@ public class MapGenerator {
 	}
 
 	private boolean canPlaceCell(Position pos){
-		return 
+		return;
 	}
     
 	private Cell generateCell() {

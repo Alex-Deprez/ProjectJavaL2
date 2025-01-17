@@ -1,9 +1,5 @@
-// define PACKAGE
 package util;
 
-
-
-/** Biome class */
 public enum Biome {
 
     SEA("Sea",Resource.NONE/*,BLUE*/),
@@ -11,14 +7,11 @@ public enum Biome {
     PASTURAGE("Pasturage",Resource.SHEEP/*,GOLD_YELLOW*/),
     AGR_FIELD("Agricultural Field",Resource.WHEAT/*,BRIGTH_GREEN*/),
     MOUNTAIN("Mountain",Resource.ORE/*,BROWN*/);
-	
-	// ATTRIBUTES
-	private String name;
-	private Resource resource;
+    
+    private String name;
+    private Resource resource;
 
-	
-
-    Biome(String name, Resource resource/*, Color color*/){
+    private Biome(String name, Resource resource/*, Color color*/){
         this.name = name;
         this.resource = resource;
         //this.color = color;
@@ -44,4 +37,3 @@ public enum Biome {
         return this.getName() + "biome";
     }
 }
-
