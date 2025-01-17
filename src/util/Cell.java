@@ -8,7 +8,6 @@ public class Cell {
     public Cell() {
     	this(null);
     }
-
     /** description (parameterized)
      * @param type description
      * @param type description
@@ -23,12 +22,11 @@ public class Cell {
 	public Biome getBiome() {
         return this.biome;
     }
+	public void setBiome(Biome biome){
+		this.biome = biome;
+	}
     public Building getBuilding() {
         return this.building;
-    }
-
-    public void setBiome(Biome biome) {
-   		this.biome = biome;
     }
 
     public void setBuilding(Building building) {
@@ -48,7 +46,7 @@ public class Cell {
     	if(this.biome != null){
     		str += this.getBiome();
     		if(this.building != null){
-    			str += ", " + this.getBuilding()
+    			str += ", " + this.getBuilding();
     		}
     	}
     	return str;

@@ -47,7 +47,10 @@ public class Board {
      * @return whether or not it is empty
      */
     public boolean isEmpty(Position position) throws InvalidPositionException {
-        return this.getCellAt(position) == null;
+      if (! this.isInGrid(position)) {
+            throw new InvalidPositionException("Invalid position to put the cell");
+        }  
+		return this.getCellAt(position) == null;
     }
 
 
@@ -91,7 +94,13 @@ public class Board {
         for (int row = 0; row < this.yAxis; row++){
             chain += row;
             for (int col = 0; col < this.xAxis; col++){
-                chain += " " +  ((this.grid[row][col] != null)?(this.grid[row][col]):"·");
+                switch(this.grid[row][col].getBiome()){
+					 case SEA: chain += " " +"~"; break;
+					 case MOUNTAIN: chain += " " +"M";break;
+					 case PASTURAGE: chain += " " +"P";break;
+					 case FOREST: chain += " " +"#";break;
+					 case AGR_FIELD: chain += " " +"F";break;
+					 }
             }
             chain += "\n";
         }

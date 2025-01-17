@@ -12,11 +12,11 @@ public class Building{
 
 
 
-	public getHarvestRate(){
+	public int getHarvestRate(){
 		return this.harvestRate;	
 	}
 
-	public getPlayer(){
+	public Player getPlayer(){
 		return this.player;
 	}
 }

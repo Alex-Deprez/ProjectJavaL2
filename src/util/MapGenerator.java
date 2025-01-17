@@ -13,16 +13,19 @@ public class MapGenerator {
 	
 	public Board generateBoard(int nbPlayers, int xAxis, int yAxis) {
 		Board board = new Board(xAxis, yAxis);
-		int nb_fields = xAxis * yAxis;
-
+		int nbFields = xAxis * yAxis;
+		
+		
+		
+		return board;
 	}
 
 	private boolean canPlaceCell(Position pos){
-		return;
+		return true;
 	}
     
 	private Cell generateCell() {
-		
+		return null;
 	}
     
     
