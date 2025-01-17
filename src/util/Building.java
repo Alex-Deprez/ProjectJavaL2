@@ -8,16 +8,16 @@ public class Building{
 
 
 	
-	public Building(Player player,int rate){
+	public Building(int rate, Player player){
 		this.rate = rate;
 		this.player = player;
 	}
 
-	public getRate(){
+	public int getRate(){
 		return this.rate;	
 	}
 
-	public getPlayer(){
+	public Player getPlayer(){
 		return this.player;
 	}
 

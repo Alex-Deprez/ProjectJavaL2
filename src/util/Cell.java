@@ -10,7 +10,11 @@ public class Cell {
 	private Building building;
 	private Biome biome;
 
+	public Cell() {
+		this.biome = null;
+		this.building = null;
 
+	}	
     
     /** description (parameterized)
      * @param type description
@@ -31,6 +35,9 @@ public class Cell {
 	public Biome getBiome() {
         return this.biome;
     }
+	public void setBiome(Biome biome){
+		this.biome = biome;
+	}
     public Building getBuilding() {
         return this.building;
     }
