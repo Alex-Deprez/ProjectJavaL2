@@ -2,8 +2,8 @@ package util;
 
 public class Building{
 	
-	private Player player;
-	private int harvestRate;
+	protected Player player;
+	protected int harvestRate;
 	
 	public Building(Player player, int harvestRate){
 		this.harvestRate = harvestRate;
