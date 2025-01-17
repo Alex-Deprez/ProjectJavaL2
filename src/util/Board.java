@@ -47,9 +47,6 @@ public class Board {
      * @return whether or not it is empty
      */
     public boolean isEmpty(Position position) throws InvalidPositionException {
-      if (! this.isInGrid(position)) {
-            throw new InvalidPositionException("Invalid position to put the cell");
-        }  
 		return this.getCellAt(position) == null;
     }
 
