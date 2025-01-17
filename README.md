@@ -49,6 +49,9 @@ Pour chaque semaine on y trouvera :
 - ce qui a été réalisé, les difficultés rencontrées et comment elles ont été surmontées (on attend du contenu, pas uniquement une phrase du type "tous les objectifs ont été atteints")
 - la liste des objectifs à réaliser d'ici à la prochaine séance encadrée
 
+## UML
+[le diagramme UML](https://lucid.app/lucidchart/36c2de95-641b-4f96-a240-348c1bc9b026/edit?view_items=EY8HoqgV.m3v&invitationId=inv_259f2f97-9eee-4309-bf2f-817356e93e57)
+
 ## Semaine 1 
 
 ### Ce qui a été réalisé
