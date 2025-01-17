@@ -1,21 +1,13 @@
-// define PACKAGE
 package util;
 
-
-
-/* Cell class */
 public class Cell {
 	
-	// ATTRIBUTES
 	private Building building;
 	private Biome biome;
 
-	public Cell() {
-		this.biome = null;
-		this.building = null;
-
-	}	
-    
+    public Cell() {
+    	this(null);
+    }
     /** description (parameterized)
      * @param type description
      * @param type description
@@ -23,15 +15,10 @@ public class Cell {
 	public Cell(Biome biome) {
 		this.biome = biome;
 		this.building = null;
-
 	}
 
-    /**
-     * description
-     * @param name description
-     * @return description (no need if type is void)
-     * @throws Exception
-     */
+
+
 	public Biome getBiome() {
         return this.biome;
     }
@@ -45,15 +32,23 @@ public class Cell {
     public void setBuilding(Building building) {
    		this.building = building;
     }
-	
-	public Boolean is_empty() {
+
+
+
+	public Boolean fieldIsEmpty() {
         return this.building == null;
     }
-	
-	/*Nous n'avons pas encore discuter de l'implementation des exploitations. Donc je met la méthode en
-	todo*/	
-	/*public void upBuilding(){
-		//TODO
-	}*/
-}
 
+
+
+    public String toString(){
+    	String str = "";
+    	if(this.biome != null){
+    		str += this.getBiome();
+    		if(this.building != null){
+    			str += ", " + this.getBuilding();
+    		}
+    	}
+    	return str;
+    }
+}

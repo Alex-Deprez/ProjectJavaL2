@@ -1,25 +1,22 @@
-
 package util;
 
-
 public class Building{
-	private Player player;
-	private int rate;
-
-
 	
-	public Building(int rate, Player player){
-		this.rate = rate;
+	private Player player;
+	private int harvestRate;
+	
+	public Building(Player player, int harvestRate){
+		this.harvestRate = harvestRate;
 		this.player = player;
 	}
 
-	public int getRate(){
-		return this.rate;	
+
+
+	public int getHarvestRate(){
+		return this.harvestRate;	
 	}
 
 	public Player getPlayer(){
 		return this.player;
 	}
-
-	
 }
