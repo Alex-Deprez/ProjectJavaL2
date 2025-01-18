@@ -1,5 +1,6 @@
 package util;
 
+/////
 public class Position {
     
     private int x;
@@ -42,7 +43,8 @@ public class Position {
         Position other = (Position) o;
         return (this.x == other.x) && (this.y == other.y);
     }
-
+    
+    /////
     public String toString(){
         return "x: "+this.getX()+" y: "+this.getY();
     }
