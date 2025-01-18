@@ -50,40 +50,42 @@ Pour chaque semaine on y trouvera :
 - la liste des objectifs à réaliser d'ici à la prochaine séance encadrée
 
 ## UML
-[le diagramme UML](https://lucid.app/lucidchart/36c2de95-641b-4f96-a240-348c1bc9b026/edit?view_items=EY8HoqgV.m3v&invitationId=inv_259f2f97-9eee-4309-bf2f-817356e93e57)
+[LucidChart : UML Diagram](https://lucid.app/lucidchart/36c2de95-641b-4f96-a240-348c1bc9b026/edit?view_items=EY8HoqgV.m3v&invitationId=inv_259f2f97-9eee-4309-bf2f-817356e93e57)
 
 ## Semaine 1 
 
 ### Ce qui a été réalisé
-Mise en commun des points de vues sur la conception des jeux et on a commencé à importé les modules déjà code sur des projets précédents (Othello) 
+Mise en commun des points de vue sur la conception des jeux et importation de quelques modules déjà réalisés lors de projets précédents (ex: Othello) 
 
 ### Difficultés rencontrées
-- Questionnement sur la gestion des tuiles. 
-- Pour les batiments , comment on les gere enum ou super classes ?  (super classes)
-- Gestion des ressources (enum)
-- Solution apporté : voir uml
+- Approche pour la gestion des tuiles. 
+- Type de classe pour la création des Bbâtiments (Enum, Abstract(<-) ou SuperClass(<-))
+- Gestion des ressources, biomes, directions (enum)
+- Solutions envisagées : voir UML
 
-### Objectifs pour la semaine
-- l'implementation des tuiles  (alex)
-- l'implementation des biomes (Zakary)
-- l'implementation des positions, direction (Louis) 
-- l'implementation des ressources (Zakary)
-- l'implementation du Plateau (Eliot)
+### Objectifs pour la semaine 2
+- (Alex)	Implementation des tuiles
+- (Zakary)	Implementation des biomes, ressources
+- (Louis)	Implementation des positions, direction
+- (Eliot)	Implementation du plateau
 
 ## Semaine 2
 
 ### Ce qui a été réalisé
-Début du code de la génération de la map par Eliot et Alex, apres discussion de l'algorithmique ensemble.Pendant ce temps Louis et Zakary ont avancé sur la suite, c'est a dire commencer a modèliser les bâtiments.
+Implémentation des classes : Board (+InvalidPositionException), Cell, Biome, Ressource, Position, Direction
+Début du code de génération de la map par Alex et Eliot, après discussion de l'algorithmique ensemble.
+Création de la superclasse bâtiment et début de la création des classes filles par Louis et Zakary.
 
 ### Difficultés rencontrées
-- comment on gere le cout de construction -> pas dans batiment mais dans la verification de si on peut poser un batiment lors du jeu 
-- comment on produit les ressources -> par le joueur dnas une liste de ce qu'il posséde comme tuiles
+- Comment gérer le coût de construction des bâtiments ? -> dans la verification de si on peut poser un batiment lors du jeu 
+- Comment récupèrer les ressources pour chaque joueur ? ->  le joueur aura une liste des tuiles sous son contrôle
 
-### Objectifs pour la semaine
-- implementation des bâtiments pour le jeu demeter
-- implementation des bâtiments pour le jeu ares 
-- finir la generation du Plateau
-- faire la classe joueur (commencer)
+### Objectifs pour la semaine 3
+- (Zakary, Louis)	Implementation des bâtiments pour le jeu demeter
+- (Zakary, Louis)	Implementation des bâtiments pour le jeu ares 
+- (Alex, Eliot)		Suite et Fin de la génération du plateau (+ premier affichage propre)
+- (Everyone)		Implementation la classe abstraite joueur (+ classes filles)
+- CLASSES DE TESTS À RÉALISER (BoardTest, CellTest, BiomeTest, RessourceTest, PositionTest, DirectionTest)
 
 ## Semaine 3
 
@@ -91,7 +93,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 4
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 4
 
@@ -99,7 +105,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 5
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 5
 
@@ -107,7 +117,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 6
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 6
 
@@ -115,7 +129,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 7
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 7
 
@@ -123,7 +141,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 8
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 8
 
@@ -131,7 +153,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 9
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 9
 
@@ -139,7 +165,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 10
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 10
 
@@ -147,7 +177,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 11
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 11
 
@@ -155,7 +189,11 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 
 ### Difficultés rencontrées
 
-### Objectifs pour la semaine
+### Objectifs pour la semaine 12
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
 
 ## Semaine 12
 
@@ -164,3 +202,7 @@ Début du code de la génération de la map par Eliot et Alex, apres discussion 
 ### Difficultés rencontrées
 
 ### Objectifs pour finaliser le projet
+- (Alex)	
+- (Zakary)	
+- (Louis)	
+- (Eliot)	
