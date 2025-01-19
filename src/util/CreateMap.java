@@ -8,7 +8,7 @@ public class CreateMap {
 	//private static final int NB_BIOME = 1;
 	private static final Random RANDOM = new Random();
 	private static final List<Direction> DIRECTIONS = Arrays.asList(Direction.N,Direction.S,Direction.W,Direction.E);;
-	private static final List<Biome> BIOMES = Arrays.asList(Biome.FOREST,Biome.MOUNTAIN,Biome.PASTURAGE,Biome.AGR_FIELD);
+	private static final Biome[] BIOMES = Biome.values();
 
 	/////
 	private Boolean canPlace(Board board, Position pos) throws InvalidPositionException{	
