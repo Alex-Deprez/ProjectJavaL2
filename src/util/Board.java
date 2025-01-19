@@ -81,7 +81,7 @@ public class Board {
     /** returns a string representation of the grid (proprietary)
      * @return the grid representation
      */
-    public String displayableGrid() {
+    public String displayableGrid() throws InvalidPositionException {
         String chain = "  ";
 
         for (int colNb = 0; colNb < this.xAxis; colNb++){
@@ -93,7 +93,8 @@ public class Board {
             char letter = (row < 26)?((char) ('A' + row)):((char) ('a' + (row%26)));
             chain += " " + letter;
             for (int col = 0; col < this.xAxis; col++){
-                chain += this.grid[row][col].getBiome().getBgColor() + "  " + ConsoleColor.RESET;
+                Cell cell = this.getCellAt(new Position(col,row));
+                chain += cell.getBiome().getBgColor() + "  " + ConsoleColor.RESET;
             }
             chain += "\n";
         }
