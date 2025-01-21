@@ -30,4 +30,11 @@ public abstract class Player {
     /*public Color getColor() {
         return this.color;
     }*/
+    
+    /** get the first letter of player's name
+     * @return first letter of player's name
+     */
+    public String firstLetterName() {
+        return ("" + this.getName().charAt(0)).toUpperCase();
+    }
 }
