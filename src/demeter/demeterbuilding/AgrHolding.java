@@ -8,6 +8,6 @@ public class AgrHolding extends Building{
     }
 
     public String toString(){
-        return "This agriculture holding is owned by " + this.player.getName() + " and has an harvest rate of " + this.getHarvestRate();
+        return "This agriculture holding is owned by " + this.getPlayer().getName() + " and has an harvest rate of " + this.getHarvestRate();
     }
 }
