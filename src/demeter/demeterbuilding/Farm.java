@@ -1,4 +1,4 @@
-package demeterbuilding;
+package demeter.demeterbuilding;
 import util.Building;
 
 public class Farm extends Building{
