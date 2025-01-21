@@ -8,6 +8,6 @@ public class Farm extends Building{
     }
 
     public String toString(){
-        return "This farm is owned by " + this.player + " and have an harvest rate of 1";
+        return "This farm is owned by " + this.player.getName() + " and has an harvest rate of " + this.getHarvestRate();
     }
 }
