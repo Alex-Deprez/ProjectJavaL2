@@ -1,5 +1,6 @@
 package util;
 
+/////
 public abstract class Player {
     
     private String name;
@@ -7,7 +8,7 @@ public abstract class Player {
     
     /** constructor (parameterized)
      * @param String name, player's name
-     * @param Color color, player's color
+     * --@param Color color, player's color
      */
     public Player(String name/*, Color color*/) {
         this.name = name;
@@ -29,5 +30,11 @@ public abstract class Player {
     /*public Color getColor() {
         return this.color;
     }*/
+    
+    /** get the first letter of player's name
+     * @return first letter of player's name
+     */
+    public String firstLetterName() {
+        return ("" + this.getName().charAt(0)).toUpperCase();
+    }
 }
-

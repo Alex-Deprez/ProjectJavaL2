@@ -1,15 +1,13 @@
 package util;
 
+/////
 public class Board {
     
     private int xAxis;
     private int yAxis;
     private Cell[][] grid;
 
-    /** constructor (parameterized)
-     * @param int xAxis, x axis size
-     * @param int yAxis, y axis size
-     */
+    /////
     public Board(int xAxis, int yAxis) {
         this.xAxis = xAxis;
         this.yAxis = yAxis;
@@ -17,15 +15,17 @@ public class Board {
     }
 
 
-
+    /////
     public int getXAxis(){
         return this.xAxis;
     }
 
+    /////
     public int getYAxis(){
         return this.yAxis;
     }
 
+    /////
     public Cell[][] getGrid(){
         return this.grid;
     }
@@ -47,10 +47,7 @@ public class Board {
      * @return whether or not it is empty
      */
     public boolean isEmpty(Position position) throws InvalidPositionException {
-      if (! this.isInGrid(position)) {
-            throw new InvalidPositionException("Invalid position to put the cell");
-        }  
-		return this.getCellAt(position) == null;
+        return this.getCellAt(position) == null;
     }
 
 
@@ -81,26 +78,23 @@ public class Board {
 
 
 
-    /** returns a representation of the grid (proprietary)
+    /** returns a string representation of the grid (proprietary)
      * @return the grid representation
      */
-    public String displayableGrid() {
-        String chain = " ";
+    public String displayableGrid() throws InvalidPositionException {
+        String chain = "  ";
 
         for (int colNb = 0; colNb < this.xAxis; colNb++){
-            chain += " " + colNb;
+            char letter = (colNb < 26)?((char) ('A' + colNb)):((char) ('a' + (colNb%26)));
+            chain += " " + letter;
         }
         chain += "\n";
         for (int row = 0; row < this.yAxis; row++){
-            chain += row;
+            char letter = (row < 26)?((char) ('A' + row)):((char) ('a' + (row%26)));
+            chain += " " + letter;
             for (int col = 0; col < this.xAxis; col++){
-                switch(this.grid[row][col].getBiome()){
-					 case SEA: chain += " " +"~"; break;
-					 case MOUNTAIN: chain += " " +"M";break;
-					 case PASTURAGE: chain += " " +"P";break;
-					 case FOREST: chain += " " +"#";break;
-					 case AGR_FIELD: chain += " " +"F";break;
-					 }
+                Cell cell = this.getCellAt(new Position(col,row));
+                chain += cell.getBiome().getBgColor() + "  " + ConsoleColor.RESET;
             }
             chain += "\n";
         }
