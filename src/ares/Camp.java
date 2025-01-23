@@ -1,16 +1,20 @@
 package ares;
-import util.Building;
+import util.*;
 
 public class Camp extends Building{
 
-    private int SoldierIn;
-    public Camp(Player player){
-        super(player, 0);
-        this.SoldierIn= 0;
+    private int soldierIn;
+    public Camp(Player player,int nbSoldier){
+        super(player, 2);
+        this.soldierIn = nbSoldier;
     }
 
-    public addSoldier(){
-        this.SoldierIn +=1;
+    public void addSoldier(int nb){
+        if(this.soldierIn+nb>5){
+            this.soldierIn +=nb;
+            
+        }
+            
     }
     
 }
