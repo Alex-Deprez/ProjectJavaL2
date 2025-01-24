@@ -90,14 +90,22 @@ Création de la superclasse bâtiment et début de la création des classes fill
 ## Semaine 3
 
 ### Ce qui a été réalisé
+Discution sur comment faire evoluer les batiments . On a envisage plussieurs solution : 
+- créer une methode upgrade par classe de batiment par jeu potentiel qui modifie le batiment de la cell par le batiment évolué
+- faire l'evolution grace a une cell mis en attribut du batiment
+- le faire depuis les regles du jeu 
+- mettre en place un "evolutionneur "
+solution choisie : option 1+3 mais return du batiment évolué et gestion du remplacement dans les règles du jeu
+Et aussi code de tests sur la generation et ecriture de documentation.
 
 ### Difficultés rencontrées
+- diifcultés relations humaines
+- COMMUNICATION des intentions 
 
 ### Objectifs pour la semaine 4
-- (Alex)	
-- (Zakary)	
-- (Louis)	
-- (Eliot)	
+- faire la documentation
+- finir batiemnt
+-reflechir pour la suite :  les actions   	
 
 ## Semaine 4
 
