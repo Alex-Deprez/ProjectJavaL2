@@ -1,7 +1,7 @@
 package util;
 
 /////
-public class Building{
+public abstract class Building {
 	
 	protected Player player;
 	protected int harvestRate;
@@ -23,4 +23,5 @@ public class Building{
 	public Player getPlayer(){
 		return this.player;
 	}
+	public abstract Building upgrade();
 }

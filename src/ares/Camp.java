@@ -17,4 +17,8 @@ public class Camp extends Building{
             
     }
     
+    public Building upgrade(){
+        return this;
+    }   
+    
 }
