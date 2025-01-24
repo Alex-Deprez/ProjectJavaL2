@@ -28,7 +28,7 @@ public class CreateMapMain{
       	try {
       		x = Integer.parseInt(args[0]);
 			y = Integer.parseInt(args[1]);
-			if (x <= MIN_X || MAX_X < x || y <= MIN_X || MAX_X < y){
+			if (x <= MIN_X || MAX_X < x || y <= MIN_Y || MAX_Y < y){
 				CreateMapMain.usage();
 			}
       	} catch (NumberFormatException e) {
