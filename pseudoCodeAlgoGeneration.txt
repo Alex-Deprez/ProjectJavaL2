@@ -1,0 +1,30 @@
+INITIALISER nombre_de_tuiles <- (nombre_de_places / 3)
+
+TANT QUE nombre_de_tuiles > 0 FAIRE
+    position <- Position_Aléatoire()
+
+    SI position est valide (pas occupée et dans les limites du tableau) ALORS
+        directions <- Liste_des_directions_possibles()
+        directions <- shuffle(directions)
+        
+        POUR chaque direction DANS directions FAIRE
+            nouvelle_position <- Calculer_nouvelle_position(position, D)
+            
+            SI nouvelle_position est valide (pas occupée et dans les limites du tableau) ALORS
+                Placer_tuiles_sans_biome(position, nouvelle_position)
+                nombre_de_tuiles <- nombre_de_tuiles - 2
+                SORTIR de la boucle
+                
+        FIN POUR
+    SINON
+        recommencer avec une nouvelle position aléatoire
+    FIN SI
+FIN TANT QUE
+
+POUR chaque case DU tableau FAIRE
+    SI case est vide ALORS
+        Remplacer case par une Cellule de type "Sea"
+    SINON
+        Choisir un biome aléatoire et l'attribuer à la case
+    FIN SI
+FIN POUR
