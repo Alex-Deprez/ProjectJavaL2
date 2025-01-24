@@ -1,5 +1,5 @@
-package ares;
-import util.*;
+package util;
+//import util.player;
 
 public class Camp extends Building{
 

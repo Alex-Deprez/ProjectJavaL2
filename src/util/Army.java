@@ -1,8 +1,7 @@
-package ares;
+package util;
+//import util.player;
 
-import util.*;
-
-    public class Army extends Building{
+public class Army extends Building{
         
         private int soldierIn;
         public Army(Player player,Cell cell){
