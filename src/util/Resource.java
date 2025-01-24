@@ -5,5 +5,6 @@ public enum Resource {
     WOOD,
     SHEEP,
     WHEAT,
-    ORE;
+    ORE,
+    THIEF;
 }
