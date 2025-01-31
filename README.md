@@ -20,25 +20,30 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 ## Livrable 1
 
 ### Atteinte des objectifs
-Atteintes de objectifs : 
 
-Pour atteindre le sobjectifs un certains nombre de choix on du etre effecté. voici ce que nous avons choisis pour ke livreble 1 : 
+Pour atteindre les objectifs, plusieurs choix ont dû être effectués. Voici les décisions prises pour le livrable 1 : 
 
-Modelisation du plateau : 
+#### Modélisation du plateau
 
-Il y a une classe plateau qui est un double tableau composer de tuiles . Pour parcourir avoir accées a toute les cases du tableau , nous avons mis en place un systeme  de position 
-à la manière d'Othello. Les tuiles, elle stocke un batiment et un biome qui est relié a une ressource que le biome produit. Les biomes et les ressources sont des enumérations 
-car ils ne bougent jamais c'est ce qui nous parrait le plus pertinent. 
-Pour générer une carte pour le jeu, 
+Le plateau est représenté par une classe qui contient un tableau double composé de tuiles. Pour permettre l'accès à toutes les cases du tableau, nous avons mis en place un système de positionnement, à la manière du jeu Othello. 
 
+Chaque tuile stocke un bâtiment et un biome, ce dernier étant lié à une ressource que le biome produit. Les biomes et les ressources sont modélisés comme des énumérations, car leurs valeurs ne changent jamais. Cela nous a semblé être l'approche la plus pertinente au début du projet.
 
-Nous avons atteint tous les objectifs pour ce livrable, pour cela nous avons du prendre un ceratin nombre de choix de modelisations pour les différentes parties.  
+#### Génération de carte
 
-Pour la gestion des ressoursces, elle sera internalisé dans l'objet joueur qui sera spécifique à un jeu donné, avec un joueur "type" en superclasse.La recole des ressource se fera dans le joueur qui aura en attribut la luste des tuiles qu'il occupe et dans ces tuiles ce trouve les biomes et les batiments ce qui suffit pour produire les resources car les type de biomes sont relie au resource qu'il produise. 
+Pour créer une carte de jeu, nous avons développé un générateur de carte qui remplit automatiquement un plateau. L'algorithme de génération suit ces étapes : 
 
-Pour la partie génération du plateau on a sépare le plateau des tuiles des type de ces tuiles et la generation du palacement des tuiles. Le plateau est un double tableau qui sert a stocké les tuiles où le jeu prendra place. Les tuiles sont des objets qui stocke un batiment et un biome et on sais a qui appartient une tuile par l'attribut player du batiment pace sur le biome. On a fait ce choix car on considere qu'une ile appartient à quelqu'un à partir du moment ou il y a une batiment pose sur la tuile. 
+1. Une position aléatoire est choisie sur le bord du plateau pour démarrer.
+2. À chaque itération, une position adjacente est sélectionnée aléatoirement pour éviter de gérer des cases isolées.
+3. Ce processus continue jusqu'à ce qu'un tiers de la carte soit rempli de terre.
+4. Ensuite, toutes les cases vides restantes sont remplies avec de la mer, et le type de biome des tuiles déjà placées est déterminé aléatoirement.
 
-### Difficultés restant à résoudre
+Vous pouvez consulter le [pseudo-code](pseudoCodeAlgoGeneration.txt) de l'algorithme pour plus de détails.
+
+### Difficultés restantes à résoudre
+
+- Remplacer les énumérations de Biomes et de Ressources par une hiérarchie utilisant des sous-classes "atomiques".
+
 
 ## Livrable 2
 
