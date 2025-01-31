@@ -12,9 +12,8 @@ public class Harbor extends Building{
         super(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE);
     }
 
-	@Override
+	/////
 	public Building upgrade() {
 		return this;
 	}
-
 }
