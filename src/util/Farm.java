@@ -1,6 +1,5 @@
-package demeter.demeterbuilding;
-import util.Building;
-import util.player;
+package util;
+//import util.player;
 
 public class Farm extends Building{
 
@@ -11,4 +10,10 @@ public class Farm extends Building{
     public String toString(){
         return "This farm is owned by " + this.getPlayer().getName() + " and has an harvest rate of " + this.getHarvestRate();
     }
+
+	@Override
+	public Building upgrade() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

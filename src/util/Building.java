@@ -8,20 +8,20 @@ public abstract class Building {
 	
 	/////
 	public Building(Player player, int harvestRate){
-		this.harvestRate = harvestRate;
 		this.player = player;
-	}
-
-
-
-	/////
-	public int getHarvestRate(){
-		return this.harvestRate;	
+		this.harvestRate = harvestRate;
 	}
 
 	/////
 	public Player getPlayer(){
 		return this.player;
 	}
+
+	/////
+	public int getHarvestRate(){
+		return this.harvestRate;	
+	}
+
+	
 	public abstract Building upgrade();
 }

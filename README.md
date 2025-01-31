@@ -20,6 +20,23 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 ## Livrable 1
 
 ### Atteinte des objectifs
+Atteintes de objectifs : 
+
+Pour atteindre le sobjectifs un certains nombre de choix on du etre effecté. voici ce que nous avons choisis pour ke livreble 1 : 
+
+Modelisation du plateau : 
+
+Il y a une classe plateau qui est un double tableau composer de tuiles . Pour parcourir avoir accées a toute les cases du tableau , nous avons mis en place un systeme  de position 
+à la manière d'Othello. Les tuiles, elle stocke un batiment et un biome qui est relié a une ressource que le biome produit. Les biomes et les ressources sont des enumérations 
+car ils ne bougent jamais c'est ce qui nous parrait le plus pertinent. 
+Pour générer une carte pour le jeu, 
+
+
+Nous avons atteint tous les objectifs pour ce livrable, pour cela nous avons du prendre un ceratin nombre de choix de modelisations pour les différentes parties.  
+
+Pour la gestion des ressoursces, elle sera internalisé dans l'objet joueur qui sera spécifique à un jeu donné, avec un joueur "type" en superclasse.La recole des ressource se fera dans le joueur qui aura en attribut la luste des tuiles qu'il occupe et dans ces tuiles ce trouve les biomes et les batiments ce qui suffit pour produire les resources car les type de biomes sont relie au resource qu'il produise. 
+
+Pour la partie génération du plateau on a sépare le plateau des tuiles des type de ces tuiles et la generation du palacement des tuiles. Le plateau est un double tableau qui sert a stocké les tuiles où le jeu prendra place. Les tuiles sont des objets qui stocke un batiment et un biome et on sais a qui appartient une tuile par l'attribut player du batiment pace sur le biome. On a fait ce choix car on considere qu'une ile appartient à quelqu'un à partir du moment ou il y a une batiment pose sur la tuile. 
 
 ### Difficultés restant à résoudre
 
@@ -110,14 +127,14 @@ Et aussi code de tests sur la generation et ecriture de documentation.
 ## Semaine 4
 
 ### Ce qui a été réalisé
+Avance sur le compte rendu du livrable 1 , améliaration de la création de la carte, évolution des noms de classe pour les batiments, code de la methode getIsland qui détecte le nombre d'ile et renvoie les tuiles  qui composent une ile , création d'une classe qui va repertorié tous les prix des batiments ,création de la sous classe ConqueringPlayer qui serviras dans ares.
 
 ### Difficultés rencontrées
-
+revision de la vision sur les enums de biomes et resources.
 ### Objectifs pour la semaine 5
-- (Alex)	
-- (Zakary)	
-- (Louis)	
-- (Eliot)	
+- FAIRE LES DOCS !!!!
+- bien faire les packages
+- finir de completer la partie livreable 1
 
 ## Semaine 5
 
