@@ -24,8 +24,10 @@ public class CreateMap {
 	
 	private List<Position> makeListPos(Board board){
 		List<Position> pos = new ArrayList<Position>();
-		for(int i = 0; i<board.getYAxis() *board.getXAxis(); i++){
-			pos.add(new Position(i%board.getYAxis(),i/board.getXAxis()));
+		for(int i = 0; i<board.getYAxis(); i++){
+			for (int y = 0; y<board.getXAxis(); y++){
+				pos.add(new Position(y,i));
+			}
 		}
 		return pos;
 	}
