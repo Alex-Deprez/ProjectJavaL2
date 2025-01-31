@@ -1,6 +1,6 @@
 package util;
 import gameUtil.biome.*;
-import gameUtil.buildings.*;
+import gameUtil.building.*;
 
 /////
 public class Cell {

@@ -1,4 +1,4 @@
-package gameUtil.players;
+package gameUtil.player;
 
 /////
 public abstract class Player {

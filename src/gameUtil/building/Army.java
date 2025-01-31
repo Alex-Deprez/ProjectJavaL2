@@ -1,6 +1,6 @@
-package gameUtil.buildings;
+package gameUtil.building;
+import gameUtil.player.*;
 import static java.lang.Math.abs;
-import gameUtil.players.*;
 
 /////
 public class Army extends Building{

@@ -1,6 +1,7 @@
-package util;
+package map;
 import java.util.*;
 import gameUtil.biome.*;
+import util.*;
 
 /////
 public class CreateMap {

@@ -1,4 +1,4 @@
-package gameUtil.resources;
+package gameUtil.resource;
 
 import java.util.HashMap;
 import java.util.Map;

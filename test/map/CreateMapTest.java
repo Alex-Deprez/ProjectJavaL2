@@ -1,10 +1,11 @@
-package util;
+package map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.lang.*;
 import java.util.*;
 import gameUtil.biome.*;
+import util.*;
 
 
 public class CreateMapTest {

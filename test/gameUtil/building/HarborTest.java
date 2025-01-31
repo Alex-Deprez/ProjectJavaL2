@@ -1,6 +1,7 @@
-package gameUtil.buildings;
-import gameUtil.players.*;
+package gameUtil.building;
+import gameUtil.player.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class HarborTest {

@@ -1,4 +1,6 @@
-package util;
+package map;
+
+import util.Board;
 
 /////
 public class CreateMapMain{

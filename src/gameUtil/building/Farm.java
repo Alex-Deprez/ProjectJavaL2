@@ -1,5 +1,5 @@
-package gameUtil.buildings;
-import gameUtil.players.*;
+package gameUtil.building;
+import gameUtil.player.*;
 
 public class Farm extends Building{
 
