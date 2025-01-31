@@ -1,4 +1,5 @@
-package util;
+package gameUtil.buildings;
+import gameUtil.players.*;
 
 /////
 public abstract class Building {

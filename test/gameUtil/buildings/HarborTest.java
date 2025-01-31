@@ -1,5 +1,5 @@
-package util;
-
+package gameUtil.buildings;
+import gameUtil.players.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -13,6 +13,7 @@ public class HarborTest {
 		//this.p1 = new Player("J1");
 		//this.h1 = new Harbor(this.p1);
 	}	
+
 	@Test
 	public void upgardeHarbor(){
 		//Harbor h2 = this.h1.upgrade();
@@ -20,5 +21,5 @@ public class HarborTest {
 		//assertEquals(h2.getHarvestRate(),this.h1.getHarvestRate());
 		
 	}
-
+	
 }

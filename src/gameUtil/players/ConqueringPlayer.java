@@ -1,4 +1,6 @@
-package util;
+package gameUtil.players;
+import util.*;
+import gameUtil.resources.*;
 
 import java.util.*;
 

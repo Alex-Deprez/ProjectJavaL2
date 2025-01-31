@@ -1,4 +1,6 @@
-package util;
+package gameUtil.biome;
+import gameUtil.resources.Resource;
+import util.ConsoleColor;
 
 /////
 public enum Biome {

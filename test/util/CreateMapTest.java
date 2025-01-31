@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.lang.*;
 import java.util.*;
+import gameUtil.biome.*;
+
 
 public class CreateMapTest {
 

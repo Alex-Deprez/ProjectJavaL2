@@ -1,4 +1,4 @@
-package util;
+package gameUtil.resources;
 
 public enum Resource {
     NONE,

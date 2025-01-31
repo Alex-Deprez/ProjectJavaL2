@@ -1,5 +1,5 @@
-package util;
-//import util.player;
+package gameUtil.buildings;
+import gameUtil.players.*;
 
 /////
 public class ArmyCamp extends Army{
