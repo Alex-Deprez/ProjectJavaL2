@@ -1,6 +1,8 @@
 package util;
 
-/////
+/*
+ * A class defining several constants to apply colors in the terminal
+ */
 public class ConsoleColor {
     
     // Reset

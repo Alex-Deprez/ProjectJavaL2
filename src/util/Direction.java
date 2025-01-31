@@ -1,6 +1,8 @@
 package util;
 
-/////
+/**
+ * Defines 4 vector (2D, x and y axis) in order to move on a board/grid.
+ */
 public enum Direction {
     
     N(0,-1), S(0,1), W(-1,0), E(1,0);
@@ -8,9 +10,9 @@ public enum Direction {
     private final int deltaX;
     private final int deltaY;
     
-    /** constructor (parameterized)
-     * @param int deltaX, x vector's coordinate (column in the game)
-     * @param int deltaY, y vector's coordinate (row in the game)
+    /** Direction constructor
+     * @param int deltaX, x vector's coordinate
+     * @param int deltaY, y vector's coordinate
      */
     Direction(int deltaX, int deltaY) {
         this.deltaX = deltaX;

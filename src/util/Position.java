@@ -1,14 +1,16 @@
 package util;
 
-/////
+/**
+ * Represents a position in a 2D environment on the x and y axis.
+ */
 public class Position {
     
     private int x;
     private int y;
     
-    /** constructor (parameterized)
-     * @param int x, position's x coordinates (column in the game)
-     * @param int y, position's y coordinates (row in the game)
+    /** Position constructor
+     * @param int x, position's x coordinates
+     * @param int y, position's y coordinates
      */
     public Position(int x, int y) {
         this.x = x;
@@ -44,7 +46,9 @@ public class Position {
         return (this.x == other.x) && (this.y == other.y);
     }
     
-    /////
+    /**
+     * Returns a string representation of the position.
+     */
     public String toString(){
         return "x: "+this.getX()+" y: "+this.getY();
     }
