@@ -4,23 +4,23 @@ import static java.lang.Math.abs;
 
 /////
 public class Army extends Building{
-	
-	private static final int DEFAULT_HARVEST_RATE = 1;
-	private static final int DEFAULT_NB_SOLDIERS = 0;
+    
+    private static final int DEFAULT_HARVEST_RATE = 1;
+    private static final int DEFAULT_NB_SOLDIERS = 0;
+    private static final String DEFAULT_NAME = "Army";
         
     private int nbSoldiers;
 
     /////
     public Army(Player player){
-        super(player, DEFAULT_HARVEST_RATE);
-        this.nbSoldiers = DEFAULT_NB_SOLDIERS;
+        this(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE, DEFAULT_NB_SOLDIERS);
         
     }
+    
     /////
-    protected Army(Player player, int harvestRate, int nbSoldiers){
-        super(player, harvestRate);
+    protected Army(Player player, String name, int harvestRate, int nbSoldiers){
+        super(player, name, harvestRate);
         this.nbSoldiers = nbSoldiers;
-        
     }
 
     /////
