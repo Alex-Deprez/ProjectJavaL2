@@ -21,29 +21,44 @@ public class CreateMap {
 	}
 
 	/////
+	
+	private List<Position> makeListPos(Board board){
+		List<Position> pos = new ArrayList<Position>();
+		for(int i = 0; i<board.getYAxis() *board.getXAxis(); i++){
+			pos.add(new Position(i%board.getYAxis(),i/board.getXAxis()));
+		}
+		return pos;
+	}
+	/////
 	private void placeFields(Board board) throws InvalidPositionException{
 		int nbFieldsToPlace = (board.getXAxis() * board.getYAxis()) / P_FIELDS;
-		//System.out.println(nbFieldsToPlace);
-
-		while(nbFieldsToPlace > 1){
-			Position pos1 = getRandomPosition(board.getXAxis(), board.getYAxis());
-			
-			if(canPlace(board,pos1)){
-				Collections.shuffle(DIRECTIONS);
-
-				for (Direction direction : DIRECTIONS) {
-                    Position pos2 = new Position(
-                        pos1.getX() + direction.getDeltaX(),
-                        pos1.getY() + direction.getDeltaY()
-                    );
-					if(canPlace(board,pos2)){
-						board.putCellAt(pos1,new Cell());
-						board.putCellAt(pos2,new Cell());
-						nbFieldsToPlace -= 2;
-						break;
+		boolean placed;		
+		List<Position> lPos = makeListPos(board);
+		int nbEltList = board.getYAxis() * board.getXAxis(); 	
+		Direction direction;
+		while(nbFieldsToPlace > 1 && !lPos.isEmpty()){
+			Position pos1 = lPos.get(RANDOM.nextInt(nbEltList));
+			board.putCellAt(pos1,new Cell());
+			nbFieldsToPlace -= 1;
+			lPos.remove(pos1);			
+			Collections.shuffle(DIRECTIONS);
+			placed = false;
+			ListIterator<Direction> iterator= DIRECTIONS.listIterator();		 	
+			while(iterator.hasNext()&& !placed){
+				direction = iterator.next(); 
+				nbEltList -= 1;
+				Position pos2 = new Position(
+            	pos1.getX() + direction.getDeltaX(),
+               pos1.getY() + direction.getDeltaY()
+                 );
+				if(canPlace(board,pos2)){
+					board.putCellAt(pos2,new Cell());
+					nbFieldsToPlace -= 1;
+					nbEltList -= 1;					
+					placed = true;
+					lPos.remove(pos2);
 					}
 				}
-			}
 		}
 	}
 
