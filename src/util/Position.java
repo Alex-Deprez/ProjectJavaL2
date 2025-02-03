@@ -9,8 +9,8 @@ public class Position {
     private int y;
     
     /** Position constructor
-     * @param int x position's x coordinates
-     * @param int y position's y coordinates
+     * @param x position's x coordinates
+     * @param y position's y coordinates
      */
     public Position(int x, int y) {
         this.x = x;
