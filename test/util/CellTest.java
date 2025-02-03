@@ -18,7 +18,7 @@ public class CellTest {
 
 	@Test
 	public void TestGetBatiment() {
-		//TODO
+		// TODO
 	}
 
 	@Test

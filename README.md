@@ -25,9 +25,9 @@ Pour atteindre les objectifs, plusieurs choix ont dû être effectués. Voici le
 
 #### Modélisation du plateau
 
-Le plateau est représenté par une classe qui contient un tableau double composé de tuiles. Pour permettre l'accès à toutes les cases du tableau, nous avons mis en place un système de positionnement, à la manière du jeu Othello. 
+Le plateau est représenté par une classe qui contient un tableau en 2 dimensions composé de cellules. Pour permettre l'accès à toutes les cellules du tableau, nous avons mis en place, à la manière du jeu Othello, un système de position (x,y).
 
-Chaque tuile stocke un bâtiment et un biome, ce dernier étant lié à une ressource que le biome produit. Les biomes et les ressources sont modélisés comme des énumérations, car leurs valeurs ne changent jamais. Cela nous a semblé être l'approche la plus pertinente au début du projet.
+Chaque cellule stocke un bâtiment et un biome, ce dernier étant lié à une ressource que le biome produit. Les biomes et les ressources sont modélisés par des énumérations, car cela nous a semblé être l'approche la plus pertinente au début du projet.
 
 #### Génération de carte
 
@@ -40,9 +40,19 @@ Pour créer une carte de jeu, nous avons développé un générateur de carte qu
 
 Vous pouvez consulter le [pseudo-code](pseudoCodeAlgoGeneration.txt) de l'algorithme pour plus de détails.
 
-### Difficultés restantes à résoudre
+#### Difficultés restantes à résoudre
 
-- Remplacer les énumérations de Biomes et de Ressources par une hiérarchie utilisant des sous-classes "atomiques".
+- Remplacer des énumérations comme Biome et Ressource par une hiérarchie utilisant des sous-classes "atomiques".
+
+
+#### COMMANDES
+- générer la javadoc : ```make doc```
+- nettoyer les .class : ```make clean```
+- compilation des classes du livrable1 : ```make```
+- création du jar 'livrable1.jar' : ```make jar```
+- exécuter le jar : ```java -jar livrable1.jar <board_width> <board_height>```
+
+
 
 
 ## Livrable 2

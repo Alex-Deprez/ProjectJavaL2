@@ -30,8 +30,6 @@ public class BoardTest{
         assertSame(8, board.getXAxis());
         assertSame(board.getGrid().length,5);
         assertSame(board.getGrid()[0].length,8);
-
-
     }
 
     
@@ -51,7 +49,6 @@ public class BoardTest{
         assertFalse(board.isEmpty(pos1));
         assertThrows(InvalidPositionException.class,()-> board.isEmpty(pos2));
         assertThrows(InvalidPositionException.class,()-> board.isEmpty(pos3));
-
     }
 
     @Test
@@ -62,9 +59,5 @@ public class BoardTest{
         assertThrows(InvalidPositionException.class,()-> board.putCellAt(pos2,cell));
         assertThrows(InvalidPositionException.class,()-> board.putCellAt(pos3,cell));
     }
-
-
-
-
 
 }
