@@ -7,7 +7,6 @@ SRC_FILES = \
     src/gameUtil/building/Building.java \
     src/gameUtil/player/Player.java \
     src/gameUtil/resource/Resource.java \
-    src/gameUtil/resource/TradeType.java \
     src/map/CreateMap.java \
     src/map/CreateMapMain.java \
     src/util/Board.java \
