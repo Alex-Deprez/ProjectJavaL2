@@ -9,14 +9,14 @@ import java.util.Map;
  */
 public enum TradeType {
     
-    HARBOR(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.SHEEP, 2))),
-    FARM(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1))),
-    AGR_HOLDING(new HashMap<>(Map.of(Resource.WOOD, 2, Resource.SHEEP, 1, Resource.WHEAT, 1))),
-    ARMY(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.SHEEP, 1, Resource.WHEAT, 1))),
-    ARMY_CAMP(new HashMap<>(Map.of(Resource.WOOD, 2, Resource.ORE, 3))),
-    SECRET_WEAPON(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1))),
-    THIEF(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1, Resource.WHEAT, 1))),
-    SOLDIERS_5(new HashMap<>(Map.of(Resource.ORE, 1, Resource.SHEEP, 2, Resource.WHEAT, 2)));
+    HARBOR(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.SHEEP, 2))), // resources needed to build a Harbor
+    FARM(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1))), // resources needed to build a Farm
+    AGR_HOLDING(new HashMap<>(Map.of(Resource.WOOD, 2, Resource.SHEEP, 1, Resource.WHEAT, 1))), // resources needed to build an Agricultural Holding
+    ARMY(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.SHEEP, 1, Resource.WHEAT, 1))), // resources needed to build an Army
+    ARMY_CAMP(new HashMap<>(Map.of(Resource.WOOD, 2, Resource.ORE, 3))), // resources needed to build an Army Camp
+    SECRET_WEAPON(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1))), // resources needed to buy a Secret Weapon
+    THIEF(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1, Resource.WHEAT, 1))), // resources needed to buy a Thief
+    SOLDIERS_5(new HashMap<>(Map.of(Resource.ORE, 1, Resource.SHEEP, 2, Resource.WHEAT, 2))); // resources needed to create 5 Soldiers
 
     private HashMap<Resource, Integer> cost;
 
