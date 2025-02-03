@@ -8,10 +8,19 @@ import util.ConsoleColor;
  */
 public enum Biome {
 
+    /** Sea biome */
     SEA("Sea", Resource.NONE, ConsoleColor.BLUE_BG),
+
+    /** Forest biome */
     FOREST("Forest", Resource.WOOD, ConsoleColor.GREEN_BG),
+
+    /** Pasturage biome */
     PASTURAGE("Pasturage", Resource.SHEEP, ConsoleColor.GREEN_BG_BRIGHT),
+
+    /** Agricultural Field biome */
     AGR_FIELD("Agricultural Field", Resource.WHEAT, ConsoleColor.YELLOW_BG_BRIGHT),
+
+    /** Mountain biome */
     MOUNTAIN("Mountain", Resource.ORE, ConsoleColor.YELLOW_BG);
 
     private String name;
