@@ -5,21 +5,33 @@ package gameUtil.resource;
  */
 public enum Resource {
 	
-	/* No resource */
+	/**
+     * No resource
+     */
     NONE,
     
-    /* Wood resource */
+    /**
+     *  Wood resource
+     */
     WOOD,
     
-    /* Sheep resource */
+    /**
+     *  Sheep resource
+     */
     SHEEP,
     
-    /* Wheat resource */
+    /**
+     *  Wheat resource
+     */
     WHEAT,
     
-    /* Ore resource */
+    /**
+     *  Ore resource
+     */
     ORE,
     
-    /* Represents the presence of a thief */
+    /**
+     *  Represents the presence of a thief
+     */
     THIEF;
 }

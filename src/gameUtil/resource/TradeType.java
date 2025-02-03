@@ -9,28 +9,44 @@ import java.util.Map;
  */
 public enum TradeType {
     
-	/* resources needed to build a Harbor */
+	/**
+     * resources needed to build a Harbor
+     */
     HARBOR(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.SHEEP, 2))),
     
-    /* resources needed to build a Farm */
+    /**
+     *  resources needed to build a Farm
+     */
     FARM(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1))),
     
-    /* resources needed to build an Agricultural Holding */
+    /**
+     *  resources needed to build an Agricultural Holding
+     */
     AGR_HOLDING(new HashMap<>(Map.of(Resource.WOOD, 2, Resource.SHEEP, 1, Resource.WHEAT, 1))),
     
-    /* resources needed to build an Army */
+    /**
+     *  resources needed to build an Army
+     */
     ARMY(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.SHEEP, 1, Resource.WHEAT, 1))),
     
-    /* resources needed to build an Army Camp */
+    /**
+     *  resources needed to build an Army Camp
+     */
     ARMY_CAMP(new HashMap<>(Map.of(Resource.WOOD, 2, Resource.ORE, 3))),
     
-    /* resources needed to buy a Secret Weapon */
+    /**
+     *  resources needed to buy a Secret Weapon
+     */
     SECRET_WEAPON(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1))),
     
-    /* resources needed to buy a Thief */
+    /**
+     * resources needed to buy a Thief
+     */
     THIEF(new HashMap<>(Map.of(Resource.WOOD, 1, Resource.ORE, 1, Resource.WHEAT, 1))),
     
-    /* resources needed to create 5 Soldiers */
+    /**
+     *  resources needed to create 5 Soldiers
+     */
     SOLDIERS_5(new HashMap<>(Map.of(Resource.ORE, 1, Resource.SHEEP, 2, Resource.WHEAT, 2)));
 
     private HashMap<Resource, Integer> cost;

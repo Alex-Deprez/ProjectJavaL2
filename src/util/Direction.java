@@ -5,7 +5,25 @@ package util;
  */
 public enum Direction {
     
-    N(0,-1), S(0,1), W(-1,0), E(1,0);
+	/**
+     * North
+     */
+    N(0,-1),
+    
+    /**
+     * South
+     */
+    S(0,1),
+    
+    /**
+     * West
+     */
+    W(-1,0),
+    
+    /**
+     * East
+     */
+    E(1,0);
     
     private final int deltaX;
     private final int deltaY;
