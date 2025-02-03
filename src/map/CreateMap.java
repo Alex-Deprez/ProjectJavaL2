@@ -114,7 +114,7 @@ public class CreateMap {
 		}
 	}
 
-	public ArrayList getIslands(){
+	public ArrayList<ArrayList<Position>> getIslands(){
 		return islands;
 	}
 
