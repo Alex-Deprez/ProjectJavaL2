@@ -9,8 +9,8 @@ public class Position {
     private int y;
     
     /** Position constructor
-     * @param int x, position's x coordinates
-     * @param int y, position's y coordinates
+     * @param int x position's x coordinates
+     * @param int y position's y coordinates
      */
     public Position(int x, int y) {
         this.x = x;
@@ -36,7 +36,7 @@ public class Position {
 
 
     /** equals (proprietary)
-     * @return <true> if this.'coordinates' are the same as o.'coordinates', <false> otherwise
+     * @return true if this.'coordinates' are the same as o.'coordinates', false otherwise
      */
     public boolean equals(Object o) {
         if (!(o instanceof Position)){
