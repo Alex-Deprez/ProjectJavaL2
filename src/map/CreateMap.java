@@ -60,26 +60,37 @@ public class CreateMap {
      * @param board The game board.
      * @throws InvalidPositionException If an invalid position is encountered.
      */
-    private void placeFields(Board board) throws InvalidPositionException {
+    private void placeFields(Board board) throws InvalidPositionException{
         int nbFieldsToPlace = (board.getXAxis() * board.getYAxis()) / P_FIELDS;
+        boolean placed;     
         List<Position> lPos = makeListPos(board);
-        int nbEltList = lPos.size();
+        int nbEltList = board.getYAxis() * board.getXAxis();    
+        Direction direction;
         int nbIsland = 0;
-        while (nbFieldsToPlace > 1 && !lPos.isEmpty()) {
-            islands.add(new ArrayList<>());
-            Position pos1 = lPos.remove(RANDOM.nextInt(nbEltList));
-            board.putCellAt(pos1, new Cell());
-            nbFieldsToPlace--;
-            islands.get(nbIsland).add(pos1);
+        while(nbFieldsToPlace > 1 && !lPos.isEmpty()){
+            islands.add(new ArrayList<Position>());
+            Position pos1 = lPos.get(RANDOM.nextInt(nbEltList));
+            board.putCellAt(pos1,new Cell());
+            nbFieldsToPlace -= 1;
+            lPos.remove(pos1);  
+            islands.get(nbIsland).add(pos1);        
             Collections.shuffle(DIRECTIONS);
-            for (Direction direction : DIRECTIONS) {
-                Position pos2 = new Position(pos1.getX() + direction.getDeltaX(), pos1.getY() + direction.getDeltaY());
-                if (canPlace(board, pos2)) {
-                    board.putCellAt(pos2, new Cell());
-                    nbFieldsToPlace--;
+            placed = false;
+            ListIterator<Direction> iterator= DIRECTIONS.listIterator();            
+            while(iterator.hasNext()&& !placed){
+                direction = iterator.next(); 
+                nbEltList -= 1;
+                Position pos2 = new Position(
+                pos1.getX() + direction.getDeltaX(),
+                pos1.getY() + direction.getDeltaY()
+                );
+                if(canPlace(board,pos2)){
+                    board.putCellAt(pos2,new Cell());
+                    nbFieldsToPlace -= 1;
+                    nbEltList -= 1;                 
+                    placed = true;
                     lPos.remove(pos2);
                     islands.get(nbIsland).add(pos2);
-                    break;
                 }
             }
             nbIsland++;
