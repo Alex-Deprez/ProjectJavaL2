@@ -8,7 +8,7 @@ import util.*;
 public class BiomeTest {
 
     @Test
-    public void testBiomeAttributes() {
+    public void testGetBiomeAttributes() {
         // Check SEA
         assertEquals("Sea", Biome.SEA.getName(), "? SEA should have name : Sea");
         assertEquals(Resource.NONE, Biome.SEA.getResource(), "SEA should have NONE resource");
@@ -46,5 +46,14 @@ public class BiomeTest {
         assertEquals(Biome.PASTURAGE, biomes[2], "Third biome should be the pasturage");
         assertEquals(Biome.AGR_FIELD, biomes[3], "Fourth biome should be the agricultural field");
         assertEquals(Biome.MOUNTAIN, biomes[4], "Fifth biome should be the mountain");
+    }
+
+    @Test
+    public void testToString() {
+        assertEquals(""+Biome.SEA, "Sea biome");
+        assertEquals(""+Biome.FOREST, "Forest biome");
+        assertEquals(""+Biome.PASTURAGE, "Pasturage biome");
+        assertEquals(""+Biome.AGR_FIELD, "Agricultural Field biome");
+        assertEquals(""+Biome.MOUNTAIN, "Mountain biome");
     }
 }

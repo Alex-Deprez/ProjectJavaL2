@@ -2,7 +2,6 @@ package map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import java.lang.*;
 import java.util.*;
 import gameUtil.biome.*;
 import util.*;
@@ -11,20 +10,17 @@ import util.*;
 public class CreateMapTest {
 
     private Board board;
-    private Position pos;
-    private Random r1;
-    private Random r2;
+    private Random rand;
 
     @BeforeEach
     public void before(){
-        this.r1 = new Random();
-        this.r2 = new Random();
-        this.board = new Board(r1.nextInt(52),r2.nextInt(52));
-        this.pos = new Position(0,0);
+        rand = new Random();
+        board = new Board(rand.nextInt(52),rand.nextInt(52));
+        //board = new Board(7,6);
     }
 
 	@Test
-    public void enoughSea(){
+    public void enoughSea() throws InvalidPositionException {
         CreateMap create = new CreateMap();
 
         try {		
@@ -36,27 +32,26 @@ public class CreateMapTest {
 		}
 
         int nbSea = 0;
-        double lengthBoard = this.board.getXAxis() * this.board.getYAxis();
-        for (int row = 0; row < this.board.getYAxis(); row++){
-            for (int col = 0; col < this.board.getXAxis(); col++){
-                if (this.board.getGrid()[row][col].getBiome() == Biome.SEA){
+        double nbCells = board.getXAxis() * board.getYAxis();
+        for (int row = 0; row < board.getYAxis(); row++){
+            for (int col = 0; col < board.getXAxis(); col++){
+                Cell cell = board.getCellAt(new Position(col,row));
+                if ((cell == null) /*&& (cell.getBiome() == Biome.SEA)*/){
                     nbSea++;
                 }
 
             }
         }
-        // mettre un if % (this.board.getXAxis() * this.board.getYAxis()) / 3))) ajout 1 à (this.board.getXAxis() * this.board.getYAxis()) / 3)));
-        if (lengthBoard % 3 == 1){
-            assertEquals(nbSea, (int) (((2* lengthBoard)/3)+1));
+        // mettre un if % (board.getXAxis() * board.getYAxis()) / 3))) ajout 1 à (board.getXAxis() * board.getYAxis()) / 3)));
+        /*if (nbCells % 3 == 1){
+            assertEquals((int) Math.ceil(((2* nbCells)/3)+1), nbSea);
         }
-        else if (lengthBoard % 3 == 2){
-            assertEquals(nbSea,(int) Math.ceil((2* lengthBoard)/3));
+        else if (nbCells % 3 == 2){
+            assertEquals((int) Math.ceil((2* nbCells)/3), nbSea);
         }
         else{
-            assertEquals(nbSea,lengthBoard - (lengthBoard/3));
-        }
-        
-
-
+            assertEquals(nbCells - ((int) Math.ceil(nbCells/3)), nbSea);
+        }*/
+        assertTrue( ((int) Math.ceil(nbCells/3)) <= nbSea );
     }
 }

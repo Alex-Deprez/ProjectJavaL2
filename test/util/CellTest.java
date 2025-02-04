@@ -8,22 +8,43 @@ public class CellTest {
 
 	private Cell t1;
 	private Cell t2;
-	private Position p1;
-    
+	private Cell t3;
+	
 	@BeforeEach
 	public void before() {
-		this.t1 = new Cell(Biome.SEA);
-		this.t2 = new Cell(Biome.FOREST);
+		t1 = new Cell();
+		t2 = new Cell(Biome.SEA);
+		t3 = new Cell(Biome.FOREST);
 	}
 
 	@Test
-	public void TestGetBatiment() {
-		// TODO
+	public void TestGetter() {
+		assertEquals(t1.getBuilding(),null);
+		assertEquals(t2.getBuilding(),null);
+		assertEquals(t3.getBuilding(),null);
+
+		assertEquals(t1.getBiome(),null);
+		assertEquals(t2.getBiome(),Biome.SEA);
+		assertEquals(t3.getBiome(),Biome.FOREST);
 	}
 
 	@Test
-	public void testGetBiomes() {
-		assertEquals(this.t1.getBiome(),Biome.SEA);
-		assertEquals(this.t2.getBiome(),Biome.FOREST);
+	public void TestSetter() {
+		t1.setBiome(Biome.MOUNTAIN);
+		assertEquals(t1.getBiome(),Biome.MOUNTAIN);
 	}
+
+	@Test
+	public void testFieldIsEmpty() {
+		assertEquals(t1.fieldIsEmpty(),true);
+		assertEquals(t2.fieldIsEmpty(),true);
+		assertEquals(t3.fieldIsEmpty(),true);
+	}
+
+	@Test
+    public void testToString() {
+        assertEquals(""+t1, "");
+        assertEquals(""+t2, "Sea biome");
+        assertEquals(""+t3, "Forest biome");
+    }
 }
