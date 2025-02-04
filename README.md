@@ -51,6 +51,11 @@ Vous pouvez consulter le [pseudo-code](pseudoCodeAlgoGeneration.txt) de l'algori
 - compilation des classes du livrable1 : ```make```
 - création du jar 'livrable1.jar' : ```make jar```
 - exécuter le jar : ```java -jar livrable1.jar <board_width> <board_height>```
+- compil tests : ```javac -classpath junit-console.jar:classes test/map/*.java```\
+```javac -classpath junit-console.jar:classes test/gameUtil/resource/*.java```\
+```javac -classpath junit-console.jar:classes test/gameUtil/biome/*.java```\
+```javac -classpath junit-console.jar:classes test/util/*.java```
+- execute tests : ```java -jar junit-console.jar -classpath test:classes -scan-classpath```
 
 
 
