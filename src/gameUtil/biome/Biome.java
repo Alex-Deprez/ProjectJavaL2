@@ -1,6 +1,6 @@
 package gameUtil.biome;
 
-import gameUtil.resource.Resource;
+import gameUtil.item.*;
 import util.ConsoleColor;
 
 /**
