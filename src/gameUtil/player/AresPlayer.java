@@ -1,4 +1,4 @@
-package player;
+package gameUtil.player;
 
 /**
  * Represent a player made for the Ares game

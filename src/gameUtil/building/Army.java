@@ -66,6 +66,9 @@ public class Army extends Building {
      */
     private void updateSoldiers(int nb) {
         this.nbSoldiers += nb;
+        if(this.getNbSoldiers()<0){
+            this.nbSoldiers = 0;
+        }
     }
 
     /**
