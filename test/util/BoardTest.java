@@ -21,7 +21,7 @@ public class BoardTest{
         this.pos1 = new Position(2,4);
         this.pos2 = new Position(9,1);
         this.pos3 = new Position(2,5);
-        this.cell = new Cell(Forest.FOREST);
+        this.cell = new Cell(Forest.INSTANCE);
     }
 
     @Test

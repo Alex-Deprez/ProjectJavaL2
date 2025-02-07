@@ -5,7 +5,7 @@ package gameUtil.item;
  */
 public class Wheat extends Resource {
 
-    public static final Wheat WHEAT = new Wheat("Wheat");
+    public static final Wheat INSTANCE = new Wheat("Wheat");
 
     private Wheat(String name){
         super(name);

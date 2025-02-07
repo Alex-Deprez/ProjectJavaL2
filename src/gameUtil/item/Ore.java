@@ -5,7 +5,7 @@ package gameUtil.item;
  */
 public class Ore extends Resource {
 
-    public static final Ore ORE = new Ore("Ore");
+    public static final Ore INSTANCE = new Ore("Ore");
 
     private Ore(String name){
         super(name);

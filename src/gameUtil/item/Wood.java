@@ -5,7 +5,7 @@ package gameUtil.item;
  */
 public class Wood extends Resource {
 
-    public static final Wood WOOD = new Wood("Wood");
+    public static final Wood INSTANCE = new Wood("Wood");
 
     private Wood(String name){
         super(name);

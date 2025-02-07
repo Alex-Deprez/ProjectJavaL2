@@ -8,7 +8,7 @@ import util.ConsoleColor;
  */
 public class Forest extends Biome {
 
-    public static final Forest FOREST = new Forest("Forest", Wood.WOOD, ConsoleColor.GREEN_BG);
+    public static final Forest INSTANCE = new Forest("Forest", Wood.INSTANCE, ConsoleColor.GREEN_BG);
 
     private Forest(String name, Resource resource, String bgColor){
         super(name,resource,bgColor);

@@ -9,24 +9,24 @@ public class ItemTest{
     @Test
     public void testGetItemsAttributes() {
         // Check WOOD
-        assertEquals("Wood", Wood.WOOD.getName(), "WOOD should have name : Wood");
+        assertEquals("Wood", Wood.INSTANCE.getName(), "WOOD should have name : Wood");
 
         // Check SHEEP
-        assertEquals("Sheep", Sheep.SHEEP.getName(), "SHEEP should have name : Sheep");
+        assertEquals("Sheep", Sheep.INSTANCE.getName(), "SHEEP should have name : Sheep");
         
         // Check WHEAT
-        assertEquals("Wheat", Wheat.WHEAT.getName(), "WHEAT should have name : Wheat");
+        assertEquals("Wheat", Wheat.INSTANCE.getName(), "WHEAT should have name : Wheat");
 
         // Check ORE
-        assertEquals("Ore", Ore.ORE.getName(), "ORE should have name : Ore");
+        assertEquals("Ore", Ore.INSTANCE.getName(), "ORE should have name : Ore");
 
         // Check THIEF
-        assertEquals("Thief", Thief.THIEF.getName(), "THIEF should have name : Thief");
+        assertEquals("Thief", Thief.INSTANCE.getName(), "THIEF should have name : Thief");
 
         // Check SOLDIER
-        assertEquals("Soldier", Soldier.SOLDIER.getName(), "SOLDIER should have name : Soldier");
+        assertEquals("Soldier", Soldier.INSTANCE.getName(), "SOLDIER should have name : Soldier");
 
         // Check SECRET_WEAPON
-        assertEquals("Secret Weapon", SecretWeapon.SECRET_WEAPON.getName(), "SECRET_WEAPON should have name : Secret Weapon");
+        assertEquals("Secret Weapon", SecretWeapon.INSTANCE.getName(), "SECRET_WEAPON should have name : Secret Weapon");
     }
 }
