@@ -5,7 +5,7 @@ package gameUtil.item;
  */
 public class Sheep extends Resource {
 
-    public static final Sheep SHEEP = new Sheep("Sheep");
+    public static final Sheep INSTANCE = new Sheep("Sheep");
 
     private Sheep(String name){
         super(name);

@@ -12,7 +12,7 @@ public class CreateMap {
     private static final int P_FIELDS = 3;
     private static final Random RANDOM = new Random();
     private static final List<Direction> DIRECTIONS = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
-    private static final List<Biome> BIOMES = Arrays.asList(Forest.FOREST, Mountain.MOUNTAIN, Pasturage.PASTURAGE, AgrField.AGR_FIELD);
+    private static final List<Biome> BIOMES = Arrays.asList(Forest.INSTANCE, Mountain.INSTANCE, Pasturage.INSTANCE, AgrField.INSTANCE);
     private ArrayList<ArrayList<Position>> islands = new ArrayList<>();
 
     /**
@@ -145,7 +145,7 @@ public class CreateMap {
             for (int y = 0; y < board.getYAxis(); y++) {
                 Position pos = new Position(x, y);
                 if (board.isEmpty(pos)) {
-                    board.putCellAt(pos, new Cell(Sea.SEA));
+                    board.putCellAt(pos, new Cell(Sea.INSTANCE));
                 } else {
                     Biome randomBiome = BIOMES.get(RANDOM.nextInt(BIOMES.size()));
                     board.getCellAt(pos).setBiome(randomBiome);

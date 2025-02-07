@@ -13,8 +13,8 @@ public class CellTest {
 	@BeforeEach
 	public void before() {
 		t1 = new Cell();
-		t2 = new Cell(Sea.SEA);
-		t3 = new Cell(Forest.FOREST);
+		t2 = new Cell(Sea.INSTANCE);
+		t3 = new Cell(Forest.INSTANCE);
 	}
 
 	@Test
@@ -24,14 +24,14 @@ public class CellTest {
 		assertEquals(t3.getBuilding(),null);
 
 		assertEquals(t1.getBiome(),null);
-		assertEquals(t2.getBiome(),Sea.SEA);
-		assertEquals(t3.getBiome(),Forest.FOREST);
+		assertEquals(t2.getBiome(),Sea.INSTANCE);
+		assertEquals(t3.getBiome(),Forest.INSTANCE);
 	}
 
 	@Test
 	public void TestSetter() {
-		t1.setBiome(Mountain.MOUNTAIN);
-		assertEquals(t1.getBiome(),Mountain.MOUNTAIN);
+		t1.setBiome(Mountain.INSTANCE);
+		assertEquals(t1.getBiome(),Mountain.INSTANCE);
 	}
 
 	@Test
