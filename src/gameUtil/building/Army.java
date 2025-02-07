@@ -11,6 +11,7 @@ public class Army extends Building {
     private static final int DEFAULT_HARVEST_RATE = 1;
     private static final int DEFAULT_NB_SOLDIERS = 0;
     private static final String DEFAULT_NAME = "Army";
+    public static final Army INSTANCE = new Army(null);
         
     private int nbSoldiers;
 

@@ -9,6 +9,7 @@ public class AgrHolding extends Farm {
     
     private static final int DEFAULT_HARVEST_RATE = 2;
     private static final String DEFAULT_NAME = "Agricultural Holding";
+    public static final AgrHolding INSTANCE= new AgrHolding(null);
 
     /**
      * Constructs an Agricultural Holding building for the specified player with default values.

@@ -9,6 +9,7 @@ public class Farm extends Building {
     
     private static final int DEFAULT_HARVEST_RATE = 1;
     private static final String DEFAULT_NAME = "Farm";
+    public static final Farm INSTANCE= new Farm(null); 
 
     /**
      * Constructs a Farm building for the specified player with default settings.
