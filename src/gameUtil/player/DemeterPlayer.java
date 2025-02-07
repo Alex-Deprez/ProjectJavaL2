@@ -1,4 +1,5 @@
-package player;
+package gameUtil.player;
+
 
 
 
@@ -7,7 +8,7 @@ public class DemeterPlayer extends ConqueringPlayer{
     //Objective objective;
     int nbPoints;
 
-    public AresPlayer(String name){
+    public DemeterPlayer(String name){
         super(name);
         this.nbPoints = 30;
     }
