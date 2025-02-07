@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import gameUtil.player.*;
-import util.*;
+
 
 
 public class BuildingsTests {
@@ -17,24 +17,24 @@ public class BuildingsTests {
     private AgrHolding explo;
     @BeforeEach
 	public void before() {
-		farm = new Farm(null);
-        army = new Army(null);
-        harbor = new Harbor(null);
-        camp = new ArmyCamp(null,3);
-        explo = new AgrHolding(null);
+		farm = new Farm(new DemeterPlayer("Michel"));
+        army = new Army(new AresPlayer("Michelle"));
+        harbor = new Harbor(new DemeterPlayer("Michel"));
+        camp = new ArmyCamp(new AresPlayer("Michelle"),0);
+        explo = new AgrHolding(new DemeterPlayer("Michel"));
 	}
 
     @Test
     public void goodCreationTestsFarm(){
         assertEquals(farm.getHarvestRate(),1);
-        assertEquals(farm.getPlayer(),null);
+        assertEquals(farm.getPlayer(),new DemeterPlayer("Michel"));
         assertEquals(farm.getName(),"Farm");
     }
 
     @Test
     public void goodCreationTestsArmy(){
         assertEquals(army.getHarvestRate(),1);
-        assertEquals(army.getPlayer(),null);
+        assertEquals(army.getPlayer(),new AresPlayer("Michelle"));
         assertEquals(army.getName(),"Army");
         assertEquals(army.getNbSoldiers(),0);
 
@@ -43,14 +43,14 @@ public class BuildingsTests {
     @Test
     public void goodCreationTestsHarbor(){
         assertEquals(harbor.getHarvestRate(),0);
-        assertEquals(harbor.getPlayer(),null);
+        assertEquals(harbor.getPlayer(),new DemeterPlayer("Michel"));
         assertEquals(harbor.getName(),"Harbor");
     }
 
     @Test
     public void goodCreationTestsArmyCamp(){
         assertEquals(camp.getHarvestRate(),2);
-        assertEquals(camp.getPlayer(),null);
+        assertEquals(camp.getPlayer(),new AresPlayer("Michelle"));
         assertEquals(camp.getName(),"Army Camp");
         assertEquals(camp.getNbSoldiers(),0);
     }
@@ -59,7 +59,7 @@ public class BuildingsTests {
     public void goodCreationTestsAgrHoldings(){
                 
         assertEquals(explo.getHarvestRate(),2);
-        assertEquals(explo.getPlayer(),null);
+        assertEquals(explo.getPlayer(),new DemeterPlayer("Michel"));
         assertEquals(explo.getName(),"Agricultural Holding");
     }
 
