@@ -38,5 +38,6 @@ test:
 	javac -classpath junit-console.jar:classes test/map/*.java
 	javac -classpath junit-console.jar:classes test/gameUtil/item/*.java
 	javac -classpath junit-console.jar:classes test/gameUtil/biome/*.java
+	javac -classpath junit-console.jar:classes test/gameUtil/building/*.java
 	javac -classpath junit-console.jar:classes test/util/*.java
 	java -jar junit-console.jar -classpath test:classes -scan-classpath

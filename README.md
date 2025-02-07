@@ -159,13 +159,14 @@ revision de la vision sur les enums de biomes et resources.
 ## Semaine 5
 
 ### Ce qui a été réalisé
+Code de la classe de test de tout les buildings, debut du main pour le le livrable2 , reflexion sur les actions ou l'on verifie la possibilite de faire une action 
 
 ### Difficultés rencontrées
 
 ### Objectifs pour la semaine 6
 - (Alex)	
-- (Zakary)	
-- (Louis)	
+- (Zakary)	revoir le code de merge et check iland dnas create map comme le prof a dit (attention au break), continuer livrable2 
+- (Louis)	code de la classe demeter players et si le time ares aussi 
 - (Eliot)	
 
 ## Semaine 6
