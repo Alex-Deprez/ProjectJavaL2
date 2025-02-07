@@ -3,10 +3,10 @@ SRC_DIR = src
 CLASSES_DIR = classes
 
 SRC_FILES = \
-	src/gameUtil/biome/Biome.java \
-	src/gameUtil/building/Building.java \
+	src/gameUtil/biome/*.java \
+	src/gameUtil/building/*.java \
 	src/gameUtil/player/Player.java \
-	src/gameUtil/resource/Resource.java \
+	src/gameUtil/item/*.java \
 	src/map/CreateMap.java \
 	src/map/CreateMapMain.java \
 	src/util/Board.java \
@@ -32,7 +32,7 @@ jar:
 	jar cvfe livrable1.jar map.CreateMapMain -C classes .
 
 doc:
-	javadoc -sourcepath src -subpackages gameUtil.biome gameUtil.player gameUtil.resource map util -d docs
+	javadoc -sourcepath src -subpackages gameUtil.biome gameUtil.player gameUtil.item map util -d docs
 
 test:
 	javac -classpath junit-console.jar:classes test/map/*.java

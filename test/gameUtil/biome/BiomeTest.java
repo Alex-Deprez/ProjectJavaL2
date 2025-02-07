@@ -2,7 +2,7 @@ package gameUtil.biome;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import gameUtil.resource.*;
+import gameUtil.item.*;
 import util.*;
 
 public class BiomeTest {
