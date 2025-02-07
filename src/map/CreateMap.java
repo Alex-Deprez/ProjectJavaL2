@@ -123,8 +123,10 @@ public class CreateMap {
      */
     private void fusionIsland(ArrayList<ArrayList<Position>> islands) {
         int i = islands.size() - 1;
+        int save = 0;
         while(i >0){
             for (int j = i - 1; j >= 0; j--) {
+                save = i;
                 if (checkAllPos(islands.get(j), islands.get(i))) {
                     islands.get(i).addAll(islands.get(j));
                     islands.remove(islands.get(j));
@@ -132,6 +134,7 @@ public class CreateMap {
                 }
 
             }
+            i = save;
             i--;
 
         }

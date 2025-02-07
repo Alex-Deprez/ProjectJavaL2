@@ -44,6 +44,7 @@ public class CreateMapMain{
 		try {		
 			create.generateMap(board);
 			System.out.println(board.displayableGrid());
+			System.out.println(create.getIslands());
 
 		}
 		catch(Exception e){
