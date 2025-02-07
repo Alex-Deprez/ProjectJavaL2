@@ -1,7 +1,4 @@
 package action;
-import com.sun.jdi.InvalidTypeException;
-import org.junit.platform.console.shadow.picocli.CommandLine;
-import util.InvalidPositionException;
 import util.Position;
 
 import java.util.Scanner;
