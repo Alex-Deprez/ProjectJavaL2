@@ -8,7 +8,7 @@ import util.ConsoleColor;
  */
 public class Mountain extends Biome {
 
-    public static final Mountain MOUNTAIN = new Mountain("Mountain", Ore.ORE, ConsoleColor.YELLOW_BG);
+    public static final Mountain INSTANCE = new Mountain("Mountain", Ore.INSTANCE, ConsoleColor.YELLOW_BG);
 
     private Mountain(String name, Resource resource, String bgColor){
         super(name,resource,bgColor);
