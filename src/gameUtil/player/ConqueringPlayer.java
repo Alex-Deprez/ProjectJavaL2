@@ -4,6 +4,7 @@ import util.*;
 import gameUtil.item.*;
 import java.util.*;
 import static java.lang.Math.abs;
+import gameUtil.building.*;
 
 /**
  * Represents a player who's capable of conquering territories and managing items.
@@ -11,7 +12,7 @@ import static java.lang.Math.abs;
  */
 public abstract class ConqueringPlayer extends Player {
     
-    private HashMap<TradeType, List<Position>> territory;
+    private HashMap<Building, List<Position>> territory;
     private HashMap<Item, Integer> inventory;
 
     /**
@@ -25,10 +26,10 @@ public abstract class ConqueringPlayer extends Player {
     }
 
     /**
-     * Returns the territory of the player, organized by trade type and positions.
-     * @return a map of trade types to lists of positions
+     * Returns the territory of the player, organized by building and positions.
+     * @return a map of buildings to lists of positions
      */
-    public HashMap<TradeType, List<Position>> getTerritory() {
+    public HashMap<Building, List<Position>> getTerritory() {
         return this.territory;
     }
 
@@ -49,30 +50,42 @@ public abstract class ConqueringPlayer extends Player {
     }
 
     /**
-     * Adds a conquered position to the player's territory under a specific trade type.
-     * @param tradeType the trade type to associate with the position
+     * Adds a conquered position to the player's territory under a specific building.
+     * @param bat the building to associate with the position
      * @param position  the position to be added to the territory
      */
-    public void addConqueredPosition(TradeType tradeType, Position position) {
-        this.territory.get(tradeType).add(position);
+    public void addConqueredPosition(Building bat, Position position) {
+        List<Position> builds=this.territory.get(bat);
+        if(builds != null ){
+            builds.add(position);
+        }
+        else{
+            this.territory.put(bat,new ArrayList<Position>());
+            this.territory.get(bat).add(position);
+        }
+        
     }
 
     /**
-     * Removes a conquered position from the player's territory under a specific trade type.
-     * @param tradeType the trade type to which the position is associated
+     * Removes a conquered position from the player's territory under a specific building.
+     * @param bat the building to which the position is associated
      * @param position  the position to be removed from the territory
      */
-    public void removeConqueredPosition(TradeType tradeType, Position position) {
-        this.territory.get(tradeType).remove(position);
+    public void removeConqueredPosition(Building bat, Position position) {
+        List<Position> builds=this.territory.get(bat);
+        if(builds != null ){
+            builds.remove(position);
+        }
+
     }
 
     /**
-     * Upgrades a conquered position from one trade type to another.
-     * @param b1        the current trade type of the position
-     * @param b2        the new trade type to upgrade to
+     * Upgrades a conquered position from one building to another.
+     * @param b1        the current building of the position
+     * @param b2        the new building to upgrade to
      * @param position  the position to upgrade
      */
-    public void upgradeConqueredPosition(TradeType b1, TradeType b2, Position position) {
+    public void upgradeConqueredPosition(Building b1, Building b2, Position position) {
         this.removeConqueredPosition(b1, position);
         this.addConqueredPosition(b2, position);
     }
@@ -109,10 +122,22 @@ public abstract class ConqueringPlayer extends Player {
     /**
      * Checks if the player has enough resources to trade for a specific trade type.
      * @param tradeType the trade type to check resources for
-     * @return <code>true</code> if the player has enough resources, <code>false</code> otherwise
+     * @return list of batiment who player cant build 
      */
-    public boolean hasNecessaryItems(TradeType tradeType) {
-        // TODO: Implement logic to verify if the player has enough resources to trade for what they want
-        return false; // Placeholder return
+    public List<Building> hasNecessaryItems(TradeType tradeType) {
+        ArrayList<Building> res = new ArrayList<Building>();
+        for(Map.Entry<Building, HashMap<Item,Integer>> entry : tradeType.getTableCost().entrySet()){
+            boolean valid=true ;
+            for(Map.Entry<Item, Integer> cost : entry.getValue().entrySet()){
+                int x = this.inventory.get(cost.getKey());
+                if(x<cost.getValue()){
+                    valid = false;
+                }
+            }
+            if(valid){
+                res.add(entry.getKey());
+            }
+        }
+        return res; 
     }
 }
