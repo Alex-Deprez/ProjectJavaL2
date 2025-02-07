@@ -1,7 +1,6 @@
 package gameUtil.biome;
 
-import gameUtil.item.*;
-import util.ConsoleColor;
+import gameUtil.item.Resource;
 
 /**
  * Represents a biome with a name, associated resource and background color.
