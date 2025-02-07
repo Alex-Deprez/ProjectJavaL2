@@ -9,7 +9,6 @@ package gameUtil.player;
 public class AresPlayer extends ConqueringPlayer{
 
     //Objective objective;
-    int nbSoldiers;
 
     /**
      * Constructs an Aresplayer with the specified name and start with 30 soldiers.
@@ -17,17 +16,8 @@ public class AresPlayer extends ConqueringPlayer{
      */
     public AresPlayer(String name){
         super(name);
-        this.nbSoldiers = 30;
     }
 
     //getObjectives
-    /**
-     * Return the number of soldiers of the player
-     * @return the player's soldiers
-     */
-    public int getNbSoldiers(){
-        return this.nbSoldiers;
-
-    }
 
 }

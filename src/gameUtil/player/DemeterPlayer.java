@@ -1,5 +1,5 @@
 package gameUtil.player;
-
+import static java.lang.Math.abs;
 
 
 /**
@@ -12,7 +12,7 @@ public class DemeterPlayer extends ConqueringPlayer{
 
    
 
-    //Objective objective;
+
     int nbPoints;
 
     /**
@@ -24,7 +24,7 @@ public class DemeterPlayer extends ConqueringPlayer{
         this.nbPoints = 0;
     }
 
-    //getObjectives
+ 
 
     /**
      * Return the number of points of the plaer
@@ -33,6 +33,32 @@ public class DemeterPlayer extends ConqueringPlayer{
     public int getNbPoints(){
         return this.nbPoints;
 
+    }
+
+    /**
+     * Adds point to the player.
+     * The number of point added cannot be negative.
+     * @param nb the number of point to add
+     */
+    public void addPoint(int nb) {
+        this.updatePoint(abs(nb));
+    }
+
+   /**
+     * Removes point from the Player .
+     * The number of point removed cannot be negative.
+     * @param nb the number of Point to remove
+     */
+    public void removePoint(int nb) {
+        this.updatePoint(-abs(nb));
+    }
+
+    /**
+     * Updates the number of point of player.
+     * @param nb the number of point to update (can be positive or negative)
+     */
+    private void updatePoint(int nb) {
+        this.nbPoints += nb;
     }
 
 }
