@@ -1,69 +1,49 @@
 package gameUtil.item;
 
 import java.util.HashMap;
-import java.util.Map;
+import gameUtil.building.*;
 
 /**
  * Represents different types of trades available in the game.
  * Each trade type has an associated cost defined by a map of resources and their required quantities.
  */
-public enum TradeType {
+public class TradeType {
     
-	/**
-     * resources needed to build a Harbor
-     */
-    HARBOR(new HashMap<>(Map.of(Wood.INSTANCE, 1, Sheep.INSTANCE, 2))),
-    
-    /**
-     *  resources needed to build a Farm
-     */
-    FARM(new HashMap<>(Map.of(Wood.INSTANCE, 1, Ore.INSTANCE, 1))),
-    
-    /**
-     *  resources needed to build an Agricultural Holding
-     */
-    AGR_HOLDING(new HashMap<>(Map.of(Wood.INSTANCE, 2, Sheep.INSTANCE, 1, Wheat.INSTANCE, 1))),
-    
-    /**
-     *  resources needed to build an Army
-     */
-    ARMY(new HashMap<>(Map.of(Wood.INSTANCE, 1, Sheep.INSTANCE, 1, Wheat.INSTANCE, 1))),
-    
-    /**
-     *  resources needed to build an Army Camp
-     */
-    ARMY_CAMP(new HashMap<>(Map.of(Wood.INSTANCE, 2, Ore.INSTANCE, 3))),
-    
-    /**
-     *  resources needed to buy a Secret Weapon
-     */
-    SECRET_WEAPON(new HashMap<>(Map.of(Wood.INSTANCE, 1, Ore.INSTANCE, 1))),
-    
-    /**
-     * resources needed to buy a Thief
-     */
-    THIEF(new HashMap<>(Map.of(Wood.INSTANCE, 1, Ore.INSTANCE, 1, Wheat.INSTANCE, 1))),
-    
-    /**
-     *  resources needed to create 5 Soldiers
-     */
-    SOLDIERS_5(new HashMap<>(Map.of(Ore.INSTANCE, 1, Sheep.INSTANCE, 2, Wheat.INSTANCE, 2)));
 
-    private HashMap<Resource, Integer> cost;
+
+    private HashMap<Building, HashMap<Item,Integer>> tableCost;
 
     /**
      * Constructs a TradeType with the specified resource cost.
-     * @param cost a HashMap containing the resource requirements for this trade type
      */
-    private TradeType(HashMap<Resource, Integer> cost) {
-        this.cost = cost;
+    public TradeType() {
+        this.tableCost = new HashMap<>();
     }
 
     /**
-     * Retrieves the cost of the trade type.
+     * Retrun the table of cost od buildings
+     * @return the attivute tableCost
+     */
+    public HashMap<Building, HashMap<Item,Integer>> getTableCost(){
+        return this.tableCost;
+    }
+
+    /**
+     * Update teh table cost with a new batiment price 
+     * @param bat the batiment to add
+     * @param cost the cost to add of bat 
+     */
+    public void addCost(Building bat,HashMap<Item,Integer> cost){
+        this.tableCost.put(bat,cost);
+    }
+
+    /**
+     * Retrieves the cost of the buildings.
+     * @param bat the build we want to have cost 
      * @return a HashMap representing the required resources and their quantities
      */
-    public HashMap<Resource, Integer> getCost() {
-        return this.cost;
+    public HashMap<Item, Integer> getCost(Building bat) {
+        return this.tableCost.get(bat);
     }
+
 }

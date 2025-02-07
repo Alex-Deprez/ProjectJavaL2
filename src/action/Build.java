@@ -28,7 +28,7 @@ public class Build extends Action{
     }
 
 
-    private boolean canExecute(Board board,Position position) throws InvalidPositionException {
+    public boolean canExecute(Board board,Position position) throws InvalidPositionException {
         return board.getCellAt(position).fieldIsEmpty();
     }
 }

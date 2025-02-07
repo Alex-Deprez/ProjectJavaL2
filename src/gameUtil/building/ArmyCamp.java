@@ -10,6 +10,7 @@ public class ArmyCamp extends Army {
     private static final int DEFAULT_HARVEST_RATE = 2;
     private static final int DEFAULT_NB_SOLDIERS = 0;
     private static final String DEFAULT_NAME = "Army Camp";
+    public static final ArmyCamp INSTANCE = new ArmyCamp(null);
 
     /**
      * Constructs an Army Camp for the specified player with default values.
