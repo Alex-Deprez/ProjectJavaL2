@@ -1,7 +1,7 @@
 package gameUtil.player;
 
 import util.*;
-import gameUtil.resource.*;
+import gameUtil.item.*;
 import java.util.*;
 import static java.lang.Math.abs;
 
