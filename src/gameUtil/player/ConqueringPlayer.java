@@ -6,13 +6,13 @@ import java.util.*;
 import static java.lang.Math.abs;
 
 /**
- * Represents a player who is capable of conquering territories and managing resources.
- * This player has an inventory of resources and a territory that contains conquered positions.
+ * Represents a player who's capable of conquering territories and managing items.
+ * This player has an inventory of items and a territory that contains conquered positions.
  */
 public abstract class ConqueringPlayer extends Player {
     
     private HashMap<TradeType, List<Position>> territory;
-    private HashMap<Resource, Integer> inventory;
+    private HashMap<Item, Integer> inventory;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -33,10 +33,10 @@ public abstract class ConqueringPlayer extends Player {
     }
 
     /**
-     * Returns the inventory of resources the player owns, mapped to quantities.
-     * @return a map of resources to their quantities
+     * Returns the inventory of items the player owns, mapped to quantities.
+     * @return a map of items to their quantities
      */
-    public HashMap<Resource, Integer> getInventory() {
+    public HashMap<Item, Integer> getInventory() {
         return this.inventory;
     }
 
@@ -78,32 +78,32 @@ public abstract class ConqueringPlayer extends Player {
     }
 
     /**
-     * Adds a specified amount of a resource to the player's inventory.
-     * @param resource the resource to add
-     * @param number   the number of the resource to add
+     * Adds a specified amount of a item to the player's inventory.
+     * @param item      the item to add
+     * @param number    the number of the item to add
      */
-    public void addResource(Resource resource, Integer number) {
-        this.updateResource(resource, abs(number));
+    public void addItem(Item item, Integer number) {
+        this.updateItem(item, abs(number));
     }
 
     /**
-     * Removes a specified amount of a resource from the player's inventory.
-     * @param resource the resource to remove
-     * @param number   the number of the resource to remove
+     * Removes a specified amount of a item from the player's inventory.
+     * @param item      the item to remove
+     * @param number    the number of the item to remove
      */
-    public void removeResource(Resource resource, Integer number) {
-        this.updateResource(resource, -abs(number));
+    public void removeItem(Item item, Integer number) {
+        this.updateItem(item, -abs(number));
     }
 
     /**
-     * Updates the amount of a resource in the player's inventory.
-     * @param resource the resource to update
-     * @param number   the change in the number of the resource (positive or negative)
+     * Updates the amount of a item in the player's inventory.
+     * @param item      the item to update
+     * @param number    the change in the number of the item (positive or negative)
      */
-    private void updateResource(Resource resource, Integer number) {
-        HashMap<Resource, Integer> inv = this.getInventory();
-        int currentNb = inv.get(resource);
-        inv.replace(resource, currentNb + (number));
+    private void updateItem(Item item, Integer number) {
+        HashMap<Item, Integer> inv = this.getInventory();
+        int currentNb = inv.get(item);
+        inv.replace(item, currentNb + (number));
     }
 
     /**
@@ -111,7 +111,7 @@ public abstract class ConqueringPlayer extends Player {
      * @param tradeType the trade type to check resources for
      * @return <code>true</code> if the player has enough resources, <code>false</code> otherwise
      */
-    public boolean hasNecessaryResources(TradeType tradeType) {
+    public boolean hasNecessaryItems(TradeType tradeType) {
         // TODO: Implement logic to verify if the player has enough resources to trade for what they want
         return false; // Placeholder return
     }

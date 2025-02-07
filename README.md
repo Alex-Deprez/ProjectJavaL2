@@ -45,7 +45,7 @@ Vous pouvez consulter le [pseudo-code](pseudoCodeAlgoGeneration.txt) de l'algori
 - Remplacer des énumérations comme Biome et Ressource par une hiérarchie utilisant des sous-classes "atomiques".
 
 
-#### COMMANDES
+#### COMMANDES (obsolètes)
 - générer la javadoc : ```make doc```
 - nettoyer les .class : ```make clean```
 - compilation des classes du livrable1 : ```make```

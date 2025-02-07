@@ -4,26 +4,11 @@ import gameUtil.resource.Resource;
 import util.ConsoleColor;
 
 /**
- * Represents different types of biomes, each with an associated resource and background color.
+ * Represents a biome with a name, associated resource and background color.
  */
-public enum Biome {
-
-    /** Sea biome */
-    SEA("Sea", Resource.NONE, ConsoleColor.BLUE_BG),
-
-    /** Forest biome */
-    FOREST("Forest", Resource.WOOD, ConsoleColor.GREEN_BG),
-
-    /** Pasturage biome */
-    PASTURAGE("Pasturage", Resource.SHEEP, ConsoleColor.GREEN_BG_BRIGHT),
-
-    /** Agricultural Field biome */
-    AGR_FIELD("Agricultural Field", Resource.WHEAT, ConsoleColor.YELLOW_BG_BRIGHT),
-
-    /** Mountain biome */
-    MOUNTAIN("Mountain", Resource.ORE, ConsoleColor.YELLOW_BG);
-
-    private String name;
+public abstract class Biome {
+	
+	private String name;
     private Resource resource;
     private String bgColor;
 
@@ -33,7 +18,7 @@ public enum Biome {
      * @param resource the resource associated with the biome
      * @param bgColor  the background color representing the biome
      */
-    private Biome(String name, Resource resource, String bgColor) {
+    protected Biome(String name, Resource resource, String bgColor) {
         this.name = name;
         this.resource = resource;
         this.bgColor = bgColor;

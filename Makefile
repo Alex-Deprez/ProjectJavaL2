@@ -3,18 +3,18 @@ SRC_DIR = src
 CLASSES_DIR = classes
 
 SRC_FILES = \
-    src/gameUtil/biome/Biome.java \
-    src/gameUtil/building/Building.java \
-    src/gameUtil/player/Player.java \
-    src/gameUtil/resource/Resource.java \
-    src/map/CreateMap.java \
-    src/map/CreateMapMain.java \
-    src/util/Board.java \
-    src/util/Cell.java \
-    src/util/ConsoleColor.java \
-    src/util/Direction.java \
-    src/util/InvalidPositionException.java \
-    src/util/Position.java
+	src/gameUtil/biome/Biome.java \
+	src/gameUtil/building/Building.java \
+	src/gameUtil/player/Player.java \
+	src/gameUtil/resource/Resource.java \
+	src/map/CreateMap.java \
+	src/map/CreateMapMain.java \
+	src/util/Board.java \
+	src/util/Cell.java \
+	src/util/ConsoleColor.java \
+	src/util/Direction.java \
+	src/util/InvalidPositionException.java \
+	src/util/Position.java
 
 CLASS_FILES = $(patsubst $(SRC_DIR)/%.java, $(CLASSES_DIR)/%.class, $(SRC_FILES))
 
@@ -33,3 +33,10 @@ jar:
 
 doc:
 	javadoc -sourcepath src -subpackages gameUtil.biome gameUtil.player gameUtil.resource map util -d docs
+
+test:
+	javac -classpath junit-console.jar:classes test/map/*.java
+	javac -classpath junit-console.jar:classes test/gameUtil/item/*.java
+	javac -classpath junit-console.jar:classes test/gameUtil/biome/*.java
+	javac -classpath junit-console.jar:classes test/util/*.java
+	java -jar junit-console.jar -classpath test:classes -scan-classpath

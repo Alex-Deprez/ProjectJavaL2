@@ -1,0 +1,13 @@
+package gameUtil.item;
+
+/**
+ * Represents ore that can be harvested in a biome or traded.
+ */
+public class Ore extends Resource {
+
+    public static final Ore ORE = new Ore("Ore");
+
+    private Ore(String name){
+        super(name);
+    }
+}
