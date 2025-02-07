@@ -53,7 +53,7 @@ public abstract class MovingBuilding extends Building {
     public String toString() {
         return "This " + this.getName() + " is owned by " + this.getPlayer().getName() + 
                ", has a harvest rate of " + this.getHarvestRate() +
-               ", can move " + this.getClassicSpeed() + " case(s) horizontally/vertically and " + 
-               this.getDiagonalSpeed() + " case(s) diagonally";
+               ", can move " +  this.getClassicSpeed() + " case(s) horizontally/vertically and " +
+                this.getDiagonalSpeed() + " case(s) diagonally";
     }
 }

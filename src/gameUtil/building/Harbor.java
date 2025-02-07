@@ -18,6 +18,9 @@ public class Harbor extends Building {
         super(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE);
     }
 
+    public Harbor newInstanceOf(Player player, String name, int harvestRate) {
+        return new Harbor(player);
+    }
     /**
      * Upgrades the Harbor. In this case, the Harbor cannot be upgraded.
      * @return the current instance of the Harbor (no upgrade occurs)
