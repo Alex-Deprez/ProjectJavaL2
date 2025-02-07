@@ -36,7 +36,7 @@ public class CreateMapTest {
         for (int row = 0; row < board.getYAxis(); row++){
             for (int col = 0; col < board.getXAxis(); col++){
                 Cell cell = board.getCellAt(new Position(col,row));
-                if ((cell == null) /*&& (cell.getBiome() == Biome.SEA)*/){
+                if ((cell.getBiome() == Sea.SEA)){
                     nbSea++;
                 }
 
