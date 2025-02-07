@@ -1,5 +1,6 @@
 package action;
 
+import gameUtil.player.Player;
 import util.Board;
 
 public abstract class Action {
@@ -13,6 +14,6 @@ public abstract class Action {
         return this.name;
     }
 
-    public abstract void execute(Board board);
+    public abstract void execute(Board board, Player player)throws Exception;
 
 }

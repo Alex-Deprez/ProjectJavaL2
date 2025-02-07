@@ -44,6 +44,7 @@ public class CreateMapMain{
 		try {		
 			create.generateMap(board);
 			System.out.println(board.displayableGrid());
+
 		}
 		catch(Exception e){
 			System.out.println(e);

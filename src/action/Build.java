@@ -1,5 +1,6 @@
 package action;
 import gameUtil.building.*;
+import gameUtil.player.Player;
 import util.Board;
 import util.InvalidPositionException;
 import util.Position;
@@ -15,13 +16,12 @@ public class Build extends Action{
         this.buildings = buildings;
     }
 
-    public void execute(Board board)  {
-        Position position = null;
-
-
-        while(position == null) {
-            position = ChoosePosition.choose();
-        }
+    public void execute(Board board, Player player)  throws InvalidPositionException{
+        Position position;
+        Building building;
+        building = ChooseBuilding.choose(this.buildings);
+        position = ChoosePosition.choose(board);
+        board.getCellAt(position).setBuilding(building);
     }
     public void addBuilding(Building building) {
         this.buildings.add(building);

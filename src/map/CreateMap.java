@@ -109,8 +109,6 @@ public class CreateMap {
             for (Direction dir : DIRECTIONS) {
                 Position posNeighbor = new Position(pos.getX() + dir.getDeltaX(), pos.getY() + dir.getDeltaY());
                 if (i1.contains(posNeighbor)) {
-                    i1.addAll(i2);
-                    islands.remove(i2);
                     return true;
                 }
             }
@@ -124,13 +122,18 @@ public class CreateMap {
      * @param islands The list of islands on the board.
      */
     private void fusionIsland(ArrayList<ArrayList<Position>> islands) {
-        for (int i = islands.size() - 1; i > 0; i--) {
+        int i = islands.size() - 1;
+        while(i >0){
             for (int j = i - 1; j >= 0; j--) {
                 if (checkAllPos(islands.get(j), islands.get(i))) {
-                    i = islands.size();
-                    break;
+                    islands.get(i).addAll(islands.get(j));
+                    islands.remove(islands.get(j));
+                    i--;
                 }
+
             }
+            i--;
+
         }
     }
 
