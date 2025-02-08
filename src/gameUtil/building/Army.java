@@ -71,7 +71,7 @@ public class Army extends Building {
         }
     }
 
-    public Army newInstanceOf(Player player, String name, int harvestRate) {
+    public Army newInstanceOf(Player player) {
         return new Army(player);
     }
     /**

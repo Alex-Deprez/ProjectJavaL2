@@ -34,7 +34,7 @@ public class Farm extends Building {
      * @return a string describing the Farm, its owner, and its harvest rate
      */
 
-    public Farm newInstanceOf(Player player, String name, int harvestRate) {
+    public Farm newInstanceOf(Player player) {
         return new Farm(player);
     }
     /**

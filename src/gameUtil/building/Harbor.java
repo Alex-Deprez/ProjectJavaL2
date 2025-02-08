@@ -19,7 +19,7 @@ public class Harbor extends Building {
         super(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE);
     }
 
-    public Harbor newInstanceOf(Player player, String name, int harvestRate) {
+    public Harbor newInstanceOf(Player player) {
         return new Harbor(player);
     }
     /**
