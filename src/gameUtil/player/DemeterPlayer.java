@@ -13,52 +13,52 @@ public class DemeterPlayer extends ConqueringPlayer{
    
 
 
-    int nbPoints;
+	int nbPoints;
 
-    /**
-     * Constructs a Demeterplayer with the specified name and put the number of points to 0.
-     * @param name the name of the player
-     */
-    public DemeterPlayer(String name){
-        super(name);
-        this.nbPoints = 0;
-    }
+	/**
+	 * Constructs a Demeter player with the specified name and put the number of points to 0.
+	 * @param name the name of the player
+	 */
+	public DemeterPlayer(String name){
+		super(name);
+		this.nbPoints = 0;
+	}
 
  
 
-    /**
-     * Return the number of points of the plaer
-     * @return the player's points
-     */
-    public int getNbPoints(){
-        return this.nbPoints;
+	/**
+	 * Return the number of points of the plaer
+	 * @return the player's points
+	 */
+	public int getNbPoints(){
+		return this.nbPoints;
 
-    }
+	}
 
-    /**
-     * Adds point to the player.
-     * The number of point added cannot be negative.
-     * @param nb the number of point to add
-     */
-    public void addPoint(int nb) {
-        this.updatePoint(abs(nb));
-    }
+	/**
+	 * Adds point to the player.
+	 * The number of point added cannot be negative.
+	 * @param nb the number of point to add
+	 */
+	public void addPoint(int nb) {
+		this.updatePoint(abs(nb));
+	}
 
    /**
-     * Removes point from the Player .
-     * The number of point removed cannot be negative.
-     * @param nb the number of Point to remove
-     */
-    public void removePoint(int nb) {
-        this.updatePoint(-abs(nb));
-    }
+	 * Removes point from the Player .
+	 * The number of point removed cannot be negative.
+	 * @param nb the number of Point to remove
+	 */
+	public void removePoint(int nb) {
+		this.updatePoint(-abs(nb));
+	}
 
-    /**
-     * Updates the number of point of player.
-     * @param nb the number of point to update (can be positive or negative)
-     */
-    private void updatePoint(int nb) {
-        this.nbPoints += nb;
-    }
+	/**
+	 * Updates the number of point of player.
+	 * @param nb the number of point to update (can be positive or negative)
+	 */
+	private void updatePoint(int nb) {
+		this.nbPoints += nb;
+	}
 
 }

@@ -8,16 +8,16 @@ package gameUtil.player;
 
 public class AresPlayer extends ConqueringPlayer{
 
-    //Objective objective;
+	//Objective objective;
 
-    /**
-     * Constructs an Aresplayer with the specified name and start with 30 soldiers.
-     * @param name the name of the player
-     */
-    public AresPlayer(String name){
-        super(name);
-    }
+	/**
+	 * Constructs an Ares player with the specified name and start with 30 soldiers.
+	 * @param name the name of the player
+	 */
+	public AresPlayer(String name){
+		super(name);
+	}
 
-    //getObjectives
+	//getObjective
 
 }

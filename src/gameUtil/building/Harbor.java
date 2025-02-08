@@ -6,27 +6,29 @@ import gameUtil.player.*;
  * A Harbor has a default harvest rate of 0.
  */
 public class Harbor extends Building {
-    
-    private static final int DEFAULT_HARVEST_RATE = 0;
-    private static final String DEFAULT_NAME = "Harbor";
-    public static final Harbor INSTANCE=new Harbor(null); 
+	
+	private static final int DEFAULT_HARVEST_RATE = 0;
+	private static final String DEFAULT_NAME = "Harbor";
+	public static final Harbor INSTANCE=new Harbor(null); 
 
-    /**
-     * Constructs a Harbor building for the specified player.
-     * @param player the player who owns the Harbor
-     */
-    public Harbor(Player player) {
-        super(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE);
-    }
+	/**
+	 * Constructs a Harbor building for the specified player.
+	 * @param player the player who owns the Harbor
+	 */
+	public Harbor(Player player) {
+		super(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE);
+	}
 
-    public Harbor newInstanceOf(Player player, String name, int harvestRate) {
-        return new Harbor(player);
-    }
-    /**
-     * Upgrades the Harbor. In this case, the Harbor cannot be upgraded.
-     * @return the current instance of the Harbor (no upgrade occurs)
-     */
-    public Building upgrade() {
-        return this;
-    }
+	// JAVADOC
+	public Harbor newInstanceOf(Player player, String name, int harvestRate) {
+		return new Harbor(player);
+	}
+	
+	/**
+	 * Upgrades the Harbor. In this case, the Harbor cannot be upgraded.
+	 * @return the current instance of the Harbor (no upgrade occurs)
+	 */
+	public Building upgrade() {
+		return this;
+	}
 }

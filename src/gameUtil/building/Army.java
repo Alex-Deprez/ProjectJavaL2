@@ -7,78 +7,81 @@ import static java.lang.Math.abs;
  * An Army has a certain number of soldiers, generates resources with a default harvest rate and can be upgraded to an Army Camp.
  */
 public class Army extends Building {
-    
-    private static final int DEFAULT_HARVEST_RATE = 1;
-    private static final int DEFAULT_NB_SOLDIERS = 0;
-    private static final String DEFAULT_NAME = "Army";
-    public static final Army INSTANCE = new Army(null);
-        
-    private int nbSoldiers;
+	
+	private static final int DEFAULT_HARVEST_RATE = 1;
+	private static final int DEFAULT_NB_SOLDIERS = 0;
+	private static final String DEFAULT_NAME = "Army";
+	public static final Army INSTANCE = new Army(null);
+		
+	private int nbSoldiers;
 
-    /**
-     * Constructs an Army building for the specified player with default values.
-     * @param player the player who owns the Army
-     */
-    public Army(Player player) {
-        this(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE, DEFAULT_NB_SOLDIERS);
-    }
-    
-    /**
-     * Constructs an Army with a specified player, name, harvest rate, and number of soldiers.
-     * @param player      the player who owns the Army
-     * @param name        the name of the Army
-     * @param harvestRate the harvest rate of the Army
-     * @param nbSoldiers  the number of soldiers in the Army
-     */
-    protected Army(Player player, String name, int harvestRate, int nbSoldiers) {
-        super(player, name, harvestRate);
-//        this.nbSoldiers = nbSoldiers;
-    }
-    /**
-     * Returns the number of soldiers in the Army.
-     * @return the number of soldiers
-     */
-    public int getNbSoldiers() {
-        return this.nbSoldiers;
-    }
+	/**
+	 * Constructs an Army building for the specified player with default values.
+	 * @param player the player who owns the Army
+	 */
+	public Army(Player player) {
+		this(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE, DEFAULT_NB_SOLDIERS);
+	}
+	
+	/**
+	 * Constructs an Army with a specified player, name, harvest rate, and number of soldiers.
+	 * @param player      the player who owns the Army
+	 * @param name        the name of the Army
+	 * @param harvestRate the harvest rate of the Army
+	 * @param nbSoldiers  the number of soldiers in the Army
+	 */
+	protected Army(Player player, String name, int harvestRate, int nbSoldiers) {
+		super(player, name, harvestRate);
+        this.nbSoldiers = nbSoldiers;
+	}
+	
+	/**
+	 * Returns the number of soldiers in the Army.
+	 * @return the number of soldiers
+	 */
+	public int getNbSoldiers() {
+		return this.nbSoldiers;
+	}
 
-    /**
-     * Adds soldiers to the Army.
-     * The number of soldiers added cannot be negative.
-     * @param nb the number of soldiers to add
-     */
-    public void addSoldiers(int nb) {
-        this.updateSoldiers(abs(nb));
-    }
+	/**
+	 * Adds soldiers to the Army.
+	 * The number of soldiers added cannot be negative.
+	 * @param nb the number of soldiers to add
+	 */
+	public void addSoldiers(int nb) {
+		this.updateSoldiers(abs(nb));
+	}
 
-    /**
-     * Removes soldiers from the Army.
-     * The number of soldiers removed cannot be negative.
-     * @param nb the number of soldiers to remove
-     */
-    public void removeSoldiers(int nb) {
-        this.updateSoldiers(-abs(nb));
-    }
+	/**
+	 * Removes soldiers from the Army.
+	 * The number of soldiers removed cannot be negative.
+	 * @param nb the number of soldiers to remove
+	 */
+	public void removeSoldiers(int nb) {
+		this.updateSoldiers(-abs(nb));
+	}
 
-    /**
-     * Updates the number of soldiers in the Army.
-     * @param nb the number of soldiers to update (can be positive or negative)
-     */
-    private void updateSoldiers(int nb) {
-        this.nbSoldiers += nb;
-        if(this.getNbSoldiers()<0){
-            this.nbSoldiers = 0;
-        }
-    }
+	/**
+	 * Updates the number of soldiers in the Army.
+	 * @param nb the number of soldiers to update (can be positive or negative)
+	 */
+	private void updateSoldiers(int nb) {
+		this.nbSoldiers += nb;
+		if(this.getNbSoldiers()<0){
+			this.nbSoldiers = 0;
+		}
+	}
 
-    public Army newInstanceOf(Player player, String name, int harvestRate) {
-        return new Army(player, name, harvestRate, DEFAULT_NB_SOLDIERS);
-    }
-    /**
-     * Upgrades the Army to an Army Camp.
-     * @return the upgraded ArmyCamp
-     */
-    public ArmyCamp upgrade() {
-        return new ArmyCamp(this.getPlayer(), this.getNbSoldiers());
-    }
+	// JAVADOC
+	public Army newInstanceOf(Player player, String name, int harvestRate) {
+		return new Army(player, name, harvestRate, DEFAULT_NB_SOLDIERS);
+	}
+	
+	/**
+	 * Upgrades the Army to an Army Camp.
+	 * @return the upgraded ArmyCamp
+	 */
+	public ArmyCamp upgrade() {
+		return new ArmyCamp(this.getPlayer(), this.getNbSoldiers());
+	}
 }

@@ -5,7 +5,6 @@ package util;
  */
 public class Board {
 
-    public boolean getX;
     private int xAxis;
     private int yAxis;
     private Cell[][] grid;
