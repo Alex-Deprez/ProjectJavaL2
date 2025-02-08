@@ -33,9 +33,7 @@ public class Farm extends Building {
      * Returns a string representation of the Farm.
      * @return a string describing the Farm, its owner, and its harvest rate
      */
-    public String toString() {
-        return "This farm is owned by " + this.getPlayer().getName() + " and has a harvest rate of " + this.getHarvestRate();
-    }
+
     public Farm newInstanceOf(Player player, String name, int harvestRate) {
         return new Farm(player, name, harvestRate);
     }
