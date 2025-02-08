@@ -30,8 +30,8 @@ public class Farm extends Building {
 	}
 	
 	// JAVADOC
-	public Farm newInstanceOf(Player player, String name, int harvestRate) {
-		return new Farm(player, name, harvestRate);
+	public Farm newInstanceOf(Player player) {
+		return new Farm(player);
 	}
 	
 	/**

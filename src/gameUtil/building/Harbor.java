@@ -20,7 +20,7 @@ public class Harbor extends Building {
 	}
 
 	// JAVADOC
-	public Harbor newInstanceOf(Player player, String name, int harvestRate) {
+	public Harbor newInstanceOf(Player player) {
 		return new Harbor(player);
 	}
 	

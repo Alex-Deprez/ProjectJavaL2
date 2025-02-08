@@ -73,8 +73,8 @@ public class Army extends Building {
 	}
 
 	// JAVADOC
-	public Army newInstanceOf(Player player, String name, int harvestRate) {
-		return new Army(player, name, harvestRate, DEFAULT_NB_SOLDIERS);
+	public Army newInstanceOf(Player player) {
+		return new Army(player);
 	}
 	
 	/**
