@@ -53,7 +53,7 @@ public abstract class Building {
      */
     public abstract Building upgrade();
 
-    protected abstract Building newInstanceOf(Player player, String name, int harvestRate);
+    protected abstract Building newInstanceOf(Player player);
 
     /**
      * Returns a string representation of the building.

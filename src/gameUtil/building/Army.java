@@ -72,7 +72,7 @@ public class Army extends Building {
     }
 
     public Army newInstanceOf(Player player, String name, int harvestRate) {
-        return new Army(player, name, harvestRate, DEFAULT_NB_SOLDIERS);
+        return new Army(player);
     }
     /**
      * Upgrades the Army to an Army Camp.

@@ -35,7 +35,7 @@ public class Farm extends Building {
      */
 
     public Farm newInstanceOf(Player player, String name, int harvestRate) {
-        return new Farm(player, name, harvestRate);
+        return new Farm(player);
     }
     /**
      * Upgrades the Farm to an Agricultural Holding.
