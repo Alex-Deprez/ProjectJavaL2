@@ -7,7 +7,7 @@ import gameUtil.player.*;
  */
 public class Harbor extends Building {
     
-    private static final int DEFAULT_HARVEST_RATE = 0;
+    private static final int DEFAULT_HARVEST_RATE = 1;
     private static final String DEFAULT_NAME = "Harbor";
     public static final Harbor INSTANCE=new Harbor(null); 
 
