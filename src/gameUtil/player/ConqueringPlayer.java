@@ -122,12 +122,12 @@ public abstract class ConqueringPlayer extends Player {
 
     /**
      * Checks if the player has enough resources to trade for a specific trade type.
-     * @param tradeType the trade type to check resources for
+     * @param buildingsCost the trade type to check resources for
      * @return list of batiment who player cant build 
      */
-    public List<Building> hasNecessaryItems(TradeType tradeType) {
+    public List<Building> hasNecessaryItems(BuildingsCost buildingsCost) {
         ArrayList<Building> res = new ArrayList<Building>();
-        for(Map.Entry<Building, HashMap<Item,Integer>> entry : tradeType.getTableCost().entrySet()){
+        for(Map.Entry<Building, HashMap<Item,Integer>> entry : buildingsCost.getTableCost().entrySet()){
             boolean valid=true ;
             for(Map.Entry<Item, Integer> cost : entry.getValue().entrySet()){
                 int x = this.inventory.get(cost.getKey());
