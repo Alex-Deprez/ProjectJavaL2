@@ -34,7 +34,7 @@ public class MainTempAction {
                     }
                 }
             }
-            System.out.println("nombre de bâtiments sur la map " + cpt);
+            System.out.println("nombre de bâtiments sur la map est de " + cpt);
         }
         catch(Exception e) {
             System.out.println(e);

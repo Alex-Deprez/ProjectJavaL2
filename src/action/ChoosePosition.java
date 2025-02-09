@@ -10,9 +10,12 @@ import java.util.Scanner;
 public class ChoosePosition {
     public static void usage() {
         System.out.println("Usage: input : <xAxis> <yAxis>");
-        System.out.println("  où <xAxis>(int>0) et <yAxis>(int>0) correspondent aux coordonnées sur les axes x et y du plateau.");
-		System.out.println("La position choisit pour ce bâtiment doit être sur un biome terrestre et sur une position non occupé par un autre bâtiment");
+        System.out.println(" où <xAxis>(int>0) et <yAxis>(int>0) correspondent aux coordonnées sur les axes x et y du plateau.");
+
     }
+	public static void badField() {
+		System.out.println("La position choisit pour ce bâtiment doit être sur un biome terrestre et sur une position non occupé par un autre bâtiment");
+	}
     
 	// JAVADOC
     public static Position choose(Board board) {
@@ -35,7 +38,7 @@ public class ChoosePosition {
 					position = new Position(x, y);
 					if(!board.getCellAt(position).fieldIsEmpty() || board.getCellAt(position).getBiome() == Sea.INSTANCE) {
 						position = null;
-						usage();
+						ChoosePosition.badField();
 					}
 				}
 				else {
