@@ -1,5 +1,6 @@
 package util;
 
+
 /**
  * Represents a position in a 2D environment on the x and y axis.
  */

@@ -3,6 +3,7 @@ package util;
 import gameUtil.biome.*;
 import gameUtil.building.*;
 
+
 /**
  * Represents a cell composed of a biome and optionally a building.
  */

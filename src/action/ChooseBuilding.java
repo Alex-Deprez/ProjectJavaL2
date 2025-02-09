@@ -1,16 +1,18 @@
 package action;
 
 import gameUtil.building.*;
-import util.Position;
-
 import java.util.ArrayList;
 import java.util.Scanner;
 
+
+//JAVADOC
 public class ChooseBuilding {
     public static void usage() {
         System.out.println("Usage: input : value");
         System.out.println("  où value(int>0 and int<value max) correspond aux indices proposés pour chaque bâtiment");
     }
+
+	// JAVADOC
     public static Building choose(ArrayList<Building> Building) {
         Scanner scanner = new Scanner(System.in);
         Building choosed = null;

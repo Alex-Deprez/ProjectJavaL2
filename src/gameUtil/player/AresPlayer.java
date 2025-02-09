@@ -1,17 +1,19 @@
 package gameUtil.player;
 
+
 /**
  * Represent a player made for the Ares game
  * This player got an objective based on Ares's objective possibilities
  * And a number of soldiers initialized to 30 
  */
 
+// TODO
 public class AresPlayer extends ConqueringPlayer{
 
     //Objective objective;
 
     /**
-     * Constructs an Aresplayer with the specified name and start with 30 soldiers.
+     * Constructs an Ares player with the specified name and start with 30 soldiers.
      * @param name the name of the player
      */
     public AresPlayer(String name){

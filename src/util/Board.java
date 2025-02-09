@@ -1,5 +1,6 @@
 package util;
 
+
 /**
  * Represents a game board consisting of a 2D grid of cells.
  */
@@ -92,7 +93,8 @@ public class Board {
         }
         return this.grid[position.getY()][position.getX()];
     }
-
+    
+    //TODO update display with symbols/letter for each building and initial for player
     /**
      * Returns a string representation of the grid.
      * @return a formatted string representation of the board

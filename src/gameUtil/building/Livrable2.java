@@ -7,6 +7,8 @@ import java.util.*;
 import map.CreateMap;
 import util.*;
 
+
+// JAVADOC
 public class Livrable2 {
 
     private static final int MIN_X = 10;

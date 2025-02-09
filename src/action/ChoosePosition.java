@@ -1,15 +1,18 @@
 package action;
+
 import util.Board;
 import util.Position;
-
 import java.util.Scanner;
 
+
+//JAVADOC
 public class ChoosePosition {
     public static void usage() {
         System.out.println("Usage: input : <xAxis> <yAxis>");
         System.out.println("  où <xAxis>(int>0) et <yAxis>(int>0) correspondent aux coordonnées sur les axes x et y du plateau.");
     }
-
+    
+	// JAVADOC
     public static Position choose(Board board) {
         Scanner scanner = new Scanner(System.in);
         Position pos = null;

@@ -1,6 +1,8 @@
 package gameUtil.building;
+
 import gameUtil.player.*;
 import static java.lang.Math.abs;
+
 
 /**
  * Represents an Army building in the game.
@@ -70,10 +72,12 @@ public class Army extends Building {
             this.nbSoldiers = 0;
         }
     }
-
+    
+    // JAVADOC
     public Army newInstanceOf(Player player) {
         return new Army(player);
     }
+    
     /**
      * Upgrades the Army to an Army Camp.
      * @return the upgraded ArmyCamp

@@ -1,5 +1,7 @@
 package gameUtil.building;
+
 import gameUtil.player.*;
+
 
 /**
  * Represents a Farm building in the game.
@@ -29,14 +31,11 @@ public class Farm extends Building {
         super(player, name, harvestRate);
     }
 
-    /**
-     * Returns a string representation of the Farm.
-     * @return a string describing the Farm, its owner, and its harvest rate
-     */
-
+	// JAVADOC
     public Farm newInstanceOf(Player player) {
         return new Farm(player);
     }
+    
     /**
      * Upgrades the Farm to an Agricultural Holding.
      * @return the upgraded Agricultural Holding

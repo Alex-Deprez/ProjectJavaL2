@@ -1,5 +1,6 @@
 package util;
 
+// TODO ask for @SuppressWarnings("<token>)
 /*
  * A class defining several constants to apply colors in the terminal
  */

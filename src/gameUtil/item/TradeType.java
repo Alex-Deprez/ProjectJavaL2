@@ -3,14 +3,13 @@ package gameUtil.item;
 import java.util.HashMap;
 import gameUtil.building.*;
 
+// FIXME
 /**
  * Represents different types of trades available in the game.
  * Each trade type has an associated cost defined by a map of resources and their required quantities.
  */
 public class TradeType {
     
-
-
     private HashMap<Building, HashMap<Item,Integer>> tableCost;
 
     /**
@@ -21,16 +20,16 @@ public class TradeType {
     }
 
     /**
-     * Retrun the table of cost od buildings
-     * @return the attivute tableCost
+     * Return the table of cost of buildings
+     * @return the attibute tableCost
      */
     public HashMap<Building, HashMap<Item,Integer>> getTableCost(){
         return this.tableCost;
     }
 
     /**
-     * Update teh table cost with a new batiment price 
-     * @param bat the batiment to add
+     * Update the table cost with a new building price 
+     * @param bat the builbing to add
      * @param cost the cost to add of bat 
      */
     public void addCost(Building bat,HashMap<Item,Integer> cost){
@@ -43,6 +42,7 @@ public class TradeType {
      * @return a HashMap representing the required resources and their quantities
      */
     public HashMap<Item, Integer> getCost(Building bat) {
+    	// FIXME
         return this.tableCost.get(bat);
     }
 

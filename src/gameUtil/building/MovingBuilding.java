@@ -1,5 +1,7 @@
 package gameUtil.building;
+
 import gameUtil.player.*;
+
 
 /**
  * Represents a moving building in the game.

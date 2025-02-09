@@ -3,6 +3,7 @@ package gameUtil.biome;
 import gameUtil.item.*;
 import util.ConsoleColor;
 
+
 /**
  * Represents a forest biome, wood resource associated.
  */

@@ -1,8 +1,10 @@
 package map;
+
 import java.util.*;
 import gameUtil.biome.*;
 import util.*;
 
+// TODO explode into several files
 /**
  * The CreateMap class is responsible for generating a game map,
  * including island placement, biome assignment, and map fusion.

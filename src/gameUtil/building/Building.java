@@ -1,5 +1,7 @@
 package gameUtil.building;
+
 import gameUtil.player.*;
+
 
 /**
  * Represents a building in the game.
@@ -53,6 +55,7 @@ public abstract class Building {
      */
     public abstract Building upgrade();
 
+    // JAVADOC
     protected abstract Building newInstanceOf(Player player);
 
     /**

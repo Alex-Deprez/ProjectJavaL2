@@ -1,29 +1,34 @@
 package util;
 
+
 /**
- * Defines 4 vector (2D, x and y axis) in order to move on a board/grid.
+ * Defines 8 vector (2D, x and y axis) in order to move on a board/grid.
  */
 public enum Direction {
     
-	/**
-     * North
-     */
+	/** North */
     N(0,-1),
     
-    /**
-     * South
-     */
+    /** South */
     S(0,1),
     
-    /**
-     * West
-     */
+    /** West */
     W(-1,0),
     
-    /**
-     * East
-     */
-    E(1,0);
+    /** North West */
+    NW(-1,-1),
+    
+    /** South West */
+    SW(-1,1),
+    
+    /** East */
+    E(1,0),
+	
+	/** North East */
+    NE(1,-1),
+    
+    /** South East */
+    SE(1,1);
     
     private final int deltaX;
     private final int deltaY;

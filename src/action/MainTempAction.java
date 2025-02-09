@@ -1,14 +1,14 @@
 package action;
+
 import gameUtil.building.*;
 import gameUtil.building.Harbor;
 import gameUtil.player.AresPlayer;
 import map.CreateMap;
 import util.*;
-
 import java.util.*;
 
-import static org.junit.Assert.assertTrue;
 
+// JAVADOC
 public class MainTempAction {
     public static void main(String[] args) {
         AresPlayer j1 = new AresPlayer("alex");

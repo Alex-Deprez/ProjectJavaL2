@@ -6,6 +6,7 @@ import java.util.*;
 import static java.lang.Math.abs;
 import gameUtil.building.*;
 
+
 /**
  * Represents a player who's capable of conquering territories and managing items.
  * This player has an inventory of items and a territory that contains conquered positions.
