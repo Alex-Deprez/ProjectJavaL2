@@ -1,5 +1,6 @@
 package action;
 
+import gameUtil.biome.Sea;
 import util.Board;
 import util.Position;
 import java.util.Scanner;
@@ -10,14 +11,15 @@ public class ChoosePosition {
     public static void usage() {
         System.out.println("Usage: input : <xAxis> <yAxis>");
         System.out.println("  où <xAxis>(int>0) et <yAxis>(int>0) correspondent aux coordonnées sur les axes x et y du plateau.");
+		System.out.println("La position choisit pour ce bâtiment doit être sur un biome terrestre et sur une position non occupé par un autre bâtiment");
     }
     
 	// JAVADOC
     public static Position choose(Board board) {
         Scanner scanner = new Scanner(System.in);
-        Position pos = null;
+        Position position = null;
         
-        while(pos == null) {
+        while(position == null) {
 
 	        System.out.println("Entrez les coordonnées (x, y) pour placer le bâtiment :");
 	        String input = scanner.nextLine(); // Lire toute la ligne
@@ -29,8 +31,13 @@ public class ChoosePosition {
 	        try {
 	            int x = Integer.parseInt(parts[0]); // Convertir en entier
 	            int y = Integer.parseInt(parts[1]);
-	            if (board.getXAxis() > x && board.getYAxis() > y) {
-					pos = new Position(x, y);}
+	            if (board.getXAxis() > x && board.getYAxis() > y ) {
+					position = new Position(x, y);
+					if(!board.getCellAt(position).fieldIsEmpty() || board.getCellAt(position).getBiome() == Sea.INSTANCE) {
+						position = null;
+						usage();
+					}
+				}
 				else {
 					ChoosePosition.usage();
 				}
@@ -40,6 +47,6 @@ public class ChoosePosition {
 	        }
         }
 		scanner.close();
-        return pos;
+        return position;
     }
 }

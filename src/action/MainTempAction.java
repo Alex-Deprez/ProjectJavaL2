@@ -4,6 +4,7 @@ import gameUtil.building.*;
 import gameUtil.building.Harbor;
 import gameUtil.player.AresPlayer;
 import map.CreateMap;
+import gameUtil.item.*;
 import util.*;
 import java.util.*;
 
@@ -34,6 +35,19 @@ public class MainTempAction {
                 }
             }
             System.out.println("nombre de bâtiments sur la map " + cpt);
+        }
+        catch(Exception e) {
+            System.out.println(e);
+        }
+        BuildingsCost b= new BuildingsCost();
+        HashMap<Item,Integer> nbOre = new HashMap<>();
+        HashMap<Item,Integer> nbWood = new HashMap<>();
+        nbOre.put(Ore.INSTANCE,5);
+        nbWood.put(Wood.INSTANCE,12);
+        b.addCost(f1,nbOre);
+        b.addCost(f1,nbWood);
+        try {
+            System.out.println(b.stringBuildingCost(f1));
         }
         catch(Exception e) {
             System.out.println(e);
