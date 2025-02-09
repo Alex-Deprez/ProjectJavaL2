@@ -12,12 +12,17 @@ public class BuildingsCost {
     private HashMap<Building, HashMap<Item,Integer>> tableCost;
 
     /**
-     * Constructs a BuildingsCost with the specified resource cost.
+     * Constructs a BuildingsCost empty
      */
     public BuildingsCost() {
         this.tableCost = new HashMap<>();
     }
-
+    /**
+     * Construct a BuildingsCost with the specified resource cost.
+     */
+    public BuildingsCost(HashMap<Building, HashMap<Item,Integer>> tableCost){
+        this.tableCost = tableCost;
+    }
     /**
      * Return the table of cost of buildings
      * @return the attibute tableCost
