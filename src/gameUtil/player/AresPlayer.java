@@ -7,7 +7,7 @@ package gameUtil.player;
  * And a number of soldiers initialized to 30 
  */
 
-// TODO
+// TODO start & finish class, based on the same pattern as demeter player
 public class AresPlayer extends ConqueringPlayer{
 
     //Objective objective;

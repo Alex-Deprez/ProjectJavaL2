@@ -3,7 +3,7 @@ package gameUtil.player;
 import static java.lang.Math.abs;
 
 // FIXME
-// TODO
+// TODO finish class
 /**
  * Represent a player made for the Demeter game
  * This player got an objective based on Demeter's objective possibilities

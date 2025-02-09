@@ -3,7 +3,7 @@ package gameUtil.item;
 import java.util.HashMap;
 import gameUtil.building.*;
 
-// FIXME
+// FIXME class name, content in general
 /**
  * Represents different types of trades available in the game.
  * Each trade type has an associated cost defined by a map of resources and their required quantities.
