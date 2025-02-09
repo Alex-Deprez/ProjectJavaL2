@@ -6,7 +6,7 @@ package gameUtil.item;
  */
 public abstract class Item {
 	
-	private String name;
+	private final String name;
 	
 	// JAVADOC
     protected Item(String name){

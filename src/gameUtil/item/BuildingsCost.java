@@ -10,7 +10,7 @@ import util.NonexistentBuilding;
  */
 public class BuildingsCost {
     
-    private HashMap<Building, HashMap<Item,Integer>> tableCost;
+    private final HashMap<Building, HashMap<Item,Integer>> tableCost;
 
     /**
      * Constructs a BuildingsCost with the specified resource cost.
