@@ -6,7 +6,7 @@ import gameUtil.player.AresPlayer;
 import gameUtil.player.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import util.NonexistentBuilding;
+import util.NonExistentBuildingException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -59,7 +59,7 @@ public class BuildingsCostTest {
     }
 
     @Test
-    public void testStringBuildingCost() throws NonexistentBuilding {
+    public void testStringBuildingCost() throws NonExistentBuildingException {
         buildingsCost.addCost(this.farm,new HashMap<>());
         assertEquals("Ce bâtiment ne nécessite pas de ressource",this.buildingsCost.stringBuildingCost(this.farm));
         buildingsCost.addCost(this.farm,this.map);
@@ -68,7 +68,7 @@ public class BuildingsCostTest {
 
     @Test
     public void testStringBuildingCostNonexistentBuilding()  {
-        assertThrows(NonexistentBuilding.class,()->buildingsCost.stringBuildingCost(this.farm));
+        assertThrows(NonExistentBuildingException.class,()->buildingsCost.stringBuildingCost(this.farm));
     }
 
 }
