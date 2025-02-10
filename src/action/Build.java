@@ -11,7 +11,7 @@ import java.util.ArrayList;
 //JAVADOC
 public class Build extends Action{
 
-    private ArrayList<Building> buildings;
+    private final ArrayList<Building> buildings;
 
 	// JAVADOC
     public Build(String name, ArrayList<Building> buildings) {

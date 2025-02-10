@@ -2,6 +2,7 @@ package gameUtil.item;
 
 import java.util.HashMap;
 import gameUtil.building.*;
+import util.NonexistentBuilding;
 
 /**
  * Represents different types of trades available in the game.
@@ -9,7 +10,7 @@ import gameUtil.building.*;
  */
 public class BuildingsCost {
     
-    private HashMap<Building, HashMap<Item,Integer>> tableCost;
+    private final HashMap<Building, HashMap<Item,Integer>> tableCost;
 
     /**
      * Constructs a BuildingsCost empty
@@ -37,7 +38,14 @@ public class BuildingsCost {
      * @param cost the cost to add of bat 
      */
     public void addCost(Building bat,HashMap<Item,Integer> cost){
-        this.tableCost.put(bat,cost);
+        if(cost != null){
+        if (!tableCost.containsKey(bat)){
+            tableCost.put(bat, cost);
+        }
+        else {
+            tableCost.get(bat).putAll(cost);
+        }
+        }
     }
 
     /**
@@ -47,6 +55,23 @@ public class BuildingsCost {
      */
     public HashMap<Item, Integer> getCost(Building bat) {
         return this.tableCost.get(bat);
+    }
+
+    public String stringBuildingCost(Building building) throws NonexistentBuilding {
+        String cost = "Pour poser ce bâtiment il faut :";
+        if (!tableCost.containsKey(building)){
+            throw new NonexistentBuilding("building " + building + " not found");
+        }
+        else {
+            if (!tableCost.get(building).isEmpty()) {
+                for (Item item : this.tableCost.get(building).keySet()) {
+                    cost += "\n" + this.getCost(building).get(item) + " " + item.toString();
+                }
+                return cost;
+            } else {
+                return "Ce bâtiment ne nécessite pas de ressource";
+            }
+        }
     }
 
 }
