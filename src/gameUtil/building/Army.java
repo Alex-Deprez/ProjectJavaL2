@@ -77,6 +77,10 @@ public class Army extends Building {
     public Army newInstanceOf(Player player) {
         return new Army(player);
     }
+
+    public Army generiqueInstance() {
+        return INSTANCE;
+    }
     
     /**
      * Upgrades the Army to an Army Camp.
