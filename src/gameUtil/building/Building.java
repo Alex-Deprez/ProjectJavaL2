@@ -32,7 +32,7 @@ public abstract class Building {
     public Player getPlayer() {
         return this.player;
     }
-
+    public abstract Building generiqueInstance();
     /**
      * Retrieves the harvest rate of the building.
      * @return the harvest rate
@@ -56,7 +56,7 @@ public abstract class Building {
     public abstract Building upgrade();
 
     // JAVADOC
-    protected abstract Building newInstanceOf(Player player);
+    public abstract Building newInstanceOf(Player player);
 
     /**
      * Returns a string representation of the building.

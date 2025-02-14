@@ -4,12 +4,15 @@ import java.util.HashMap;
 import gameUtil.building.*;
 import util.NonExistentBuildingException;
 
+import gameUtil.player.*;
+
+
 /**
  * Represents different types of trades available in the game.
  * Each trade type has an associated cost defined by a map of resources and their required quantities.
  */
 public class BuildingsCost {
-    
+    private final Player player;
     private final HashMap<Building, HashMap<Item,Integer>> tableCost;
 
     /**
@@ -17,12 +20,14 @@ public class BuildingsCost {
      */
     public BuildingsCost() {
         this.tableCost = new HashMap<>();
+        this.player = new AresPlayer("generique");
     }
     /**
      * Construct a BuildingsCost with the specified resource cost.
      */
     public BuildingsCost(HashMap<Building, HashMap<Item,Integer>> tableCost){
         this.tableCost = tableCost;
+        this.player = new AresPlayer("generique");
     }
     /**
      * Return the table of cost of buildings
@@ -34,38 +39,41 @@ public class BuildingsCost {
 
     /**
      * Update the table cost with a new building price 
-     * @param bat the building to add
-     * @param cost the cost to add of bat 
+
+     * @param building the builbing to add
+     * @param cost the cost to add of building
      */
-    public void addCost(Building bat,HashMap<Item,Integer> cost){
+    public void addCost(Building building,HashMap<Item,Integer> cost){
         if(cost != null){
-        if (!tableCost.containsKey(bat)){
-            tableCost.put(bat, cost);
+            Building b = building.generiqueInstance();
+            if (!tableCost.containsKey(b)){
+            tableCost.put(b, cost);
         }
         else {
-            tableCost.get(bat).putAll(cost);
+            tableCost.get(b).putAll(cost);
         }
         }
     }
 
     /**
      * Retrieves the cost of the buildings.
-     * @param bat the build we want to have cost 
+     * @param building the build we want to have cost
      * @return a HashMap representing the required resources and their quantities
      */
-    public HashMap<Item, Integer> getCost(Building bat) {
-        return this.tableCost.get(bat);
+    public HashMap<Item, Integer> getCost(Building building) {
+        return this.tableCost.get(building.generiqueInstance());
     }
 
     public String stringBuildingCost(Building building) throws NonExistentBuildingException {
         String cost = "Pour poser ce bâtiment il faut :";
-        if (!tableCost.containsKey(building)){
-            throw new NonExistentBuildingException("building " + building + " not found");
+        Building b = building.generiqueInstance();
+        if (!tableCost.containsKey(b)){
+            throw new NonExistentBuildingException("building " + b + " not found");
         }
         else {
-            if (!tableCost.get(building).isEmpty()) {
-                for (Item item : this.tableCost.get(building).keySet()) {
-                    cost += "\n" + this.getCost(building).get(item) + " " + item.toString();
+            if (!tableCost.get(b).isEmpty()) {
+                for (Item item : this.tableCost.get(b).keySet()) {
+                    cost += "\n" + this.getCost(b).get(item) + " " + item.toString();
                 }
                 return cost;
             } else {

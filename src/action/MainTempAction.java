@@ -47,7 +47,7 @@ public class MainTempAction {
         b.addCost(f1,nbOre);
         b.addCost(f1,nbWood);
         try {
-            System.out.println(b.stringBuildingCost(f1));
+            System.out.println(b.stringBuildingCost(new Farm(j1)));
         }
         catch(Exception e) {
             System.out.println(e);

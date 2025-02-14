@@ -1,11 +1,13 @@
 package gameUtil.building;
 
 import gameUtil.biome.Sea;
+import gameUtil.item.*;
 import gameUtil.player.AresPlayer;
 import gameUtil.player.DemeterPlayer;
 import java.util.*;
 import map.CreateMap;
 import util.*;
+import util.NonExistentBuildingException;
 
 
 // JAVADOC
@@ -60,6 +62,20 @@ public class Livrable2 {
         listBuild.add(new Army(p2));
         listBuild.add(new ArmyCamp(p2));
 
+        BuildingsCost cost = new BuildingsCost();
+        cost.addCost(Harbor.INSTANCE, new HashMap<>(Map.of(Sheep.INSTANCE, 2, Wood.INSTANCE, 1)));
+        cost.addCost(Farm.INSTANCE, new HashMap<>(Map.of(Ore.INSTANCE, 1, Wood.INSTANCE, 1)));
+        cost.addCost(AgrHolding.INSTANCE, new HashMap<>(Map.of(Sheep.INSTANCE, 1, Wood.INSTANCE, 2, Wheat.INSTANCE, 1)));
+        cost.addCost(Army.INSTANCE, new HashMap<>(Map.of(Sheep.INSTANCE, 1, Wood.INSTANCE, 1)));
+        cost.addCost(ArmyCamp.INSTANCE, new HashMap<>(Map.of(Ore.INSTANCE, 3, Wood.INSTANCE, 2)));
+        for(Building build : listBuild){
+            try{
+                System.out.println(cost.stringBuildingCost(build));
+            } catch (NonExistentBuildingException e) {
+                System.out.println(e);
+            }
+        }
+
         int indexListBuild = 0;
         int indexDir = 0;
         boolean shore = false;
@@ -83,9 +99,9 @@ public class Livrable2 {
                             shore = false;
                         }
                         else{
-                            board.getCellAt(pos).setBuilding(listBuild.get(indexListBuild));
+                            board.getCellAt(pos).setBuilding((Building) listBuild.get(indexListBuild));
                         }
-                        System.out.println(listBuild.get(indexListBuild).toString() + " and has been set on " + board.getCellAt(pos).getBiome().toString() + " " +pos.toString());
+                        System.out.println(listBuild.get(indexListBuild).toString() +" " + board.getCellAt(pos).getBiome().getResource().toString() +" and has been set on " + board.getCellAt(pos).getBiome().toString() + " " +pos.toString());
                         indexListBuild++;
                     }
                 } catch (InvalidPositionException e) {System.out.println(e);}

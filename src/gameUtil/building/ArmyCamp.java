@@ -41,6 +41,9 @@ public class ArmyCamp extends Army {
     protected ArmyCamp(Player player, String name, int harvestRate, int nbSoldiers) {
         super(player, name, harvestRate, nbSoldiers);
     }
+    public ArmyCamp generiqueInstance() {
+        return INSTANCE;
+    }
 
     /**
      * Upgrades the Army Camp. In this case, the Army Camp cannot be upgraded.
