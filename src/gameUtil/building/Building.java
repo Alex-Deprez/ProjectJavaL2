@@ -11,7 +11,7 @@ public abstract class Building {
     
     private Player player;
     private int harvestRate;
-    private String name;
+    private final String name;
     
     /**
      * Constructs a building with the specified player, name, and harvest rate.

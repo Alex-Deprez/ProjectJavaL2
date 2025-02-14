@@ -8,9 +8,9 @@ import gameUtil.item.Resource;
  */
 public abstract class Biome {
 	
-	private String name;
-    private Resource resource;
-    private String bgColor;
+	private final String name;
+    private final Resource resource;
+    private final String bgColor;
 
     /**
      * Constructs a biome with the specified name, resource, and background color.

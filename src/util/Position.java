@@ -6,8 +6,8 @@ package util;
  */
 public class Position {
     
-    private int x;
-    private int y;
+    private final int x;
+    private final int y;
     
     /** Position constructor
      * @param x position's x coordinates
