@@ -172,8 +172,10 @@ Code de la classe de test de tout les buildings, debut du main pour le le livrab
 ## Semaine 6
 
 ### Ce qui a été réalisé
+merge de branches , longue discution avec Mr Routier sur l'avancer et comment realiser certaines chose 
 
 ### Difficultés rencontrées
+aucune 
 
 ### Objectifs pour la semaine 7
 - (Alex)	
