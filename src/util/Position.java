@@ -50,8 +50,15 @@ public class Position {
     /**
      * Returns a string representation of the position.
      */
+    public String representation(){
+        return "x: " + this.getX() + "and y: " + this.getY() + ")";
+    }
+    
+    /**
+     * Returns a string representation of the position.
+     */
     public String toString(){
-        return "x: "+this.getX()+" y: "+this.getY();
+        return "(" + this.getX() + "," + this.getY() + ")";
     }
 
 }

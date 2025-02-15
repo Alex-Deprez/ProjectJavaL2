@@ -119,32 +119,4 @@ public abstract class ConqueringPlayer extends Player {
         int currentNb = inv.get(item);
         inv.replace(item, currentNb + (number));
     }
-
-
-	// FIXME type de retour de la methode en BOOLEAN + il suffit juste checker pour un unique achat
-	// la verification d'une LISTE de coût doit se faire dans la classe d'action Build/etc...
-	// car c'est elle qui propose les achats possibles ou non possibles, ce qui permet aussi
-	// de les separer et de les afficher differement, car impossible de retourner un tuple de Liste
-	// a moins de creer un type Tuple
-    /**
-     * Checks if the player has enough resources to trade for a specific trade type.
-     * @param buildingsCost the trade type to check resources for
-     * @return list of building who player can build 
-     */
-    public List<Building> hasNecessaryItems(BuildingsCost buildingsCost) {
-        ArrayList<Building> res = new ArrayList<Building>();
-        for(Map.Entry<Building, HashMap<Item,Integer>> entry : buildingsCost.getTableCost().entrySet()){
-            boolean valid=true ;
-            for(Map.Entry<Item, Integer> cost : entry.getValue().entrySet()){
-                int x = this.inventory.get(cost.getKey());
-                if(x<cost.getValue()){
-                    valid = false;
-                }
-            }
-            if(valid){
-                res.add(entry.getKey());
-            }
-        }
-        return res; 
-    }
 }

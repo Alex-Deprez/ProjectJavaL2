@@ -4,7 +4,7 @@ import util.Board;
 
 
 // JAVADOC
-public class CreateMapMain{
+public class Livrable1{
 
 	private static final int MIN_X = 0;
 	private static final int MIN_Y = 0;
@@ -21,7 +21,7 @@ public class CreateMapMain{
 
 		// Check if two player names are provided
       	if (args.length != 2) {
-        	CreateMapMain.usage();
+      		Livrable1.usage();
       	}
       	
       	int x = 7;
@@ -30,10 +30,10 @@ public class CreateMapMain{
       		x = Integer.parseInt(args[0]);
 			y = Integer.parseInt(args[1]);
 			if (x <= MIN_X || MAX_X < x || y <= MIN_Y || MAX_Y < y){
-				CreateMapMain.usage();
+				Livrable1.usage();
 			}
       	} catch (NumberFormatException e) {
-      		CreateMapMain.usage();
+      		Livrable1.usage();
       	}
 
 		CreateMap create = new CreateMap();

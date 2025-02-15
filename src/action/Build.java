@@ -8,18 +8,22 @@ import util.Position;
 import java.util.ArrayList;
 
 
-//JAVADOC
+// JAVADOC
 public class Build extends Action{
 
     private final ArrayList<Building> buildings;
 
-	// JAVADOC
+    /**
+	 * 
+	 */
     public Build(String name, ArrayList<Building> buildings) {
         super(name);
         this.buildings = buildings;
     }
 
-	// JAVADOC
+    /**
+	 * 
+	 */
     public void execute(Board board, Player player)  throws InvalidPositionException{
         Position position;
         Building building;
@@ -28,12 +32,16 @@ public class Build extends Action{
         board.getCellAt(position).setBuilding(building);
     }
     
-	// JAVADOC
+    /**
+	 * 
+	 */
     public void addBuilding(Building building) {
         this.buildings.add(building);
     }
 
-	// JAVADOC
+    /**
+	 * 
+	 */
     public boolean canExecute(Board board,Position position) throws InvalidPositionException {
         return board.getCellAt(position).fieldIsEmpty();
     }

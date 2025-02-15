@@ -1,10 +1,11 @@
 package gameUtil.item;
 
+import util.Entity;
 
 /**
- * Represents an item that can be found, bougth, harvested, traded or crafted in the game.
+ * Represents an item that can be found, bought, harvested, traded or crafted in the game.
  */
-public abstract class Item {
+public abstract class Item extends Entity{
 	
 	private final String name;
 	

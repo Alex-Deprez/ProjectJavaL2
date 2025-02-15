@@ -83,4 +83,19 @@ public class Cell {
         }
         return str;
     }
+    
+    public String display() {
+        String str = "";
+        if (this.biome == null) {
+        	str += "  ";
+        } else {
+            if (this.building != null) {
+                str += this.getBuilding().getPlayer().getName().charAt(0) + " "; //building symbol
+            } else {
+            	str += "  ";
+            }
+            str = this.getBiome().getBgColor() + str + ConsoleColor.RESET;
+        }
+        return str;
+    }
 }

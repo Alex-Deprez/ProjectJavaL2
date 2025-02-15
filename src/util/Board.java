@@ -113,7 +113,8 @@ public class Board {
             chain += " " + letter;
             for (int col = 0; col < this.xAxis; col++) {
                 Cell cell = this.getCellAt(new Position(col, row));
-                chain += cell.getBiome().getBgColor() + "  " + ConsoleColor.RESET;
+                chain += cell.display();
+                //chain += cell.getBiome().getBgColor() + "  " + ConsoleColor.RESET;
             }
             chain += "\n";
         }
