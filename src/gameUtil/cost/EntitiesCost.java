@@ -1,0 +1,81 @@
+package gameUtil.cost;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import gameUtil.player.ConqueringPlayer;
+import util.Entity;
+import util.NonExistentEntityException;
+
+public abstract class EntitiesCost {
+
+	private final HashMap<Entity, Cost> tableCost;
+
+    /**
+     * Constructs an empty EntitiesCost.
+     */
+    public EntitiesCost() {
+        this(new HashMap<>());
+    }
+    
+    /**
+     * Constructs a EntitiesCost with the specified cost.
+     */
+    public EntitiesCost(HashMap<Entity, Cost> tableCost) {
+        this.tableCost = tableCost;
+    }
+
+    /**
+     * Return the table of cost of entities
+     * @return the attribute tableCost
+     */
+    public HashMap<Entity, Cost> getTableCost(){
+        return this.tableCost;
+    }
+
+    /**
+     * Add/Update the cost of a building in table cost 
+     * @param building the building to building
+     * @param cost the cost to add of building 
+     */
+    public void addCost(Entity entity, Cost cost){
+    	if ((entity != null) || (cost == null)) {
+	        this.getTableCost().put(entity, cost);
+    	}
+    }
+    
+    
+
+    /**
+     * Retrieves the cost of the building.
+     * @param building the build we want to have cost 
+     * @return a cost representing the required items and their quantities
+     */
+    public Cost getCost(Entity entity) {
+        return this.tableCost.get(entity);
+    }
+    
+	// FIXME type de retour de la methode en BOOLEAN + il suffit juste checker pour un unique achat
+ 	// la verification d'une LISTE de coût doit se faire dans la classe d'action Build/etc...
+ 	// car c'est elle qui propose les achats possibles ou non possibles, ce qui permet aussi
+ 	// de les separer et de les afficher differement, car impossible de retourner un tuple de Liste
+ 	// a moins de creer un type Tuple
+     /**
+      * Checks what are the player options in terms of entities.
+      * @param player	the player to check
+      * @return list of building the player can build 
+      */
+    public ArrayList<Entity> available(ConqueringPlayer player) {
+    	ArrayList<Entity> res = new ArrayList<>();
+    	this.getTableCost().forEach( (entity, cost) -> {
+    		if(cost.isEnough(player.getInventory())){
+                res.add(entity);
+            }
+    	} );
+        return res; 
+    }
+    
+
+    // TODO make it with parameters : <entity_name> => resource:qty  resource:qty...
+    public abstract String stringCost(Entity entity) throws NonExistentEntityException;
+
+}
