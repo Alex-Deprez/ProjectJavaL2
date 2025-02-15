@@ -8,7 +8,7 @@ public class Sheep extends Resource {
 
     public static final Sheep INSTANCE = new Sheep("Sheep");
 
-	// JAVADOC
+    
     private Sheep(String name){
         super(name);
     }

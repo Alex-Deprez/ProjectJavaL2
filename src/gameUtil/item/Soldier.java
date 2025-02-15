@@ -7,8 +7,8 @@ package gameUtil.item;
 public class Soldier extends Consumable {
 
     public static final Soldier INSTANCE = new Soldier("Soldier");
+
     
-    // JAVADOC
     private Soldier(String name){
         super(name);
     }

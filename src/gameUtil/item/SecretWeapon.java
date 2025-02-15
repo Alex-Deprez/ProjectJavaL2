@@ -7,8 +7,8 @@ package gameUtil.item;
 public class SecretWeapon extends Consumable {
 
     public static final SecretWeapon INSTANCE = new SecretWeapon("Secret Weapon");
+
     
-    // JAVADOC
     private SecretWeapon(String name){
         super(name);
     }

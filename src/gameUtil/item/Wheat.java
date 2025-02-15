@@ -7,8 +7,8 @@ package gameUtil.item;
 public class Wheat extends Resource {
 
     public static final Wheat INSTANCE = new Wheat("Wheat");
+
     
-    // JAVADOC
     private Wheat(String name){
         super(name);
     }

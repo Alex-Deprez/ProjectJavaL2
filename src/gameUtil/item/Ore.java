@@ -7,8 +7,8 @@ package gameUtil.item;
 public class Ore extends Resource {
 
     public static final Ore INSTANCE = new Ore("Ore");
-	
-    // JAVADOC
+
+    
     private Ore(String name){
         super(name);
     }
