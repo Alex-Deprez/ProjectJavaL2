@@ -1,6 +1,7 @@
 package action;
 
 import gameUtil.building.*;
+import gameUtil.cost.*;
 import gameUtil.building.Harbor;
 import gameUtil.player.AresPlayer;
 import map.CreateMap;
@@ -37,17 +38,16 @@ public class MainTempAction {
             System.out.println("nombre de bâtiments sur la map est de " + cpt);
         }
         catch(Exception e) {
-            System.out.println(e);
+        	System.out.println("boo");
+        	System.out.println(e);
         }
-        BuildingsCost b= new BuildingsCost();
-        HashMap<Item,Integer> nbOre = new HashMap<>();
-        HashMap<Item,Integer> nbWood = new HashMap<>();
-        nbOre.put(Ore.INSTANCE,5);
-        nbWood.put(Wood.INSTANCE,12);
-        b.addCost(f1,nbOre);
-        b.addCost(f1,nbWood);
+        
+        EntitiesCost b = new EntitiesCost();
+        Cost bCost = new Cost();
+        bCost.addToCost(Ore.INSTANCE,5);
+        bCost.addToCost(Wood.INSTANCE,12);
         try {
-            System.out.println(b.stringBuildingCost(new Farm(j1)));
+            System.out.println(b.stringCost(f1));
         }
         catch(Exception e) {
             System.out.println(e);

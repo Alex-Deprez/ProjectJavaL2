@@ -2,11 +2,13 @@ package gameUtil.cost;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+
+import gameUtil.item.Item;
 import gameUtil.player.ConqueringPlayer;
 import util.Entity;
 import util.NonExistentEntityException;
 
-public abstract class EntitiesCost {
+public class EntitiesCost {
 
 	private final HashMap<Entity, Cost> tableCost;
 
@@ -76,6 +78,19 @@ public abstract class EntitiesCost {
     
 
     // TODO make it with parameters : <entity_name> => resource:qty  resource:qty...
-    public abstract String stringCost(Entity entity) throws NonExistentEntityException;
+    public String stringCost(Entity entity) throws NonExistentEntityException {
+    	if (!this.getTableCost().containsKey(entity)){
+        	throw new NonExistentEntityException("Error : entity " + entity + " not found");
+        }
+    	Cost cost = this.getTableCost().get(entity);
+    	String str = entity /*(entity?)*/ + " =>";
+        if (!cost.isEmpty()) {
+        	for (Item item : cost.getRequirements().keySet()) {
+            	str += item.toString() + ":" + this.getCost(entity).getItemQuantity(item);
+            }
+			return str + '\n';
+		}
+		return str + " (free)";
+	}
 
 }

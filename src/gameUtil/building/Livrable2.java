@@ -1,13 +1,13 @@
 package gameUtil.building;
 
 import gameUtil.biome.Sea;
-import gameUtil.item.*;
 import gameUtil.player.AresPlayer;
 import gameUtil.player.DemeterPlayer;
 import java.util.*;
 import map.CreateMap;
 import util.*;
-import util.NonExistentBuildingException;
+import gameUtil.cost.*;
+import util.NonExistentEntityException;
 
 
 // JAVADOC
@@ -62,16 +62,16 @@ public class Livrable2 {
         listBuild.add(new Army(p2));
         listBuild.add(new ArmyCamp(p2));
 
-        BuildingsCost cost = new BuildingsCost();
-        cost.addCost(Harbor.INSTANCE, new HashMap<>(Map.of(Sheep.INSTANCE, 2, Wood.INSTANCE, 1)));
-        cost.addCost(Farm.INSTANCE, new HashMap<>(Map.of(Ore.INSTANCE, 1, Wood.INSTANCE, 1)));
-        cost.addCost(AgrHolding.INSTANCE, new HashMap<>(Map.of(Sheep.INSTANCE, 1, Wood.INSTANCE, 2, Wheat.INSTANCE, 1)));
-        cost.addCost(Army.INSTANCE, new HashMap<>(Map.of(Sheep.INSTANCE, 1, Wood.INSTANCE, 1)));
-        cost.addCost(ArmyCamp.INSTANCE, new HashMap<>(Map.of(Ore.INSTANCE, 3, Wood.INSTANCE, 2)));
+        EntitiesCost cost = new EntitiesCost();
+        cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
+        cost.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
+        cost.addCost(AgrHolding.INSTANCE, new Cost(ADRequirements.AGR_HOLDING.get()));
+        cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
+        cost.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
         for(Building build : listBuild){
             try{
-                System.out.println(cost.stringBuildingCost(build));
-            } catch (NonExistentBuildingException e) {
+                System.out.println(cost.stringCost(build));
+            } catch (NonExistentEntityException e) {
                 System.out.println(e);
             }
         }
