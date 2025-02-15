@@ -2,7 +2,6 @@ package gameUtil.cost;
 
 import gameUtil.building.*;
 import gameUtil.item.*;
-import gameUtil.cost.EntitiesCost;
 import gameUtil.player.AresPlayer;
 import gameUtil.player.Player;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,15 +19,16 @@ import static org.junit.Assert.assertEquals;
 public class EntitiesCostTest {
     EntitiesCost buildingsCost;
     Farm farm;
-    HashMap<Item,Integer> map;
+    Cost map;
     Player player1;
+    
     @BeforeEach
     void setUp() {
         buildingsCost = new EntitiesCost();
-        map =  new HashMap<>(Map.ofEntries(
+        map =  new Cost(new HashMap<>(Map.ofEntries(
                 Map.entry(Wood.INSTANCE, 5),
                 Map.entry(Ore.INSTANCE, 3)
-        ));
+        )));
         player1 = new AresPlayer("Timo");
         farm = new Farm(player1);
     }
