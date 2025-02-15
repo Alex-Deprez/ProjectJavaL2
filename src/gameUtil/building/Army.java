@@ -34,8 +34,9 @@ public class Army extends Building {
      */
     protected Army(Player player, String name, int harvestRate, int nbSoldiers) {
         super(player, name, harvestRate);
-//        this.nbSoldiers = nbSoldiers;
+        this.nbSoldiers = nbSoldiers;
     }
+    
     /**
      * Returns the number of soldiers in the Army.
      * @return the number of soldiers

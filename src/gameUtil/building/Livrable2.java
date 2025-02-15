@@ -53,8 +53,8 @@ public class Livrable2 {
 
         List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
 
-        DemeterPlayer p1 = new DemeterPlayer("Micheline");
-        AresPlayer p2 = new AresPlayer("Michelin");
+        DemeterPlayer p1 = new DemeterPlayer("Alice");
+        AresPlayer p2 = new AresPlayer("Bob");
         ArrayList<Building> listBuild = new ArrayList<Building>();
         listBuild.add(new Farm(p1));
         listBuild.add(new AgrHolding(p1));
@@ -107,5 +107,11 @@ public class Livrable2 {
                 } catch (InvalidPositionException e) {System.out.println(e);}
             }
         }
+        try {
+            System.out.println(board.displayableGrid());
+        }
+        catch(Exception e){
+            System.out.println(e);
+        };
     }
 }

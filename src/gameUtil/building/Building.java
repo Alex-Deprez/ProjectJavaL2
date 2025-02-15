@@ -1,13 +1,14 @@
 package gameUtil.building;
 
 import gameUtil.player.*;
+import util.Entity;
 
 
 /**
  * Represents a building in the game.
  * Each building is associated with a player, has a name, and a harvest rate.
  */
-public abstract class Building {
+public abstract class Building extends Entity{
     
     private Player player;
     private int harvestRate;
@@ -32,13 +33,15 @@ public abstract class Building {
     public Player getPlayer() {
         return this.player;
     }
+    
     public abstract Building generiqueInstance();
+    
     /**
      * Retrieves the harvest rate of the building.
      * @return the harvest rate
      */
     public int getHarvestRate() {
-        return this.harvestRate;    
+        return this.harvestRate;
     }
     
     /**
@@ -46,7 +49,7 @@ public abstract class Building {
      * @return the name of the building
      */
     public String getName() {
-        return this.name;    
+        return this.name;
     }
 
     /**
@@ -63,7 +66,8 @@ public abstract class Building {
      * @return a string describing the building, its owner, and its harvest rate
      */
     public String toString() {
-        return "This " + this.getName() + " is owned by " + this.getPlayer().getName() + 
-               " and has a harvest rate of " + this.getHarvestRate();
+        return "This " + this.getName() +
+        		" is owned by " + this.getPlayer().getName() +
+        		" and has a harvest rate of " + this.getHarvestRate();
     }
 }

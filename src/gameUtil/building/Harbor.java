@@ -25,9 +25,11 @@ public class Harbor extends Building {
     public Harbor newInstanceOf(Player player) {
         return new Harbor(player);
     }
+
     public Harbor generiqueInstance() {
         return INSTANCE;
     }
+    
     /**
      * Upgrades the Harbor. In this case, the Harbor cannot be upgraded.
      * @return the current instance of the Harbor (no upgrade occurs)

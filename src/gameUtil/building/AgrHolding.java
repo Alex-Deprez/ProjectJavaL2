@@ -34,6 +34,7 @@ public class AgrHolding extends Farm {
     public AgrHolding generiqueInstance() {
         return INSTANCE;
     }
+    
     /**
      * Upgrades the Agricultural Holding. In this case, the Agricultural Holding cannot be upgraded.
      * @return the current instance of the Agricultural Holding (no upgrade occurs)
