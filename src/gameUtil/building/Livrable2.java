@@ -72,6 +72,7 @@ public class Livrable2 {
             try{
                 System.out.println(cost.stringCost(build));
             } catch (NonExistentEntityException e) {
+            	System.out.println();
                 System.out.println(e);
             }
         }
@@ -101,7 +102,7 @@ public class Livrable2 {
                         else{
                             board.getCellAt(pos).setBuilding((Building) listBuild.get(indexListBuild));
                         }
-                        System.out.println(listBuild.get(indexListBuild).toString() +" " + board.getCellAt(pos).getBiome().getResource().toString() +" and has been set on " + board.getCellAt(pos).getBiome().toString() + " " +pos.toString());
+                        System.out.println(board.getCellAt(pos).getBiome().toString() + " " + pos.toString() + " : " + listBuild.get(indexListBuild).toString());
                         indexListBuild++;
                     }
                 } catch (InvalidPositionException e) {System.out.println(e);}

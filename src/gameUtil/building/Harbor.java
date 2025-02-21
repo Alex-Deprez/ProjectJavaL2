@@ -11,7 +11,7 @@ public class Harbor extends Building {
     
     private static final int DEFAULT_HARVEST_RATE = 1;
     private static final String DEFAULT_NAME = "Harbor";
-    public static final Harbor INSTANCE=new Harbor(null); 
+    public static final Harbor INSTANCE = new Harbor(null); 
 
     /**
      * Constructs a Harbor building for the specified player.
