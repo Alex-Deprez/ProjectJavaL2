@@ -11,6 +11,7 @@ public class ConsoleColor {
      */
     public static final String RESET = "\033[0m";  // Text color reset
 
+    
     /**
      * Regular Colors
      */
