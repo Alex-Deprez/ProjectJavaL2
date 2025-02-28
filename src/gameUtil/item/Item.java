@@ -7,16 +7,10 @@ import util.Entity;
  */
 public abstract class Item extends Entity{
 	
-	private final String name;
 	
 	// JAVADOC
     protected Item(String name){
-        this.name = name;
-    }
-
-	// JAVADOC
-    public String getName(){
-        return this.name;
+        super(name);
     }
     
 	// JAVADOC

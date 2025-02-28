@@ -1,9 +1,26 @@
 package util;
 
+/**
+ * Represents an entity in the game.
+ * Each entity is has a name.
+ */
 public abstract class Entity {
 
-	public Entity() {
-		// TODO Auto-generated constructor stub
+	private String name;
+	
+	/**
+     * Constructs an entity with the specified name.
+     * @param name	the name of the entity
+     */
+	public Entity(String name){
+		this.name = name;
 	}
-	public abstract String getName();
+	
+	/**
+     * Retrieves the name of the building.
+     * @return the name of the building
+     */
+	public String getName() {
+		return this.name;
+	}
 }

@@ -89,12 +89,12 @@ public class EntitiesCost {
             }
         }
     	Cost cost = this.getTableCost().get(keys.get(i));
-    	String str = entity.getName() /*(entity?)*/ + " =>";
+    	String str = entity.getName() /*(entity?)*/ + " => ";
         if (!cost.isEmpty()) {
         	for (Item item : cost.getRequirements().keySet()) {
-            	str += item.toString() + " : " + this.getCost(keys.get(i)).getItemQuantity(item) +" ";
+            	str += " " + item.toString() + ":" + this.getCost(keys.get(i)).getItemQuantity(item);
             }
-			return str + '\n';
+			return str;
 		}
 		return str + " (free)";
 	}

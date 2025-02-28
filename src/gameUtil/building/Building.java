@@ -12,7 +12,6 @@ public abstract class Building extends Entity{
     
     private Player player;
     private int harvestRate;
-    private final String name;
     
     /**
      * Constructs a building with the specified player, name, and harvest rate.
@@ -21,8 +20,8 @@ public abstract class Building extends Entity{
      * @param harvestRate the rate at which the building generates resources
      */
     protected Building(Player player, String name, int harvestRate) {
-        this.player = player;
-        this.name = name;
+    	super(name);
+    	this.player = player;
         this.harvestRate = harvestRate;
     }
 
@@ -42,14 +41,6 @@ public abstract class Building extends Entity{
      */
     public int getHarvestRate() {
         return this.harvestRate;
-    }
-    
-    /**
-     * Retrieves the name of the building.
-     * @return the name of the building
-     */
-    public String getName() {
-        return this.name;
     }
 
     /**
