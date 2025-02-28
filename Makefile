@@ -33,5 +33,5 @@ doc:
 
 it:
 	rm -rf $(CLASSES_DIR)
-	javac src/gameUtil/building/Livrable2.java -d classes
-	java gameUtil.building.Livrable2 15 15
+	javac -sourcepath src src/gameUtil/building/Livrable2.java -d classes
+	java -calsspath classes gameUtil.building.Livrable2 15 15
