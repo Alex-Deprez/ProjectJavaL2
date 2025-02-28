@@ -74,6 +74,7 @@ Comment quand le joueur a choisit un batiment a construire, l'initialiser, sans 
 - compilation des classes du livrable1 : ```make```
 - création du jar 'livrable2.jar' : ```make jar```
 - exécuter le jar : ```java -jar livrable2.jar <board_width> <board_height>```
+- compil et execution des tests : ```` make test```
 
 ## Livrable 3
 
