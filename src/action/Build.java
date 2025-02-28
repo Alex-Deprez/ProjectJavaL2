@@ -24,12 +24,13 @@ public class Build extends Action{
     /**
 	 * 
 	 */
-    public void execute(Board board, Player player)  throws InvalidPositionException{
+    public Position execute(Board board, Player player)  throws InvalidPositionException{
         Position position;
         Building building;
         building = ChooseBuilding.choose(this.buildings);
         position = ChoosePosition.choose(board);
         board.getCellAt(position).setBuilding(building);
+        return position;
     }
     
     /**
