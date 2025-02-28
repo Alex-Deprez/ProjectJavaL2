@@ -7,7 +7,6 @@ import java.util.*;
 import map.CreateMap;
 import util.*;
 import gameUtil.cost.*;
-import util.NonExistentEntityException;
 
 
 // JAVADOC
@@ -108,6 +107,11 @@ public class Livrable2 {
                 } catch (InvalidPositionException e) {System.out.println(e);}
             }
         }
-
+        try {
+            System.out.println(board.displayableGrid());
+        }
+        catch(Exception e){
+            System.out.println(e);
+        };
     }
 }
