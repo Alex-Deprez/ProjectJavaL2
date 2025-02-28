@@ -1,5 +1,6 @@
 package gameUtil.cost;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -79,14 +80,19 @@ public class EntitiesCost {
 
     // TODO make it with parameters : <entity_name> => resource:qty  resource:qty...
     public String stringCost(Entity entity) throws NonExistentEntityException {
-    	if (!this.getTableCost().containsKey(entity)){
-        	throw new NonExistentEntityException("Error : entity " + entity + " not found");
+        int i =0;
+        ArrayList<Entity> keys = new ArrayList<>(this.tableCost.keySet());
+        while (keys.get(i).getName() != entity.getName()){
+            i++;
+            if (i == this.tableCost.size()){
+                throw new NonExistentEntityException("Error : entity " + entity + " not found");
+            }
         }
-    	Cost cost = this.getTableCost().get(entity);
-    	String str = entity /*(entity?)*/ + " =>";
+    	Cost cost = this.getTableCost().get(keys.get(i));
+    	String str = entity.getName() /*(entity?)*/ + " =>";
         if (!cost.isEmpty()) {
         	for (Item item : cost.getRequirements().keySet()) {
-            	str += item.toString() + ":" + this.getCost(entity).getItemQuantity(item);
+            	str += item.toString() + " : " + this.getCost(keys.get(i)).getItemQuantity(item) +" ";
             }
 			return str + '\n';
 		}

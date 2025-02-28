@@ -102,17 +102,12 @@ public class Livrable2 {
                         else{
                             board.getCellAt(pos).setBuilding((Building) listBuild.get(indexListBuild));
                         }
-                        System.out.println(board.getCellAt(pos).getBiome().toString() + " " + pos.toString() + " : " + listBuild.get(indexListBuild).toString());
+                        System.out.println(board.getCellAt(pos).getBiome().toString() + " " + pos.toString() + " : " + listBuild.get(indexListBuild).toString() + " " + board.getCellAt(pos).getBiome().getResource());
                         indexListBuild++;
                     }
                 } catch (InvalidPositionException e) {System.out.println(e);}
             }
         }
-        try {
-            System.out.println(board.displayableGrid());
-        }
-        catch(Exception e){
-            System.out.println(e);
-        };
+
     }
 }
