@@ -12,7 +12,7 @@ public abstract class Entity {
      * Constructs an entity with the specified name.
      * @param name	the name of the entity
      */
-	public Entity(String name){
+	protected Entity(String name){
 		this.name = name;
 	}
 	

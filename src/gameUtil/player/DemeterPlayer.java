@@ -10,7 +10,8 @@ import static java.lang.Math.abs;
  * And a number of points initialized to 0 and gain points if the player place a building or conquer islands 
  */
 public class DemeterPlayer extends ConqueringPlayer{
-
+	
+	//Objective objective;
     int nbPoints;
 
     /**
@@ -36,8 +37,8 @@ public class DemeterPlayer extends ConqueringPlayer{
      * The number of point added cannot be negative.
      * @param nb the number of point to add
      */
-    public void addPoint(int nb) {
-        this.updatePoint(abs(nb));
+    public void addPoints(int nb) {
+        this.updatePoints(abs(nb));
     }
 
    /**
@@ -45,15 +46,15 @@ public class DemeterPlayer extends ConqueringPlayer{
      * The number of point removed cannot be negative.
      * @param nb the number of Point to remove
      */
-    public void removePoint(int nb) {
-        this.updatePoint(-abs(nb));
+    public void removePoints(int nb) {
+        this.updatePoints(-abs(nb));
     }
 
     /**
      * Updates the number of point of player.
      * @param nb the number of point to update (can be positive or negative)
      */
-    private void updatePoint(int nb) {
+    private void updatePoints(int nb) {
         this.nbPoints += nb;
     }
 

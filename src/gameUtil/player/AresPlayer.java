@@ -20,6 +20,6 @@ public class AresPlayer extends ConqueringPlayer{
         super(name);
     }
 
-    //getObjectives
+    //getObjective
 
 }
