@@ -19,14 +19,14 @@ public class MainTempAction {
         Farm f1 = new Farm(j1);
         ArrayList<Building> Liste = new ArrayList<>(Arrays.asList(a1, h1, f1));
         Build placeB1= new Build("place",Liste);
-
+        Position pos = null;
         CreateMap create = new CreateMap();
 
         Board board = new Board(10,10);
         try {
             create.generateMap(board);
             System.out.println(board.displayableGrid());
-            placeB1.execute(board,j1);
+            pos = placeB1.execute(board,j1);
             int cpt = 0;
             for(int i=0; i< board.getXAxis(); i++){
                 for(int j=0; j< board.getYAxis(); j++){
@@ -42,12 +42,13 @@ public class MainTempAction {
         	System.out.println(e);
         }
         
-        EntitiesCost b = new EntitiesCost();
-        Cost bCost = new Cost();
-        bCost.addToCost(Ore.INSTANCE,5);
-        bCost.addToCost(Wood.INSTANCE,12);
+        EntitiesCost ecos = new EntitiesCost();
+        ecos.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
+        ecos.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
+        ecos.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
+
         try {
-            System.out.println(b.stringCost(f1));
+            System.out.println(ecos.stringCost(board.getCellAt(pos).getBuilding()));
         }
         catch(Exception e) {
             System.out.println(e);

@@ -34,7 +34,7 @@ public class ChoosePosition {
 	        try {
 	            int x = Integer.parseInt(parts[0]); // Convertir en entier
 	            int y = Integer.parseInt(parts[1]);
-	            if (board.getXAxis() > x && board.getYAxis() > y ) {
+	            if (board.getXAxis() > x && board.getYAxis() > y && x > -1 && y > -1 ) {
 					position = new Position(x, y);
 					if(!board.getCellAt(position).fieldIsEmpty() || board.getCellAt(position).getBiome() == Sea.INSTANCE) {
 						position = null;

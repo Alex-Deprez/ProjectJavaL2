@@ -2,6 +2,7 @@ package action;
 
 import gameUtil.player.Player;
 import util.Board;
+import util.Position;
 
 
 //JAVADOC
@@ -20,6 +21,6 @@ public abstract class Action {
     }
     
     // JAVADOC
-    public abstract void execute(Board board, Player player)throws Exception;
+    public abstract Position execute(Board board, Player player)throws Exception;
 
 }

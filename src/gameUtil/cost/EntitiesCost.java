@@ -37,7 +37,7 @@ public class EntitiesCost {
 
     /**
      * Add/Update the cost of a building in table cost 
-     * @param building the building to building
+     * @param entity the entity to Entity
      * @param cost the cost to add of building 
      */
     public void addCost(Entity entity, Cost cost){
@@ -50,7 +50,7 @@ public class EntitiesCost {
 
     /**
      * Retrieves the cost of the building.
-     * @param building the build we want to have cost 
+     * @param entity the entity we want to have cost
      * @return a cost representing the required items and their quantities
      */
     public Cost getCost(Entity entity) {
@@ -82,7 +82,7 @@ public class EntitiesCost {
     public String stringCost(Entity entity) throws NonExistentEntityException {
         int i =0;
         ArrayList<Entity> keys = new ArrayList<>(this.tableCost.keySet());
-        while (keys.get(i).getName() != entity.getName()){
+        while (keys.get(i).getName().equals(entity.getName())){
             i++;
             if (i == this.tableCost.size()){
                 throw new NonExistentEntityException("Error : entity " + entity + " not found");
