@@ -1,6 +1,7 @@
 JAVAC = javac
 SRC_DIR = src
 CLASSES_DIR = classes
+JUNIT = junit-console.jar
 
 SRC_FILES = \
 	src/gameUtil/biome/*.java \
@@ -10,6 +11,16 @@ SRC_FILES = \
 	src/gameUtil/player/*.java \
 	src/map/*.java \
 	src/util/*.java
+
+TEST_FILES = \
+	test/gameUtil/biome/*.java \
+	test/gameUtil/building/*.java \
+	test/gameUtil/cost/*.java \
+	test/gameUtil/item/*.java \
+	test/gameUtil/player/*.java \
+	test/map/*.java \
+	test/map/util/*.java \
+	test/util/*.java
 
 CLASS_FILES = $(patsubst $(SRC_DIR)/%.java, $(CLASSES_DIR)/%.class, $(SRC_FILES))
 
@@ -35,3 +46,9 @@ it:
 	rm -rf $(CLASSES_DIR)
 	javac -sourcepath src src/gameUtil/building/Livrable2.java -d classes
 	java -classpath classes gameUtil.building.Livrable2 15 15
+
+test : 
+	rm -rf $(CLASSES_DIR)
+	make
+	javac -classpath $(JUNIT):$(CLASSES_DIR) $(TEST_FILES)
+	java -jar $(JUNIT) -classpath test:classes -scan-classpath

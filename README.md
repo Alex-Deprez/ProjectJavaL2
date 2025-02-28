@@ -72,7 +72,7 @@ Comment quand le joueur a choisit un batiment a construire, l'initialiser, sans 
 - générer la javadoc : ```make doc```
 - nettoyer les .class : ```make clean```
 - compilation des classes du livrable1 : ```make```
-- création du jar 'livrable2.jar' : ```make it```
+- création du jar 'livrable2.jar' : ```make jar```
 - exécuter le jar : ```java -jar livrable2.jar <board_width> <board_height>```
 
 ## Livrable 3
