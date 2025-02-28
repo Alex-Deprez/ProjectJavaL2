@@ -46,5 +46,6 @@ try:
 test: $(TEST_FILES)
 	make clean
 	make
+	$(JAVAC) -sourcepath $(SRC_DIR) $(SRC_DIR)/gameUtil/item/*.java -d $(CLASSES_DIR)
 	javac -classpath $(JUNIT):$(CLASSES_DIR) $(TEST_FILES)
 	java -jar $(JUNIT) -classpath test:classes -scan-classpath

@@ -12,6 +12,9 @@ public enum Direction {
     /** South */
     S(0,1),
     
+    /** East */
+    E(1,0),
+    
     /** West */
     W(-1,0),
     
@@ -21,9 +24,6 @@ public enum Direction {
     /** South West */
     SW(-1,1),
     
-    /** East */
-    E(1,0),
-	
 	/** North East */
     NE(1,-1),
     
