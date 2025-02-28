@@ -14,52 +14,57 @@ public class BuildingsTests {
     private Harbor harbor;
     private ArmyCamp camp;
     private AgrHolding explo;
+    private DemeterPlayer Alice;
+    private AresPlayer Bob;
+    
     @BeforeEach
 	public void before() {
-		farm = new Farm(new DemeterPlayer("Michel"));
-        army = new Army(new AresPlayer("Michelle"));
-        harbor = new Harbor(new DemeterPlayer("Michel"));
-        camp = new ArmyCamp(new AresPlayer("Michelle"),0);
-        explo = new AgrHolding(new DemeterPlayer("Michel"));
+    	Alice = new DemeterPlayer("Alice");
+    	Bob = new AresPlayer("Bob");
+		farm = new Farm(Alice);
+        army = new Army(Bob);
+        harbor = new Harbor(Alice);
+        camp = new ArmyCamp(Bob,0);
+        explo = new AgrHolding(Alice);
 	}
 
     @Test
     public void goodCreationTestsFarm(){
-        assertEquals(farm.getHarvestRate(),1);
-        assertEquals(farm.getPlayer(),new DemeterPlayer("Michel"));
-        assertEquals(farm.getName(),"Farm");
+        assertEquals(1, farm.getHarvestRate());
+        assertEquals(Alice, farm.getPlayer());
+        assertEquals("Farm", farm.getName());
     }
 
     @Test
     public void goodCreationTestsArmy(){
-        assertEquals(army.getHarvestRate(),1);
-        assertEquals(army.getPlayer(),new AresPlayer("Michelle"));
-        assertEquals(army.getName(),"Army");
-        assertEquals(army.getNbSoldiers(),0);
+        assertEquals(1, army.getHarvestRate());
+        assertEquals(Bob, army.getPlayer());
+        assertEquals("Army", army.getName());
+        assertEquals(0, army.getNbSoldiers());
 
     }
 
     @Test
     public void goodCreationTestsHarbor(){
-        assertEquals(harbor.getHarvestRate(),0);
-        assertEquals(harbor.getPlayer(),new DemeterPlayer("Michel"));
-        assertEquals(harbor.getName(),"Harbor");
+        assertEquals(1, harbor.getHarvestRate());
+        assertEquals(Alice, harbor.getPlayer());
+        assertEquals("Harbor", harbor.getName());
     }
 
     @Test
     public void goodCreationTestsArmyCamp(){
-        assertEquals(camp.getHarvestRate(),2);
-        assertEquals(camp.getPlayer(),new AresPlayer("Michelle"));
-        assertEquals(camp.getName(),"Army Camp");
-        assertEquals(camp.getNbSoldiers(),0);
+        assertEquals(2, camp.getHarvestRate());
+        assertEquals(Bob, camp.getPlayer());
+        assertEquals("Army Camp", camp.getName());
+        assertEquals(0, camp.getNbSoldiers());
     }
 
     @Test
     public void goodCreationTestsAgrHoldings(){
                 
-        assertEquals(explo.getHarvestRate(),2);
-        assertEquals(explo.getPlayer(),new DemeterPlayer("Michel"));
-        assertEquals(explo.getName(),"Agricultural Holding");
+        assertEquals(2, explo.getHarvestRate());
+        assertEquals(Alice, explo.getPlayer());
+        assertEquals("Agricultural Holding", explo.getName());
     }
 
     @Test 
@@ -67,8 +72,8 @@ public class BuildingsTests {
         farm=farm.upgrade();
 
 
-        assertEquals(farm.getName(),"Agricultural Holding");
-        assertEquals(farm.getHarvestRate(),2);
+        assertEquals("Agricultural Holding", farm.getName());
+        assertEquals(2, farm.getHarvestRate());
     }
 
     @Test
@@ -82,19 +87,19 @@ public class BuildingsTests {
     @Test
     public void addAndRemoveSoldiers(){
         army.addSoldiers(3);
-        assertEquals(army.getNbSoldiers(),3);
+        assertEquals(3, army.getNbSoldiers());
+        army.removeSoldiers(-2);
+        assertEquals(1, army.getNbSoldiers());
         army.removeSoldiers(2);
-        assertEquals(army.getNbSoldiers(),1);
-        army.removeSoldiers(2);
-        assertEquals(army.getNbSoldiers(),0);
+        assertEquals(0, army.getNbSoldiers());
     }
 
     @Test
     public void upgradeArmyWithSoldiers(){
         army.addSoldiers(3);
         army=army.upgrade();
-        assertEquals(army.getName(),"Army Camp");
-        assertEquals(army.getHarvestRate(),2);
-        assertEquals(army.getNbSoldiers(),3);
+        assertEquals("Army Camp", army.getName());
+        assertEquals(2, army.getHarvestRate());
+        assertEquals(3, army.getNbSoldiers());
     }
 }

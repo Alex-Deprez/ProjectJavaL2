@@ -85,7 +85,7 @@ public class EntitiesCost {
         while (keys.get(i).getName().equals(entity.getName())){
             i++;
             if (i == this.tableCost.size()){
-                throw new NonExistentEntityException("Error : entity " + entity + " not found");
+                throw new NonExistentEntityException("Error : entity " + entity.getName() + " not found");
             }
         }
     	Cost cost = this.getTableCost().get(keys.get(i));
