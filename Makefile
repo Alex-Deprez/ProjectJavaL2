@@ -28,10 +28,10 @@ jar:
 	jar cvfe livrable2.jar gameUtil.building.Livrable2 -C classes .
 
 doc:
-	javadoc -quiet -sourcepath src -subpackages gameUtil.biome gameUtil.building gameUtil.item gameUtil.player map util -d docs
+	javadoc -quiet -sourcepath src -subpackages gameUtil.cost gameUtil.biome gameUtil.building gameUtil.item gameUtil.player map util -d docs
 
 
 it:
 	rm -rf $(CLASSES_DIR)
 	javac -sourcepath src src/gameUtil/building/Livrable2.java -d classes
-	java -calsspath classes gameUtil.building.Livrable2 15 15
+	java -classpath classes gameUtil.building.Livrable2 15 15
