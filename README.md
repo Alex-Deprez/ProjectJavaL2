@@ -63,8 +63,17 @@ Vous pouvez consulter le [pseudo-code](pseudoCodeAlgoGeneration.txt) de l'algori
 ## Livrable 2
 
 ### Atteinte des objectifs
+Tous les objectifs ont été realisé. Creation de tout les batiment selon une strcuture commmune, creation d'une methode pour les ameliorer . Place les batiment sur la map en fonction de leur differentes contrainte. 
 
 ### Difficultés restant à résoudre
+Comment quand le joueur a choisit un batiment a construire, l'initialiser, sans utiliser un switch case ou une liste de if mais utiliser un moyen general 
+
+#### COMMANDES 
+- générer la javadoc : ```make doc```
+- nettoyer les .class : ```make clean```
+- compilation des classes du livrable1 : ```make```
+- création du jar 'livrable2.jar' : ```make it```
+- exécuter le jar : ```java -jar livrable2.jar <board_width> <board_height>```
 
 ## Livrable 3
 
