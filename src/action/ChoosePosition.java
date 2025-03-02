@@ -6,19 +6,33 @@ import util.Position;
 import java.util.Scanner;
 
 
-//JAVADOC
+/**
+ * Represent a class to make the player choose a position
+ */
 public class ChoosePosition {
+
+	/**
+	 * Send a message giving input indication
+	 */
     public static void usage() {
         System.out.println("Usage: input : <xAxis> <yAxis>");
         System.out.println(" où <xAxis>(int>0) et <yAxis>(int>0) correspondent aux coordonnées sur les axes x et y du plateau.");
 
     }
+
+	/**
+	 * Send a message indicating a problem in the given position
+	 */
 	public static void badField() {
-		System.out.println("La position choisit pour ce bâtiment doit être sur un biome terrestre et sur une position non occupé par un autre bâtiment");
+		System.out.println("La position choisie pour ce bâtiment doit être sur un biome terrestre et sur une position non occupé par un autre bâtiment");
 	}
-    
-	// JAVADOC
-    public static Position choose(Board board) {
+
+	/**
+	 * Make the player choose a position
+	 * @param board the board we will use the given position on
+	 * @return the position choosed by the player
+	 */
+	public static Position choose(Board board) {
         Scanner scanner = new Scanner(System.in);
         Position position = null;
         

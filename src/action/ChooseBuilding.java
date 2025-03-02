@@ -5,14 +5,24 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 
-//JAVADOC
+/**
+ * Represent a class to make the player choose a building
+ */
 public class ChooseBuilding {
+
+    /**
+     * Send a message giving input indication
+     */
     public static void usage() {
         System.out.println("Usage: input : value");
         System.out.println("  où value(int>0 and int<value max) correspond aux indices proposés pour chaque bâtiment");
     }
 
-	// JAVADOC
+    /**
+     * Make the player choose between buildings from a list
+     * @param Building the list of building that can be choosen
+     * @return the building choosed
+     */
     public static Building choose(ArrayList<Building> Building) {
         Scanner scanner = new Scanner(System.in);
         Building choosed = null;
