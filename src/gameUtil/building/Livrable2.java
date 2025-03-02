@@ -84,25 +84,28 @@ public class Livrable2 {
                 Position pos = new Position(i,j);
                 try{
                     if((board.getCellAt(pos).getBiome() != Sea.INSTANCE) && (indexListBuild < listBuild.size())){
-                        if(listBuild.get(indexListBuild).getName() == Harbor.INSTANCE.getName()){
+                        if(listBuild.get(indexListBuild).getName().equals(Harbor.INSTANCE.getName())){
                             while((!shore) && (indexDir < directions.size())){
                                 Position posNeighbor = new Position(pos.getX() + directions.get(indexDir).getDeltaX(), pos.getY() + directions.get(indexDir).getDeltaY());
                                 if(board.isInGrid(posNeighbor) && board.getCellAt(posNeighbor).getBiome() == Sea.INSTANCE){
                                     board.getCellAt(pos).setBuilding(listBuild.get(indexListBuild));
                                     shore = true;
+                                    System.out.println(board.getCellAt(pos).getBiome().toString() + " " + pos.toString() + " : " + listBuild.get(indexListBuild).toString() + " " + board.getCellAt(pos).getBiome().getResource());
+                                    indexListBuild++;
                                 }
                                 else{
                                     indexDir++;
                                 }
                             }
+                            i++;
                             indexDir = 0;
                             shore = false;
                         }
                         else{
                             board.getCellAt(pos).setBuilding((Building) listBuild.get(indexListBuild));
+                            System.out.println(board.getCellAt(pos).getBiome().toString() + " " + pos.toString() + " : " + listBuild.get(indexListBuild).toString() + " " + board.getCellAt(pos).getBiome().getResource());
+                            indexListBuild++;
                         }
-                        System.out.println(board.getCellAt(pos).getBiome().toString() + " " + pos.toString() + " : " + listBuild.get(indexListBuild).toString() + " " + board.getCellAt(pos).getBiome().getResource());
-                        indexListBuild++;
                     }
                 } catch (InvalidPositionException e) {System.out.println(e);}
             }
