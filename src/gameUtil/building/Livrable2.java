@@ -97,7 +97,6 @@ public class Livrable2 {
                                     indexDir++;
                                 }
                             }
-                            i++;
                             indexDir = 0;
                             shore = false;
                         }
