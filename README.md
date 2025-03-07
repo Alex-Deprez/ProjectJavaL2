@@ -209,7 +209,9 @@ aucune
 
 ### Ce qui a été réalisé
 
+Discution sur l'uml des action, lecture des ressources sur le listChooser envoyé par Mr Varré , correction de fail de test et ajout d'une methode equals dans Entity pour que les hashMap de entityCost
 ### Difficultés rencontrées
+equals , verifier que c'est bien une meme instantce de sous-classe dan sentity mais regle par le gait de recuperer le nom de la classe;
 
 ### Objectifs pour la semaine 9
 - (Alex)	
