@@ -23,4 +23,12 @@ public abstract class Entity {
 	public String getName() {
 		return this.name;
 	}
+	
+	@Override
+    public boolean equals(Object obj) {
+        if ((obj == null) || !(obj instanceof Entity) || (!obj.getClass().getName().equals(this.getClass().getName())) )
+        	return false;
+        Entity other = (Entity) obj;
+        return this.getName().equals(other.getName());
+    }
 }
