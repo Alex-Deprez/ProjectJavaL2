@@ -36,6 +36,15 @@ public abstract class Action {
      * @return the position where the Action occured
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
-    public abstract Position execute(Board board, Player player)throws Exception;
+    public abstract Position execute(Board board, Player player) throws Exception;
+    
+    /**
+     * Checks if the player can execute the Action
+     * @param board the board on which we will execute the action
+     * @param player the player that will execute the action
+     * @return true if possible, false otherwise
+     * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
+     */
+    public abstract boolean canExecute(Board board, Player player) throws Exception;
 
 }
