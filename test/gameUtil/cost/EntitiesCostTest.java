@@ -61,11 +61,11 @@ public class EntitiesCostTest {
     }
 
     @Test
-    public void testStringBuildingCost() throws NonExistentEntityException {
+    public void testStringEntitiesCost() throws NonExistentEntityException {
         buildingsCost.addCost(farm,new Cost());
-        assertEquals("Ce bâtiment ne nécessite pas de ressource",buildingsCost.stringCost(farm));
+        assertEquals("Farm => (free)",buildingsCost.stringCost(farm));
         buildingsCost.addCost(farm,map);
-        assertEquals("Pour poser ce bâtiment il faut :\n5 Wood\n3 Ore",buildingsCost.stringCost(farm));
+        assertEquals("Farm =>  Wood:5 Ore:3",buildingsCost.stringCost(farm));
     }
 
     @Test

@@ -82,7 +82,7 @@ public class EntitiesCost {
     public String stringCost(Entity entity) throws NonExistentEntityException {
         int i =0;
         ArrayList<Entity> keys = new ArrayList<>(this.tableCost.keySet());
-        while (keys.get(i).getName().equals(entity.getName())){
+        while (!keys.get(i).getName().equals(entity.getName())){
             i++;
             if (i == this.tableCost.size()){
                 throw new NonExistentEntityException("Error : entity " + entity.getName() + " not found");
@@ -96,7 +96,7 @@ public class EntitiesCost {
             }
 			return str;
 		}
-		return str + " (free)";
+		return str + "(free)";
 	}
 
 }
