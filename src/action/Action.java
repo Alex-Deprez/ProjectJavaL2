@@ -5,22 +5,37 @@ import util.Board;
 import util.Position;
 
 
-//JAVADOC
+/**
+ * Represent an action in the game
+ * The Action will be used by Players to interact in the game in many ways
+ */
 public abstract class Action {
 
     private final String name;
 
-    // JAVADOC
+    /**
+     * Create an Action with a name
+     * @param name the name of the Action
+     */
     public Action(String name) {
         this.name = name;
     }
-    
-    // JAVADOC
+
+    /**
+     * Get the name of the action
+     * @return the name of the Action
+     */
     public String getName() {
         return this.name;
     }
-    
-    // JAVADOC
+
+    /**
+     * Will execute the Action
+     * @param board the board on which we will execute the action
+     * @param player the player that will execute the action
+     * @return the position where the Action occured
+     * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
+     */
     public abstract Position execute(Board board, Player player)throws Exception;
 
 }

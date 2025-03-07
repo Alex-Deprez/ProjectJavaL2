@@ -8,13 +8,17 @@ import util.Position;
 import java.util.ArrayList;
 
 
-// JAVADOC
+/**
+ * Represent the Build action to build something on a cell
+ */
 public class Build extends Action{
 
     private final ArrayList<Building> buildings;
 
     /**
-	 * 
+	 * Create the Build action
+     * @param name the name of the action
+     * @param buildings the list of building available
 	 */
     public Build(String name, ArrayList<Building> buildings) {
         super(name);
@@ -22,8 +26,12 @@ public class Build extends Action{
     }
 
     /**
-	 * 
-	 */
+     * Will build a building on a given position by a player
+     * @param board the board on which we will execute the action
+     * @param player the player that will execute the action
+     * @return the position where the Build action occured
+     * @throws InvalidPositionException the position given is out of bound
+     */
     public Position execute(Board board, Player player)  throws InvalidPositionException{
         Position position;
         Building building;
