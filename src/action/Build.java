@@ -29,22 +29,7 @@ public class Build extends Action{
         this.buildings = buildings;
     }
 
-    public boolean seaAround(Building building,Board board,Position pos){
-        List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
-        for(Direction dir : directions){
-            Position pos2 = new Position(pos.getX() + dir.getDeltaX(),pos.getY() + dir.getDeltaY());
-            if(board.isInGrid(pos2)){
-                try {
-                    if (board.getCellAt(pos2).getBiome() == Sea.INSTANCE) {
-                        return true;
-                    }
-                } catch (InvalidPositionException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        }
-        return false;
-    }
+
 
     /**
      * Will build a building on a given position by a player
@@ -55,13 +40,7 @@ public class Build extends Action{
      */
     public Position execute(Board board, Player player)  throws InvalidPositionException{
         Position position;
-        Building building;
-        do{
-            building = ChooseBuilding.choose(this.buildings);
-            position = ChoosePosition.choose(board);
-        } while (building == Harbor.INSTANCE && !seaAround(building, board, position) && canExecute(board, position));
-
-        board.getCellAt(position).setBuilding(building);
+        position = ChooseBuilding.choose(this.buildings,board);
         return position;
     }
     

@@ -1,6 +1,14 @@
 package gameUtil.building;
 
+import gameUtil.biome.Sea;
 import gameUtil.player.*;
+import util.Board;
+import util.Direction;
+import util.InvalidPositionException;
+import util.Position;
+
+import java.util.Arrays;
+import java.util.List;
 
 
 /**
@@ -36,5 +44,22 @@ public class Harbor extends Building {
      */
     public Harbor upgrade() {
         return this;
+    }
+
+    public static boolean seaAround(Board board, Position pos){
+        List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
+        for(Direction dir : directions){
+            Position pos2 = new Position(pos.getX() + dir.getDeltaX(),pos.getY() + dir.getDeltaY());
+            if(board.isInGrid(pos2)){
+                try {
+                    if (board.getCellAt(pos2).getBiome() == Sea.INSTANCE) {
+                        return true;
+                    }
+                } catch (InvalidPositionException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+        return false;
     }
 }
