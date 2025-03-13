@@ -18,13 +18,19 @@ public class ChooseBuilding {
         System.out.println("  où value(int>0 and int<value max) correspond aux indices proposés pour chaque bâtiment");
     }
 
+    public static String[] read(){
+        Scanner scanner = ScannerSingleton.getInstance();
+        String input = scanner.nextLine(); // Lire toute la ligne
+        String[] parts = input.split(" "); // Séparer les valeurs par espace
+        return parts;
+    }
     /**
      * Make the player choose between buildings from a list
      * @param Building the list of building that can be choosen
      * @return the building choosed
      */
     public static Building choose(ArrayList<Building> Building) {
-        Scanner scanner = new Scanner(System.in);
+        
         Building choosed = null;
         int indice = 0;
         while (choosed == null) {
@@ -34,8 +40,7 @@ public class ChooseBuilding {
                 System.out.println(i + "-" + b.getName());
                 i++;
             }
-            String input = scanner.nextLine(); // Lire toute la ligne
-            String[] parts = input.split(" "); // Séparer les valeurs par espace
+            String[] parts = read();
             if (parts.length != 1) {
                 ChoosePosition.usage();
             }

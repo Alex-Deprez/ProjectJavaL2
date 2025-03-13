@@ -26,21 +26,27 @@ public class ChoosePosition {
 	public static void badField() {
 		System.out.println("La position choisie pour ce bâtiment doit être sur un biome terrestre et sur une position non occupé par un autre bâtiment");
 	}
-
+	public static String[] read(){
+        Scanner scanner = ScannerSingleton.getInstance();
+        String input = scanner.nextLine(); // Lire toute la ligne
+        String[] parts = input.split(" "); // Séparer les valeurs par espace
+        return parts;
+    }
 	/**
 	 * Make the player choose a position
 	 * @param board the board we will use the given position on
 	 * @return the position choosed by the player
 	 */
 	public static Position choose(Board board) {
-        Scanner scanner = new Scanner(System.in);
+        
         Position position = null;
         
         while(position == null) {
 
 	        System.out.println("Entrez les coordonnées (x, y) pour placer le bâtiment :");
-	        String input = scanner.nextLine(); // Lire toute la ligne
-	        String[] parts = input.split(" "); // Séparer les valeurs par espace
+	       
+	        String[] parts = read();
+			
 	        if (parts.length != 2) {
 	            ChoosePosition.usage();
 	        }
@@ -63,7 +69,6 @@ public class ChoosePosition {
 	            ChoosePosition.usage();
 	        }
         }
-		scanner.close();
         return position;
     }
 }
