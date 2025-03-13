@@ -116,7 +116,12 @@ public abstract class ConqueringPlayer extends Player {
      */
     private void updateItem(Item item, Integer number) {
         HashMap<Item, Integer> inv = this.getInventory();
-        int currentNb = inv.get(item);
-        inv.replace(item, currentNb + (number));
+        if (inv.containsKey(item)) {
+            int currentNb = inv.get(item);
+            inv.replace(item, currentNb + (number));
+        }
+        else{
+            inv.put(item,number);
+        }
     }
 }

@@ -63,7 +63,7 @@ public class ChoosePosition {
 	            ChoosePosition.usage();
 	        }
         }
-		scanner.close();
+			//scanner.close();
         return position;
     }
 }
