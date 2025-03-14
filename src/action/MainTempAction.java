@@ -10,7 +10,7 @@ import util.*;
 import java.util.*;
 
 
-// JAVADOC
+// marche plus
 public class MainTempAction {
     public static void main(String[] args) {
         AresPlayer j1 = new AresPlayer("alex");
@@ -19,7 +19,7 @@ public class MainTempAction {
         Harbor h1 = new Harbor(j1);
         Farm f1 = new Farm(j1);
         ArrayList<Building> Liste = new ArrayList<>(Arrays.asList(a1, h1, f1));
-        Build placeB1= new Build("place",board,Liste);
+        //Build placeB1= new Build("place",board,Liste);
         Position pos = null;
         CreateMap create = new CreateMap();
 
@@ -27,7 +27,7 @@ public class MainTempAction {
         try {
             create.generateMap(board);
             System.out.println(board.displayableGrid());
-            pos = placeB1.execute();
+            //placeB1.execute(board);
             int cpt = 0;
             for(int i=0; i< board.getXAxis(); i++){
                 for(int j=0; j< board.getYAxis(); j++){

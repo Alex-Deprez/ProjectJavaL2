@@ -1,15 +1,17 @@
 package action;
 
 
-import gameUtil.building.*;
+import gameUtil.*;
 import gameUtil.cost.ADRequirements;
 import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
 import gameUtil.player.AresPlayer;
+import gameUtil.building.*;
 import map.CreateMap;
 import util.Board;
 import util.Direction;
+import gameUtil.listchooser.*;
 import util.InvalidPositionException;
 import util.Position;
 
@@ -68,7 +70,7 @@ public class Livrable3Ares {
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
         cost.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
         
-        Build toBuild = new Build("build",buildings);
+        /*Build toBuild = new Build("build",);
 
 
         AresPlayer p1 = new AresPlayer("Routier");
@@ -87,7 +89,7 @@ public class Livrable3Ares {
             System.out.println(p1.getInventory());
         } catch (Exception e) {
             throw new RuntimeException(e);
-        }
+        }*/
 
 
 

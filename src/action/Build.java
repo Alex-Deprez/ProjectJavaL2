@@ -1,16 +1,14 @@
 package action;
-
-import gameUtil.biome.Sea;
+import gameUtil.cost.EntitiesCost;
+import gameUtil.listchooser.*;
 import gameUtil.building.*;
+import gameUtil.player.ConqueringPlayer;
 import gameUtil.player.Player;
 import util.Board;
-import util.Direction;
 import util.InvalidPositionException;
 import util.Position;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import gameUtil.listchooser.*;
+
 
 
 /**
@@ -19,46 +17,47 @@ import gameUtil.listchooser.*;
 public class Build extends Action{
 
     private final ArrayList<Building> buildings;
-
+    private final EntitiesCost buildingCost;
     /**
 	 * Create the Build action
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public Build(String name, Board board, ArrayList<Building> buildings) {
+    public Build(String name, Board board, ArrayList<Building> buildings, EntitiesCost buildingCost) {
         super(name, board);
         this.buildings = buildings;
+        this.buildingCost = buildingCost;
     }
 
 
 
     /**
      * Will build a building on a given position by a player
-     * @param board the board on which we will execute the action
+
      * @param player the player that will execute the action
      * @return the position where the Build action occured
      * @throws InvalidPositionException the position given is out of bound
      */
-    public Position execute(Player player)  throws InvalidPositionException{
-        Position position;
+    @Override
+    public void execute(ConqueringPlayer player)  throws InvalidPositionException {
         Building building;
-        building = ChooseBuilding.choose(this.buildings);
-        position = ChoosePosition.choose(this.board);
+        Position position;
+        building = (Building) InteractiveListChooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
+        position = ChoosePosition.choose(board);
         this.board.getCellAt(position).setBuilding(building);
-        return position;
+
     }
-    
+
     /**
 	 * 
 	 */
     public void addBuilding(Building building) {
         this.buildings.add(building);
     }
-
     /**
 	 * 
 	 */
-    public boolean canExecute(Player player) throws InvalidPositionException {
-        return true;
+    public boolean canExecute(ConqueringPlayer p) throws InvalidPositionException {
+        return false;
     }
 }

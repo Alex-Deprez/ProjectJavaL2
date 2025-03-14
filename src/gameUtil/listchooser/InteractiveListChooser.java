@@ -1,5 +1,6 @@
 package gameUtil.listchooser;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import gameUtil.listchooser.util.Input;
@@ -18,7 +19,7 @@ public class InteractiveListChooser<T> implements ListChooser<T> {
 	 * @param list The list of items of type T from which one must choose one.
 	 * @return The chosen item. null if the list of items is empty or if the user chooses not to make no choice
 	 */
-	public T choose(String msg, List<? extends T> list) {
+	public static T choose(String msg, ArrayList<? extends T> list) {
 		// is there is not possible choice, null is returned
 		if (list.isEmpty()) {
 			return null;

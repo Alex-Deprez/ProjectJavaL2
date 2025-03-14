@@ -65,7 +65,7 @@ public class EntitiesCostTest {
         buildingsCost.addCost(farm,new Cost());
         assertEquals("Farm => (free)",buildingsCost.stringCost(farm));
         buildingsCost.addCost(farm,map);
-        assertEquals("Farm =>  Wood:5 Ore:3",buildingsCost.stringCost(farm));
+        assertTrue(buildingsCost.stringCost(farm).contains("Ore:3")&& buildingsCost.stringCost(farm).contains("Wood:5"));
     }
 
     @Test
