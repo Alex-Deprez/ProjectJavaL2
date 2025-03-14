@@ -6,6 +6,7 @@ import gameUtil.player.ConqueringPlayer;
 import gameUtil.player.Player;
 import util.Board;
 import util.InvalidPositionException;
+import util.NonExistentEntityException;
 import util.Position;
 import java.util.ArrayList;
 
@@ -38,13 +39,20 @@ public class Build extends Action{
      * @return the position where the Build action occured
      * @throws InvalidPositionException the position given is out of bound
      */
-    @Override
+
     public void execute(ConqueringPlayer player)  throws InvalidPositionException {
         Building building;
         Position position;
-        building = (Building) InteractiveListChooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
+        InteractiveListChooser chooser = new InteractiveListChooser();
+        building = (Building) chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
         position = ChoosePosition.choose(board);
         this.board.getCellAt(position).setBuilding(building);
+        System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
+        try{
+            this.buildingCost.buyEntity(player,board.getCellAt(position).getBuilding());
+        } catch (NonExistentEntityException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 

@@ -57,6 +57,10 @@ public abstract class Building extends Entity{
      * @return a string describing the building, its owner, and its harvest rate
      */
     public String toString() {
+        if (this.getPlayer() == null){
+            return this.getName() ;
+        }
+
         return "This " + this.getName() +
         		" is owned by " + this.getPlayer().getName() +
         		" and has a harvest rate of " + this.getHarvestRate();

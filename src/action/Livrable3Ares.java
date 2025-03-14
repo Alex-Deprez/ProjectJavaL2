@@ -1,7 +1,7 @@
 package action;
 
 
-import gameUtil.*;
+
 import gameUtil.cost.ADRequirements;
 import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
@@ -57,10 +57,8 @@ public class Livrable3Ares {
         } catch (Exception e) {
             System.out.println(e);
         }
+        
 
-        ChooseBuilding aBuilding = new ChooseBuilding();
-        ChoosePosition aPosition = new ChoosePosition();
-        ArrayList executingList = new ArrayList();
         ArrayList<Building> buildings = new ArrayList<Building>(Arrays.asList(Harbor.INSTANCE, Army.INSTANCE, ArmyCamp.INSTANCE));
         List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
         List<Resource> ResourcesInGame = Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE);
@@ -70,7 +68,7 @@ public class Livrable3Ares {
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
         cost.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
         
-        /*Build toBuild = new Build("build",);
+        Build toBuild = new Build("build",board,buildings,cost);
 
 
         AresPlayer p1 = new AresPlayer("Routier");
@@ -82,14 +80,11 @@ public class Livrable3Ares {
 
         System.out.println(p1.getInventory());
         try{
-            Position posChoosed = toBuild.execute(board,p1);
-            System.out.println(p1.getName() + " a construit " + board.getCellAt(posChoosed).getBuilding().getName() + " en "+ posChoosed);
-            Building batToBuy = board.getCellAt(posChoosed).getBuilding();
-            cost.buyEntity(p1,batToBuy);
+            toBuild.execute(p1);
             System.out.println(p1.getInventory());
         } catch (Exception e) {
             throw new RuntimeException(e);
-        }*/
+        }
 
 
 
