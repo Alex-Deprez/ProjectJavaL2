@@ -19,7 +19,7 @@ public class MainTempAction {
         Harbor h1 = new Harbor(j1);
         Farm f1 = new Farm(j1);
         ArrayList<Building> Liste = new ArrayList<>(Arrays.asList(a1, h1, f1));
-        Build placeB1= new Build("place",j1,board,Liste);
+        Build placeB1= new Build("place",board,Liste);
         Position pos = null;
         CreateMap create = new CreateMap();
 

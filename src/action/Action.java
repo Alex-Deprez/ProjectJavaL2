@@ -12,16 +12,14 @@ import util.Position;
 public abstract class Action {
 
     private final String name;
-    protected Player player;
     protected Board board;
 
     /**
      * Create an Action with a name
      * @param name the name of the Action
      */
-    public Action(String name, Player player, Board board) {
+    public Action(String name, Board board) {
         this.name = name;
-        this.player = player;
         this.board = board;
     }
 
@@ -49,6 +47,6 @@ public abstract class Action {
      * @return true if possible, false otherwise
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
-    public abstract boolean canExecute() throws Exception;
+    public abstract boolean canExecute(Player player) throws Exception;
 
 }

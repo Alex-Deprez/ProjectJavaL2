@@ -20,8 +20,8 @@ public class Build extends Action{
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public Build(String name, Player player, Board board, ArrayList<Building> buildings) {
-        super(name, player, board);
+    public Build(String name, Board board, ArrayList<Building> buildings) {
+        super(name, board);
         this.buildings = buildings;
     }
 
@@ -51,7 +51,7 @@ public class Build extends Action{
     /**
 	 * 
 	 */
-    public boolean canExecute() throws InvalidPositionException {
+    public boolean canExecute(Player player) throws InvalidPositionException {
         return true;
     }
 }
