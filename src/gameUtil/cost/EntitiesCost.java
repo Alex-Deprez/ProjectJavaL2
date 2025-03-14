@@ -3,6 +3,7 @@ package gameUtil.cost;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 import gameUtil.item.Item;
 import gameUtil.player.ConqueringPlayer;
@@ -75,6 +76,21 @@ public class EntitiesCost {
             }
     	} );
         return res; 
+    }
+
+    public void buyEntity(ConqueringPlayer player,Entity entity) throws NonExistentEntityException {
+        int i =0;
+        ArrayList<Entity> keys = new ArrayList<>(this.tableCost.keySet());
+        while (!keys.get(i).getName().equals(entity.getName())){
+            i++;
+            if (i == this.tableCost.size()){
+                throw new NonExistentEntityException("Error : entity " + entity.getName() + " not found");
+            }
+        }
+        Cost cost = this.getTableCost().get(keys.get(i));
+        for (Item key: cost.getRequirements().keySet()) {
+            player.getInventory().put(key, player.getInventory().get(key) - this.getCost(keys.get(i)).getItemQuantity(key));
+        }
     }
     
 

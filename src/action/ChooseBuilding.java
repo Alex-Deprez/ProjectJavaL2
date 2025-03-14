@@ -1,8 +1,12 @@
 package action;
 
 import gameUtil.building.*;
+import util.Position;
+
 import java.util.ArrayList;
 import java.util.Scanner;
+import util.*;
+import action.Build;
 
 
 /**
@@ -32,6 +36,7 @@ public class ChooseBuilding {
     public static Building choose(ArrayList<Building> Building) {
         
         Building choosed = null;
+        Position position = null;
         int indice = 0;
         while (choosed == null) {
             System.out.println("Entrez l'indice du bâtiment que vous voulez placez :");
@@ -51,13 +56,24 @@ public class ChooseBuilding {
                 }
                 else {
                     choosed = Building.get(indice);
+                    position = ChoosePosition.choose(board);
+                    if((choosed == Harbor.INSTANCE) && !(Harbor.seaAround(board,position)) && board.getCellAt(position).fieldIsEmpty()){
+                        choosed = null;
+                        position = null;
+                        ChooseBuilding.usage2();
+                    }
+                    else{
+                        board.getCellAt(position).setBuilding(choosed);
+                    }
+
                 }
             }
             catch (Exception e){
                 ChooseBuilding.usage();
             }
+
         }
-        return choosed;
+        return position;
     }
 }
 

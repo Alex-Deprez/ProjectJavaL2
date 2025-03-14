@@ -5,6 +5,8 @@ import util.Board;
 import util.Position;
 
 
+
+
 /**
  * Represent an action in the game
  * The Action will be used by Players to interact in the game in many ways
@@ -16,6 +18,7 @@ public abstract class Action {
 
     /**
      * Create an Action with a name
+     *
      * @param name the name of the Action
      */
     public Action(String name, Board board) {
@@ -25,6 +28,7 @@ public abstract class Action {
 
     /**
      * Get the name of the action
+     *
      * @return the name of the Action
      */
     public String getName() {
@@ -33,7 +37,8 @@ public abstract class Action {
 
     /**
      * Will execute the Action
-     * @param board the board on which we will execute the action
+     *
+     * @param board  the board on which we will execute the action
      * @param player the player that will execute the action
      * @return the position where the Action occured
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
@@ -50,3 +55,6 @@ public abstract class Action {
     public abstract boolean canExecute(Player player) throws Exception;
 
 }
+
+
+
