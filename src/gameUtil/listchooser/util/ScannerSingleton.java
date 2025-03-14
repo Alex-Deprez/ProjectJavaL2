@@ -1,4 +1,4 @@
-package action;
+package gameUtil.listchooser.util;
 
 import java.util.Scanner;
 

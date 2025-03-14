@@ -1,5 +1,6 @@
-package action;
+package gameUtil.listchooser;
 
+import gameUtil.listchooser.util.ScannerSingleton;
 import gameUtil.biome.Sea;
 import util.Board;
 import util.Position;

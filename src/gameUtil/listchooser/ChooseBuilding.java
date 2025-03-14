@@ -1,5 +1,5 @@
-package action;
-
+package gameUtil.listchooser;
+import gameUtil.listchooser.util.ScannerSingleton;
 import gameUtil.building.*;
 import java.util.ArrayList;
 import java.util.Scanner;
