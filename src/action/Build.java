@@ -20,8 +20,8 @@ public class Build extends Action{
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public Build(String name, ArrayList<Building> buildings) {
-        super(name);
+    public Build(String name, Player player, Board board, ArrayList<Building> buildings) {
+        super(name, player, board);
         this.buildings = buildings;
     }
 
@@ -32,12 +32,12 @@ public class Build extends Action{
      * @return the position where the Build action occured
      * @throws InvalidPositionException the position given is out of bound
      */
-    public Position execute(Board board, Player player)  throws InvalidPositionException{
+    public Position execute()  throws InvalidPositionException{
         Position position;
         Building building;
         building = ChooseBuilding.choose(this.buildings);
-        position = ChoosePosition.choose(board);
-        board.getCellAt(position).setBuilding(building);
+        position = ChoosePosition.choose(this.board);
+        this.board.getCellAt(position).setBuilding(building);
         return position;
     }
     
@@ -51,7 +51,7 @@ public class Build extends Action{
     /**
 	 * 
 	 */
-    public boolean canExecute(Board board,Player position) throws InvalidPositionException {
+    public boolean canExecute() throws InvalidPositionException {
         return true;
     }
 }

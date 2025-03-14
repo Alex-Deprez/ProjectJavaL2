@@ -14,19 +14,20 @@ import java.util.*;
 public class MainTempAction {
     public static void main(String[] args) {
         AresPlayer j1 = new AresPlayer("alex");
+        Board board = new Board(10,10);
         Army a1 = new Army(j1);
         Harbor h1 = new Harbor(j1);
         Farm f1 = new Farm(j1);
         ArrayList<Building> Liste = new ArrayList<>(Arrays.asList(a1, h1, f1));
-        Build placeB1= new Build("place",Liste);
+        Build placeB1= new Build("place",j1,board,Liste);
         Position pos = null;
         CreateMap create = new CreateMap();
 
-        Board board = new Board(10,10);
+        
         try {
             create.generateMap(board);
             System.out.println(board.displayableGrid());
-            pos = placeB1.execute(board,j1);
+            pos = placeB1.execute();
             int cpt = 0;
             for(int i=0; i< board.getXAxis(); i++){
                 for(int j=0; j< board.getYAxis(); j++){
