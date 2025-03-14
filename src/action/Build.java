@@ -39,7 +39,7 @@ public class Build extends Action{
      * @return the position where the Build action occured
      * @throws InvalidPositionException the position given is out of bound
      */
-    public Position execute()  throws InvalidPositionException{
+    public Position execute(Player player)  throws InvalidPositionException{
         Position position;
         Building building;
         building = ChooseBuilding.choose(this.buildings);

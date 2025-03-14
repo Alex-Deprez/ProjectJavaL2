@@ -1,6 +1,6 @@
 package action;
 
-import gameUtil.player.Player;
+import gameUtil.player.ConqueringPlayer;
 import util.Board;
 import util.Position;
 
@@ -43,7 +43,7 @@ public abstract class Action {
      * @return the position where the Action occured
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
-    public abstract Position execute() throws Exception;
+    public abstract void execute(ConqueringPlayer player) throws Exception;
     
     /**
      * Checks if the player can execute the Action
@@ -52,7 +52,7 @@ public abstract class Action {
      * @return true if possible, false otherwise
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
-    public abstract boolean canExecute(Player player) throws Exception;
+    public abstract boolean canExecute(ConqueringPlayer player) throws Exception;
 
 }
 
