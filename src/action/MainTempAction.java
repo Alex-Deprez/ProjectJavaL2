@@ -2,7 +2,6 @@ package action;
 
 import gameUtil.building.*;
 import gameUtil.cost.*;
-import gameUtil.building.Harbor;
 import gameUtil.player.AresPlayer;
 import map.CreateMap;
 import gameUtil.item.*;
@@ -22,8 +21,16 @@ public class MainTempAction {
         //Build placeB1= new Build("place",board,Liste);
         Position pos = null;
         CreateMap create = new CreateMap();
-        j1.addItem(Wood.INSTANCE, 3);
+        j1.addItem(Wood.INSTANCE, 4);
         j1.addItem(Sheep.INSTANCE, 2);
+        j1.addItem(Ore.INSTANCE, 1); 
+        j1.addItem( Wheat.INSTANCE, 1);
+
+        EntitiesCost costConsumable = new EntitiesCost();
+        costConsumable.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));
+        costConsumable.addCost(Soldier.INSTANCE, new Cost(ADRequirements.SOLDIERS_5.get()));
+        costConsumable.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
+        Buy b1 = new Buy("buy", costConsumable);
         ArrayList<Resource> resources = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE, Wheat.INSTANCE));
         Exchange e1 = new Exchange("echange", board,resources );
         
@@ -34,6 +41,9 @@ public class MainTempAction {
             //placeB1.execute(board);
             if(e1.canExecute(j1)){
                 e1.execute(j1);
+            }
+            if(b1.canExecute(j1)){
+                b1.execute(j1);
             }
             j1.displayInventory();
 
