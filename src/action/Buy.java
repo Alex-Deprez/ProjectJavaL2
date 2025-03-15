@@ -15,7 +15,7 @@ public class Buy extends Action {
     /**
      * Create the Build action
      * @param name the name of the action
-     * @param consumables the list of building available
+     * @param consumablEntitiesCost the list of consumable available
      */
     public Buy(String name, EntitiesCost consumablEntitiesCost) {
         super(name, null);
