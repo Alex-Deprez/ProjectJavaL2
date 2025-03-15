@@ -44,8 +44,17 @@ public class Build extends Action{
         Building building;
         Position position;
         InteractiveListChooser chooser = new InteractiveListChooser();
-        building = (Building) chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
-        position = ChoosePosition.choose(board);
+        do{
+            building = (Building) chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
+            if (building == null){
+                return ;
+            }
+
+            position = ChoosePosition.choose(board);
+
+        }while(building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position) && this.board.getCellAt(position).fieldIsEmpty());
+
+
         this.board.getCellAt(position).setBuilding(building);
         System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         try{

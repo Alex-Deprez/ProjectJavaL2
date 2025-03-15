@@ -61,7 +61,7 @@ public class Livrable3Ares {
 
         ArrayList<Building> buildings = new ArrayList<Building>(Arrays.asList(Harbor.INSTANCE, Army.INSTANCE, ArmyCamp.INSTANCE));
         List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
-        List<Resource> ResourcesInGame = Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE);
+        ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
         EntitiesCost cost = new EntitiesCost();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
@@ -69,6 +69,8 @@ public class Livrable3Ares {
         cost.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
         
         Build toBuild = new Build("build",board,buildings,cost);
+        Exchange e1 = new Exchange("echange", board,ResourcesInGame);
+
 
 
         AresPlayer p1 = new AresPlayer("Routier");
@@ -82,9 +84,15 @@ public class Livrable3Ares {
         try{
             toBuild.execute(p1);
             System.out.println(p1.getInventory());
+            if(e1.canExecute(p1)){
+                e1.execute(p1);
+            }
+            p1.displayInventory();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+
+
 
 
 
