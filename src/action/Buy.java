@@ -4,11 +4,7 @@ import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.ConqueringPlayer;
-
-import java.lang.reflect.Array;
 import java.util.*;
-
-import javax.swing.text.html.parser.Entity;
 
 /**
  * Represent the Buy action to buy something on a shop
