@@ -4,7 +4,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import gameUtil.item.Ore;
+import gameUtil.item.Sheep;
+import gameUtil.item.Wheat;
 import gameUtil.item.Wood;
 import gameUtil.player.*;
 
@@ -14,7 +19,7 @@ public class ExchangeTest {
     @BeforeEach
     public void before() {
         player = new DemeterPlayer("Alice");
-        exchange = new Exchange("Exchange", null, null);
+        exchange = new Exchange("Exchange", null,  new ArrayList<>(Arrays.asList(Wood.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE, Wheat.INSTANCE)));
     }
 
     @Test
