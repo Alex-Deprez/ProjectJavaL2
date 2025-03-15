@@ -124,4 +124,11 @@ public abstract class ConqueringPlayer extends Player {
             inv.put(item,number);
         }
     }
+
+    public void displayInventory(){
+        System.out.println("Inventaire de " + this.getName() + " :");
+        for (Map.Entry<Item, Integer> entry : this.getInventory().entrySet()) {
+            System.out.println(entry.getKey().getName() + " : " + entry.getValue());
+        }
+    }
 }

@@ -22,12 +22,21 @@ public class MainTempAction {
         //Build placeB1= new Build("place",board,Liste);
         Position pos = null;
         CreateMap create = new CreateMap();
-
+        j1.addItem(Wood.INSTANCE, 3);
+        j1.addItem(Sheep.INSTANCE, 2);
+        ArrayList<Resource> resources = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE, Wheat.INSTANCE));
+        Exchange e1 = new Exchange("echange", board,resources );
         
         try {
             create.generateMap(board);
             System.out.println(board.displayableGrid());
+            j1.displayInventory();
             //placeB1.execute(board);
+            if(e1.canExecute(j1)){
+                e1.execute(j1);
+            }
+            j1.displayInventory();
+
             int cpt = 0;
             for(int i=0; i< board.getXAxis(); i++){
                 for(int j=0; j< board.getYAxis(); j++){
