@@ -82,7 +82,9 @@ public class Livrable3Ares {
 
         System.out.println(p1.getInventory());
         try{
-            toBuild.execute(p1);
+            if(toBuild.canExecute(p1)){
+                toBuild.execute(p1);
+            }
             System.out.println(p1.getInventory());
             if(e1.canExecute(p1)){
                 e1.execute(p1);

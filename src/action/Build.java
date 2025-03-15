@@ -19,6 +19,7 @@ public class Build extends Action{
 
     private final ArrayList<Building> buildings;
     private final EntitiesCost buildingCost;
+    private Buy buyClass;
     /**
 	 * Create the Build action
      * @param name the name of the action
@@ -28,6 +29,7 @@ public class Build extends Action{
         super(name, board);
         this.buildings = buildings;
         this.buildingCost = buildingCost;
+        this.buyClass = new Buy("Buy",buildingCost);
     }
 
 
@@ -75,6 +77,11 @@ public class Build extends Action{
 	 * 
 	 */
     public boolean canExecute(ConqueringPlayer p) throws InvalidPositionException {
-        return false;
+        if(!buyClass.canExecute(p)){
+            System.out.println("Vous ne pouvez acheter aucun batiment");
+            return false;
+
+        }
+        return true; //plus check si il y a une place libre
     }
 }
