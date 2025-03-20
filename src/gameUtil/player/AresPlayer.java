@@ -10,6 +10,7 @@ package gameUtil.player;
 // TODO start & finish class, based on the same pattern as demeter player
 public class AresPlayer extends ConqueringPlayer{
 
+    private int nbSoldiers;
     //Objective objective;
 
     /**
@@ -17,7 +18,13 @@ public class AresPlayer extends ConqueringPlayer{
      * @param name the name of the player
      */
     public AresPlayer(String name){
+
         super(name);
+        this.nbSoldiers = 30;
+    }
+
+    public int getNbSoldiers() {
+        return nbSoldiers;
     }
 
     //getObjective
