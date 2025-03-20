@@ -27,6 +27,14 @@ public class AresPlayer extends ConqueringPlayer{
         return nbSoldiers;
     }
 
+    public void addSoldiers(int n) {
+        this.nbSoldiers += n;
+    }
+
+    public void removeSoldiers(int n) {
+        this.nbSoldiers -= n;
+    }
+
     //getObjective
 
 }
