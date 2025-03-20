@@ -59,16 +59,16 @@ public class Livrable3Ares {
         }
         
 
-        ArrayList<Building> buildings = new ArrayList<Building>(Arrays.asList(Harbor.INSTANCE, Army.INSTANCE, ArmyCamp.INSTANCE));
+        ArrayList<Building> buildings = new ArrayList<Building>(Arrays.asList(Harbor.INSTANCE, Army.INSTANCE));
         List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
         ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
         EntitiesCost cost = new EntitiesCost();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
-        cost.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
+
         
-        Build toBuild = new Build("build",board,buildings,cost);
+        Build toBuildAres = new ArmyBuild("build",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
 
 
@@ -82,10 +82,15 @@ public class Livrable3Ares {
 
         System.out.println(p1.getInventory());
         try{
-            if(toBuild.canExecute(p1)){
-                toBuild.execute(p1);
+            if(toBuildAres.canExecute(p1)){
+                toBuildAres.execute(p1);
             }
+            System.out.println("Nombre de soldat " + p1.getNbSoldiers());
             System.out.println(p1.getInventory());
+            if(toBuildAres.canExecute(p1)){
+                toBuildAres.execute(p1);
+            }
+
             if(e1.canExecute(p1)){
                 e1.execute(p1);
             }

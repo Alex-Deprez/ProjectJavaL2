@@ -5,7 +5,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import gameUtil.building.Army;
 import gameUtil.item.Item;
+import gameUtil.player.AresPlayer;
 import gameUtil.player.ConqueringPlayer;
 import util.Entity;
 import util.NonExistentEntityException;
@@ -76,6 +78,22 @@ public class EntitiesCost {
             }
     	} );
         return res; 
+    }
+
+    public ArrayList<Entity> availableAres(AresPlayer player) {
+        ArrayList<Entity> res = new ArrayList<>();
+        this.getTableCost().forEach( (entity, cost) -> {
+            if(cost.isEnough(player.getInventory())){
+                if(entity.getName() == Army.INSTANCE.getName() && player.getNbSoldiers() > 0){
+                    res.add(entity);
+                }
+                else if(entity.getName() != Army.INSTANCE.getName()){
+                    res.add(entity);
+                }
+
+            }
+        } );
+        return res;
     }
 
     public void buyEntity(ConqueringPlayer player,Entity entity) throws NonExistentEntityException {

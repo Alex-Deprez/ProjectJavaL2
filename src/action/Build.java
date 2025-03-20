@@ -17,8 +17,8 @@ import java.util.ArrayList;
  */
 public class Build extends Action{
 
-    private final ArrayList<Building> buildings;
-    private final EntitiesCost buildingCost;
+    protected final ArrayList<Building> buildings;
+    protected final EntitiesCost buildingCost;
     private Buy buyClass;
     /**
 	 * Create the Build action
