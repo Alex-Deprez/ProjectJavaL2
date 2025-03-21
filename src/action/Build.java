@@ -3,14 +3,12 @@ import gameUtil.cost.EntitiesCost;
 import gameUtil.listchooser.*;
 import gameUtil.building.*;
 import gameUtil.player.ConqueringPlayer;
-import gameUtil.player.Player;
 import util.Board;
 import util.InvalidPositionException;
 import util.NonExistentEntityException;
 import util.Position;
 
-import java.util.ArrayList;
-import java.util.List;
+
 import java.util.List;
 
 
@@ -21,8 +19,8 @@ import java.util.List;
 public class Build extends Action{
 
     protected final List<Building> buildings;
-    protected final EntitiesCost buildingCost;
-    protected List<Building> availableBuildings;
+    protected final EntitiesCost<Building> buildingCost;
+
 
     /**
 	 * Create the Build action
@@ -33,7 +31,7 @@ public class Build extends Action{
         super(name, board);
         this.buildings = buildings;
         this.buildingCost = buildingCost;
-        this.availableBuildings = new ArrayList<Building>();
+
     }
 
 
@@ -60,7 +58,7 @@ public class Build extends Action{
 
         }while(building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position) && this.board.getCellAt(position).fieldIsEmpty());
 
-
+        building = building.newInstanceOf(player);
         this.board.getCellAt(position).setBuilding(building);
         System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         try{
@@ -81,11 +79,19 @@ public class Build extends Action{
 	 * 
 	 */
     public boolean canExecute(ConqueringPlayer p) throws InvalidPositionException {
-        this.availableBuildings.clear();
-        List<Building> tmpBuildings = buildingCost.available(p);
-            if (buildingCost.available(p).size() > 0) {
-                this.availableBuildings= tmpBuildings;
+        int i = 0;
+        int j = 0;
+        boolean condition = true;
+        while (condition) {
+            while (condition) {
+                if(this.board.getCellAt(new Position(i, j)).fieldIsEmpty()){
+                    condition = false;
+                }
+                j++;
             }
-        return true; //plus check si il y a une place libre
+            i++;
+        }
+        
+        return buildingCost.available(p).size() > 0; //plus check si il y a une place libre
     }
 }
