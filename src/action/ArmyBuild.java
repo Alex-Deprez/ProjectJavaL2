@@ -14,7 +14,8 @@ import util.InvalidPositionException;
 import util.NonExistentEntityException;
 import util.Position;
 
-import java.util.ArrayList;
+import java.util.List;
+import java.util.List;
 
 
 /**
@@ -29,7 +30,7 @@ public class ArmyBuild extends Build{
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public ArmyBuild(String name, Board board, ArrayList<Building> buildings, EntitiesCost buildingCost) {
+    public ArmyBuild(String name, Board board, List<Building> buildings, EntitiesCost buildingCost) {
         super(name, board,buildings,buildingCost);
         this.buyClass = new Buy("Buy",buildingCost);
     }

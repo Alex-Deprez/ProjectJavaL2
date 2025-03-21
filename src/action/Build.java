@@ -8,7 +8,8 @@ import util.Board;
 import util.InvalidPositionException;
 import util.NonExistentEntityException;
 import util.Position;
-import java.util.ArrayList;
+import java.util.List;
+import java.util.List;
 
 
 
@@ -17,7 +18,7 @@ import java.util.ArrayList;
  */
 public class Build extends Action{
 
-    protected final ArrayList<Building> buildings;
+    protected final List<Building> buildings;
     protected final EntitiesCost buildingCost;
     private Buy buyClass;
     /**
@@ -25,7 +26,7 @@ public class Build extends Action{
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public Build(String name, Board board, ArrayList<Building> buildings, EntitiesCost buildingCost) {
+    public Build(String name, Board board, List<Building> buildings, EntitiesCost buildingCost) {
         super(name, board);
         this.buildings = buildings;
         this.buildingCost = buildingCost;

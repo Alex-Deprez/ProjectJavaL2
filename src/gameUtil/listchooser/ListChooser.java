@@ -1,6 +1,5 @@
 package gameUtil.listchooser;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public interface ListChooser<T> {
@@ -12,5 +11,5 @@ public interface ListChooser<T> {
 	 * @param list The list of items of type T from which one must choose one.
 	 * @return The chosen item.
 	 */
-	public T choose(String msg, ArrayList<? extends T> list);
+	public T choose(String msg, List<? extends T> list);
 } 
