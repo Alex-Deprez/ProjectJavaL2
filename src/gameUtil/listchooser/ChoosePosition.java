@@ -57,7 +57,7 @@ public class ChoosePosition {
 	            int y = Integer.parseInt(parts[1]);
 	            if (board.getXAxis() > x && board.getYAxis() > y && x > -1 && y > -1 ) {
 					position = new Position(x, y);
-					if(!board.getCellAt(position).fieldIsEmpty() || board.getCellAt(position).getBiome() == Sea.INSTANCE) {
+					if(!board.getCellAt(position).fieldIsEmpty() || board.getCellAt(position).getBiome() !=Sea.INSTANCE) {
 						position = null;
 						ChoosePosition.badField();
 					}

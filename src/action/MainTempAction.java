@@ -18,7 +18,6 @@ public class MainTempAction {
         Harbor h1 = new Harbor(j1);
         Farm f1 = new Farm(j1);
         ArrayList<Building> Liste = new ArrayList<>(Arrays.asList(a1, h1, f1));
-        //Build placeB1= new Build("place",board,Liste);
         Position pos = null;
         CreateMap create = new CreateMap();
         j1.addItem(Wood.INSTANCE, 4);
@@ -26,7 +25,14 @@ public class MainTempAction {
         j1.addItem(Ore.INSTANCE, 1); 
         j1.addItem( Wheat.INSTANCE, 1);
 
-        EntitiesCost<Consumable> costConsumable = new EntitiesCost();
+
+        EntitiesCost<Building> costBuilding = new EntitiesCost<Building>();
+        costBuilding.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
+        costBuilding.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
+        costBuilding.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
+        Build placeB1= new Build("place",board,Liste,costBuilding);
+
+        EntitiesCost<Consumable> costConsumable = new EntitiesCost<Consumable>();
         costConsumable.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));
         costConsumable.addCost(Soldier.INSTANCE, new Cost(ADRequirements.SOLDIERS_5.get()));
         costConsumable.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
@@ -40,7 +46,15 @@ public class MainTempAction {
             create.generateMap(board);
             System.out.println(board.displayableGrid());
             j1.displayInventory();
-            //placeB1.execute(board);
+            if (placeB1.canExecute(j1)){
+                placeB1.execute(j1);
+            }
+            
+            if(e1.canExecute(j1)){
+                e1.execute(j1);
+            }
+            
+
             if(e1.canExecute(j1)){
                 e1.execute(j1);
             }
@@ -64,7 +78,7 @@ public class MainTempAction {
         	System.out.println(e);
         }
         
-        EntitiesCost<Building> ecos = new EntitiesCost();
+        EntitiesCost<Building> ecos = new EntitiesCost<Building>();
         ecos.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         ecos.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
         ecos.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));

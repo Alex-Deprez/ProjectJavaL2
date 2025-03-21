@@ -60,11 +60,14 @@ public class Build extends Action{
 
         }while(building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position) && this.board.getCellAt(position).fieldIsEmpty());
 
-        building = building.newInstanceOf(player);
+        
         this.board.getCellAt(position).setBuilding(building);
         System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
+        
         try{
-            this.buildingCost.buyEntity(player,board.getCellAt(position).getBuilding());
+            this.buildingCost.buyEntity(player,building);
+            building = building.newInstanceOf(player);
+            
         } catch (NonExistentEntityException e) {
             throw new RuntimeException(e);
         }
