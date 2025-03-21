@@ -1,10 +1,9 @@
 package action;
-import gameUtil.item.*;
-import gameUtil.building.Army;
+
 import gameUtil.building.Building;
 import gameUtil.building.Harbor;
 import gameUtil.cost.EntitiesCost;
-import gameUtil.listchooser.ChooseAmountArmy;
+
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.AresPlayer;
@@ -19,17 +18,14 @@ import java.util.List;
 
 /**
  * Represent the Build action to build something on a cell
- */
-public class ArmyBuild extends Build{
-
-
-
+ */ 
+public class BuildWithRestriction extends Build{
     /**
 	 * Create the Build action
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public ArmyBuild(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
+    public BuildWithRestriction(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
         super(name, board,buildings,buildingCost);
 
     }
@@ -57,31 +53,22 @@ public class ArmyBuild extends Build{
     public void execute(AresPlayer player)  throws InvalidPositionException {
         Building building;
         Position position;
-        Building buildingSelected;
-        int nbForArmy;
         InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
-        ChooseAmountArmy amountChooser = new ChooseAmountArmy();
+
         do{
             building =  chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",super.buildingCost.available(player));
             if (building == null){
                 return ;
             }
-            buildingSelected = building.newInstanceOf(player);
             position = ChoosePosition.choose(board);
-            if(buildingSelected.getName() == Army.INSTANCE.getName()){
-                nbForArmy = amountChooser.choose(player);
-                player.removeItem(Soldier.INSTANCE,nbForArmy);
-
-
-            }
-
         }while(building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position) && this.board.getCellAt(position).fieldIsEmpty());
 
 
-        this.board.getCellAt(position).setBuilding(buildingSelected);
-        System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
-        try{
-            this.buildingCost.buyEntity(player,board.getCellAt(position).getBuilding());
+       try{
+            this.buildingCost.buyEntity(player,building);
+            building = building.newInstanceOf(player);
+            this.board.getCellAt(position).setBuilding(building);
+            System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (NonExistentEntityException e) {
             throw new RuntimeException(e);
         }
@@ -100,7 +87,7 @@ public class ArmyBuild extends Build{
     public boolean canExecute(ConqueringPlayer player) throws InvalidPositionException {
 
 
-        return this.availableBuildings.size() > 0;
+        return true;
         //plus check si il y a une place libre
     }
 }
