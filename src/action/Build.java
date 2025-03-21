@@ -1,5 +1,5 @@
 package action;
-import gameUtil.cost.EntitiesCost;
+import gameUtil.cost.*;
 import gameUtil.listchooser.*;
 import gameUtil.building.*;
 import gameUtil.player.ConqueringPlayer;
@@ -7,6 +7,8 @@ import util.Board;
 import util.InvalidPositionException;
 import util.NonExistentEntityException;
 import util.Position;
+
+
 
 
 import java.util.List;
@@ -72,9 +74,11 @@ public class Build extends Action{
     /**
 	 * 
 	 */
-    public void addBuilding(Building building) {
+    public void addBuilding(Building building, Cost cost){
         this.buildings.add(building);
+        this.buildingCost.addCost(building, cost);
     }
+
     /**
 	 * 
 	 */
@@ -91,7 +95,7 @@ public class Build extends Action{
             }
             i++;
         }
-        
-        return buildingCost.available(p).size() > 0; //plus check si il y a une place libre
+
+        return buildingCost.available(p).size() > 0 && !condition;
     }
 }
