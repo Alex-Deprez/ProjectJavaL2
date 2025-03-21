@@ -13,8 +13,8 @@ import gameUtil.building.*;
  */
 public abstract class ConqueringPlayer extends Player {
     
-    private HashMap<Building, List<Position>> territory;
-    private HashMap<Item, Integer> inventory;
+    private Map<Building, List<Position>> territory;
+    private Map<Item, Integer> inventory;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -30,7 +30,7 @@ public abstract class ConqueringPlayer extends Player {
      * Returns the territory of the player, organized by building and positions.
      * @return a map of buildings to lists of positions
      */
-    public HashMap<Building, List<Position>> getTerritory() {
+    public Map<Building, List<Position>> getTerritory() {
         return this.territory;
     }
 
@@ -38,7 +38,7 @@ public abstract class ConqueringPlayer extends Player {
      * Returns the inventory of items the player owns, mapped to quantities.
      * @return a map of items to their quantities
      */
-    public HashMap<Item, Integer> getInventory() {
+    public Map<Item, Integer> getInventory() {
         return this.inventory;
     }
 
@@ -115,7 +115,7 @@ public abstract class ConqueringPlayer extends Player {
      * @param number    the change in the number of the item (positive or negative)
      */
     private void updateItem(Item item, Integer number) {
-        HashMap<Item, Integer> inv = this.getInventory();
+        Map<Item, Integer> inv = this.getInventory();
         if (inv.containsKey(item)) {
             int currentNb = inv.get(item);
             inv.replace(item, currentNb + (number));
