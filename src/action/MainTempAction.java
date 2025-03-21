@@ -26,10 +26,12 @@ public class MainTempAction {
         j1.addItem(Ore.INSTANCE, 1); 
         j1.addItem( Wheat.INSTANCE, 1);
 
-        EntitiesCost costConsumable = new EntitiesCost();
+        EntitiesCost<Consumable> costConsumable = new EntitiesCost();
         costConsumable.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));
         costConsumable.addCost(Soldier.INSTANCE, new Cost(ADRequirements.SOLDIERS_5.get()));
         costConsumable.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
+
+        
         Buy b1 = new Buy("buy", costConsumable);
         ArrayList<Resource> resources = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE, Wheat.INSTANCE));
         Exchange e1 = new Exchange("echange", board,resources );
@@ -62,7 +64,7 @@ public class MainTempAction {
         	System.out.println(e);
         }
         
-        EntitiesCost ecos = new EntitiesCost();
+        EntitiesCost<Building> ecos = new EntitiesCost();
         ecos.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         ecos.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
         ecos.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));

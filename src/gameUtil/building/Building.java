@@ -65,4 +65,17 @@ public abstract class Building extends Entity{
         		" is owned by " + this.getPlayer().getName() +
         		" and has a harvest rate of " + this.getHarvestRate();
     }
+
+    /**
+     * Determines whether the building is equal to another object.
+     * @param obj the object to compare with
+     * @return true if the object is a building with the same name and player, false otherwise
+     */
+    public boolean equals(Object obj) {
+        if (obj instanceof Building) {
+            Building building = (Building) obj;
+            return this.getName().equals(building.getName()) && this.getPlayer().equals(building.getPlayer());
+        }
+        return false;
+    }
 }

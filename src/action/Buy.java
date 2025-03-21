@@ -10,8 +10,8 @@ import java.util.*;
  * Represent the Buy action to buy something on a shop
  */
 public class Buy extends Action {
-    private final List<util.Entity> consumablesAvailable;
-    private final EntitiesCost consumablesCost;
+    private final List<Consumable> consumablesAvailable;
+    private final EntitiesCost<Consumable> consumablesCost;
     /**
      * Create the Build action
      * @param name the name of the action

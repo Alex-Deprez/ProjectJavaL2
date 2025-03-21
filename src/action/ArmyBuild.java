@@ -15,7 +15,6 @@ import util.NonExistentEntityException;
 import util.Position;
 
 import java.util.List;
-import java.util.List;
 
 
 /**
@@ -30,7 +29,7 @@ public class ArmyBuild extends Build{
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public ArmyBuild(String name, Board board, List<Building> buildings, EntitiesCost buildingCost) {
+    public ArmyBuild(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
         super(name, board,buildings,buildingCost);
         this.buyClass = new Buy("Buy",buildingCost);
     }
@@ -60,10 +59,10 @@ public class ArmyBuild extends Build{
         Position position;
         Building buildingSelected;
         int nbForArmy;
-        InteractiveListChooser chooser = new InteractiveListChooser();
+        InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
         ChooseAmountArmy amountChooser = new ChooseAmountArmy();
         do{
-            building = (Building) chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",super.buildingCost.availableAres(player));
+            building =  chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",super.buildingCost.available(player));
             if (building == null){
                 return ;
             }

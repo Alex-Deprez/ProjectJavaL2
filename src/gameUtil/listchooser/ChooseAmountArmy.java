@@ -1,9 +1,8 @@
 package gameUtil.listchooser;
 
-import gameUtil.biome.Sea;
 import gameUtil.listchooser.util.ScannerSingleton;
 import gameUtil.player.AresPlayer;
-import util.Position;
+
 
 import java.util.Scanner;
 

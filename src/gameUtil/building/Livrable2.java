@@ -61,7 +61,7 @@ public class Livrable2 {
         listBuild.add(new Army(p2));
         listBuild.add(new ArmyCamp(p2));
 
-        EntitiesCost cost = new EntitiesCost();
+        EntitiesCost<Building> cost = new EntitiesCost<Building>();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
         cost.addCost(AgrHolding.INSTANCE, new Cost(ADRequirements.AGR_HOLDING.get()));
