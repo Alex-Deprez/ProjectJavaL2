@@ -6,11 +6,11 @@ import static java.lang.Math.abs;
 
 
 /**
- * A class with the Hashmap containing the cost based on the amount of some Items
+ * A class with the Map containing the cost based on the amount of some Items
  */
 public class Cost{
 
-	private HashMap<Item,Integer> requirements;
+	private Map<Item,Integer> requirements;
 
 	/**
 	 * Constructs an empty Cost.
@@ -20,23 +20,23 @@ public class Cost{
 	}
 
 	/**
-	 * Create a Cost based on if the Hashmap used in the parameter already have cost or not, if it does
-	 * the new Cost will have the one of the parameter per default, if not, create a new HashMap.
+	 * Create a Cost based on if the Map used in the parameter already have cost or not, if it does
+	 * the new Cost will have the one of the parameter per default, if not, create a new Map.
 	 */
-	public Cost(HashMap<Item,Integer> requirements){
+	public Cost(Map<Item,Integer> requirements){
 		this.requirements = (requirements != null)? requirements : new HashMap<>();;
 	}
 
 	/**
-	 * @return the HashMap of Cost
+	 * @return the Map of Cost
 	 */
-	public HashMap<Item,Integer> getRequirements(){
+	public Map<Item,Integer> getRequirements(){
 		return this.requirements;
 	}
 	
 	/**
-	 * Verify if the HashMap got at least a cost (key Item with an Integer) in it
-	 * @return true if the HashMap of cost is empty, false if else.
+	 * Verify if the Map got at least a cost (key Item with an Integer) in it
+	 * @return true if the Map of cost is empty, false if else.
 	 */
 	public boolean isEmpty(){
 		return this.getRequirements().isEmpty();
@@ -47,7 +47,7 @@ public class Cost{
 	 * @return the quantity of a given item
 	 */
 	public int getItemQuantity(Item item){
-		HashMap<Item,Integer> req = this.getRequirements();
+		Map<Item,Integer> req = this.getRequirements();
 		if (req.containsKey(item)){
 			return req.get(item);
 		}
@@ -94,7 +94,7 @@ public class Cost{
 	 * @param inventory the inventory with the items and the quantity
 	 * @return true if the inventory have enough of the needed quantity for the items
 	 */
-	public boolean isEnough(HashMap<Item, Integer> inventory) {
+	public boolean isEnough(Map<Item, Integer> inventory) {
 		boolean valid = true;
         Iterator<Map.Entry<Item, Integer>> iterator = requirements.entrySet().iterator();
         while (iterator.hasNext() && valid) {

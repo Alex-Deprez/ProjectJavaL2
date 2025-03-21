@@ -1,8 +1,10 @@
 package gameUtil.cost;
 
 import java.lang.reflect.Array;
+import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Map;
 
 import gameUtil.building.Army;
@@ -14,7 +16,7 @@ import util.NonExistentEntityException;
 
 public class EntitiesCost {
 
-	private final HashMap<Entity, Cost> tableCost;
+	private final Map<Entity, Cost> tableCost;
 
     /**
      * Constructs an empty EntitiesCost.
@@ -26,7 +28,7 @@ public class EntitiesCost {
     /**
      * Constructs a EntitiesCost with the specified cost.
      */
-    public EntitiesCost(HashMap<Entity, Cost> tableCost) {
+    public EntitiesCost(Map<Entity, Cost> tableCost) {
         this.tableCost = tableCost;
     }
 
@@ -34,7 +36,7 @@ public class EntitiesCost {
      * Return the table of cost of entities
      * @return the attribute tableCost
      */
-    public HashMap<Entity, Cost> getTableCost(){
+    public Map<Entity, Cost> getTableCost(){
         return this.tableCost;
     }
 
@@ -70,8 +72,8 @@ public class EntitiesCost {
       * @param player	the player to check
       * @return list of building the player can build 
       */
-    public ArrayList<Entity> available(ConqueringPlayer player) {
-    	ArrayList<Entity> res = new ArrayList<>();
+    public List<Entity> available(ConqueringPlayer player) {
+    	List<Entity> res = new ArrayList<>();
     	this.getTableCost().forEach( (entity, cost) -> {
     		if(cost.isEnough(player.getInventory())){
                 res.add(entity);
@@ -80,8 +82,8 @@ public class EntitiesCost {
         return res; 
     }
 
-    public ArrayList<Entity> availableAres(AresPlayer player) {
-        ArrayList<Entity> res = new ArrayList<>();
+    public List<Entity> availableAres(AresPlayer player) {
+        List<Entity> res = new ArrayList<>();
         this.getTableCost().forEach( (entity, cost) -> {
             if(cost.isEnough(player.getInventory())){
                 if(entity.getName() == Army.INSTANCE.getName() && player.getNbSoldiers() > 0){
@@ -98,7 +100,7 @@ public class EntitiesCost {
 
     public void buyEntity(ConqueringPlayer player,Entity entity) throws NonExistentEntityException {
         int i =0;
-        ArrayList<Entity> keys = new ArrayList<>(this.tableCost.keySet());
+        List<Entity> keys = new ArrayList<>(this.tableCost.keySet());
         while (!keys.get(i).getName().equals(entity.getName())){
             i++;
             if (i == this.tableCost.size()){
@@ -115,7 +117,7 @@ public class EntitiesCost {
     // TODO make it with parameters : <entity_name> => resource:qty  resource:qty...
     public String stringCost(Entity entity) throws NonExistentEntityException {
         int i =0;
-        ArrayList<Entity> keys = new ArrayList<>(this.tableCost.keySet());
+        List<Entity> keys = new ArrayList<>(this.tableCost.keySet());
         while (!keys.get(i).getName().equals(entity.getName())){
             i++;
             if (i == this.tableCost.size()){

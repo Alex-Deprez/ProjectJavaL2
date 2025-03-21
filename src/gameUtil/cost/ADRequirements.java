@@ -51,13 +51,13 @@ public enum ADRequirements {
 	SOLDIERS_5(new HashMap<>(Map.of(Ore.INSTANCE, 1, Sheep.INSTANCE, 2, Wheat.INSTANCE, 2)));
 
 	
-	private HashMap<Item, Integer> requirements;
+	private Map<Item, Integer> requirements;
 
 	/**
 	 * Constructs a TradeTypeCOST with the specified resource cost.
 	 * @param cost a HashMap containing the resource requirements for this trade type
 	 */
-	private ADRequirements(HashMap<Item, Integer> requirements) {
+	private ADRequirements(Map<Item, Integer> requirements) {
 		this.requirements = requirements;
 	}
 
@@ -65,7 +65,7 @@ public enum ADRequirements {
 	 * Retrieves the cost of the entity.
 	 * @return a Cost object representing the required resources and their quantities for the entity
 	 */
-	public HashMap<Item, Integer> get() {
+	public Map<Item, Integer> get() {
 		return this.requirements;
 	}
 }
