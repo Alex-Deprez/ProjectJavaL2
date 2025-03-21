@@ -1,8 +1,7 @@
 package gameUtil.listchooser;
 import gameUtil.item.Soldier;
 import gameUtil.listchooser.util.ScannerSingleton;
-import gameUtil.player.AresPlayer;
-
+import gameUtil.player.ConqueringPlayer;
 
 import java.util.Scanner;
 
@@ -38,7 +37,7 @@ public class ChooseAmountArmy {
 	 * @param player the player that will choose an amount
 	 * @return the amount chosen by the player
 	 */
-	public static int choose(AresPlayer player) {
+	public  int choose(ConqueringPlayer player) {
         int amount = -1 ;
         while(amount == -1) {
 
