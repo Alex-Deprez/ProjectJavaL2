@@ -79,6 +79,7 @@ public class Livrable3Ares {
         for(Resource r : ResourcesInGame){
             p1.addItem(r,10);
         }
+        p1.addItem(Soldier.INSTANCE,30);
 
         System.out.println(p1.getInventory());
         try{
