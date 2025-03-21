@@ -4,6 +4,7 @@ import gameUtil.building.Building;
 import gameUtil.building.Harbor;
 import gameUtil.cost.EntitiesCost;
 
+import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.AresPlayer;

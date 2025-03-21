@@ -68,7 +68,7 @@ public class Livrable3Ares {
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
 
         
-        Build toBuildAres = new ArmyBuild("build",board,buildings,cost);
+        Build toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
 
 
@@ -86,7 +86,7 @@ public class Livrable3Ares {
             if(toBuildAres.canExecute(p1)){
                 toBuildAres.execute(p1);
             }
-            System.out.println("Nombre de soldat " + p1.getNbSoldiers());
+            System.out.println("Nombre de soldat " + p1.getInventory().get(Soldier.INSTANCE));
             System.out.println(p1.getInventory());
             if(toBuildAres.canExecute(p1)){
                 toBuildAres.execute(p1);

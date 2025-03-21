@@ -94,7 +94,7 @@ public class Build extends Action{
                 }
                 j++;
             }
-            i++;
+            i++; //Provoquera 100% une boucle infinie si il y a aucune position valide
         }
 
         return buildingCost.available(p).size() > 0 && !condition;

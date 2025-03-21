@@ -1,5 +1,6 @@
 package gameUtil.building;
 
+import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChooseAmountArmy;
 import gameUtil.player.*;
 import static java.lang.Math.abs;
@@ -81,7 +82,8 @@ public class Army extends Building {
         int nbSoldiers;
         do{
              nbSoldiers = chooseAmountArmy.choose((ConqueringPlayer) player);
-        }while(nbSoldiers < 0 && nbSoldiers > 6);
+        }while(nbSoldiers < 0 || nbSoldiers > 6);
+        ((ConqueringPlayer) player).getInventory().replace(Soldier.INSTANCE,((ConqueringPlayer) player).getInventory().get(Soldier.INSTANCE) - nbSoldiers);
         
 
         return new Army(player,this.getName(),this.getHarvestRate(),nbSoldiers);
