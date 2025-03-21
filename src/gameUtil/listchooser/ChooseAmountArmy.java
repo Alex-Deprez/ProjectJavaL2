@@ -1,5 +1,5 @@
 package gameUtil.listchooser;
-
+import gameUtil.item.Soldier;
 import gameUtil.listchooser.util.ScannerSingleton;
 import gameUtil.player.AresPlayer;
 
