@@ -71,7 +71,7 @@ public class ArmyBuild extends Build{
             position = ChoosePosition.choose(board);
             if(buildingSelected.getName() == Army.INSTANCE.getName()){
                 nbForArmy = amountChooser.choose(player);
-                player.removeSoldiers(nbForArmy);
+                player.removeItem(Soldier.INSTANCE,nbForArmy);
 
 
             }

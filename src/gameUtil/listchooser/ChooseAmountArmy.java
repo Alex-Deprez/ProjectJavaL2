@@ -53,7 +53,7 @@ public class ChooseAmountArmy {
 
 
 			int x = Integer.parseInt(parts[0]); // Convertir en entier
-			if (player.getNbSoldiers() >= x ) {
+			if (player.getInventory().get(Soldier.INSTANCE) >= x ) {
 				amount = x;
 			}
 			else{
