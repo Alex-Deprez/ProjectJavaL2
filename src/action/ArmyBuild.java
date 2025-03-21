@@ -23,7 +23,7 @@ import java.util.List;
 public class ArmyBuild extends Build{
 
 
-    private Buy buyClass;
+
     /**
 	 * Create the Build action
      * @param name the name of the action
@@ -31,7 +31,7 @@ public class ArmyBuild extends Build{
 	 */
     public ArmyBuild(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
         super(name, board,buildings,buildingCost);
-        this.buyClass = new Buy("Buy",buildingCost);
+
     }
 
 
@@ -97,12 +97,10 @@ public class ArmyBuild extends Build{
     /**
 	 * 
 	 */
-    public boolean canExecute(ConqueringPlayer p) throws InvalidPositionException {
-        if(!buyClass.canExecute(p)){
-            System.out.println("Vous ne pouvez acheter aucun batiment");
-            return false;
+    public boolean canExecute(ConqueringPlayer player) throws InvalidPositionException {
 
-        }
-        return true; //plus check si il y a une place libre
+
+        return this.availableBuildings.size() > 0;
+        //plus check si il y a une place libre
     }
 }

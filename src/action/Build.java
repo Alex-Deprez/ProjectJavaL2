@@ -8,6 +8,8 @@ import util.Board;
 import util.InvalidPositionException;
 import util.NonExistentEntityException;
 import util.Position;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.List;
 
@@ -20,17 +22,18 @@ public class Build extends Action{
 
     protected final List<Building> buildings;
     protected final EntitiesCost buildingCost;
-    private Buy buyClass;
+    protected List<Building> availableBuildings;
+
     /**
 	 * Create the Build action
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public Build(String name, Board board, List<Building> buildings, EntitiesCost buildingCost) {
+    public Build(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
         super(name, board);
         this.buildings = buildings;
         this.buildingCost = buildingCost;
-        this.buyClass = new Buy("Buy",buildingCost);
+        this.availableBuildings = new ArrayList<Building>();
     }
 
 
@@ -46,9 +49,9 @@ public class Build extends Action{
     public void execute(ConqueringPlayer player)  throws InvalidPositionException {
         Building building;
         Position position;
-        InteractiveListChooser chooser = new InteractiveListChooser();
+        InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
         do{
-            building = (Building) chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
+            building = chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
             if (building == null){
                 return ;
             }
@@ -78,11 +81,11 @@ public class Build extends Action{
 	 * 
 	 */
     public boolean canExecute(ConqueringPlayer p) throws InvalidPositionException {
-        if(!buyClass.canExecute(p)){
-            System.out.println("Vous ne pouvez acheter aucun batiment");
-            return false;
-
-        }
+        this.availableBuildings.clear();
+        List<Building> tmpBuildings = buildingCost.available(p);
+            if (buildingCost.available(p).size() > 0) {
+                this.availableBuildings= tmpBuildings;
+            }
         return true; //plus check si il y a une place libre
     }
 }
