@@ -15,7 +15,7 @@ public class CreateMap {
     private static final Random RANDOM = new Random();
     private static final List<Direction> DIRECTIONS = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
     private static final List<Biome> BIOMES = Arrays.asList(Forest.INSTANCE, Mountain.INSTANCE, Pasturage.INSTANCE, AgrField.INSTANCE);
-    private ArrayList<ArrayList<Position>> islands = new ArrayList<>();
+    private List<List<Position>> islands = new ArrayList<>();
 
     /**
      * Checks if a position is valid for placing a field.
@@ -106,7 +106,7 @@ public class CreateMap {
      * @param i2 The second island.
      * @return True if the islands were merged, false otherwise.
      */
-    private boolean checkAllPos(ArrayList<Position> i1, ArrayList<Position> i2) {
+    private boolean checkAllPos(List<Position> i1, List<Position> i2) {
         for (Position pos : i2) {
             for (Direction dir : DIRECTIONS) {
                 Position posNeighbor = new Position(pos.getX() + dir.getDeltaX(), pos.getY() + dir.getDeltaY());
@@ -123,7 +123,7 @@ public class CreateMap {
      * 
      * @param islands The list of islands on the board.
      */
-    private void fusionIsland(ArrayList<ArrayList<Position>> islands) {
+    private void fusionIsland(List<List<Position>> islands) {
         int i = islands.size() - 1;
         int save = 0;
         while(i >0){
@@ -167,7 +167,7 @@ public class CreateMap {
      * 
      * @return A list of island positions.
      */
-    public ArrayList<ArrayList<Position>> getIslands() {
+    public List<List<Position>> getIslands() {
         return islands;
     }
 
