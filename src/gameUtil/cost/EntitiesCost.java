@@ -83,17 +83,14 @@ public class EntitiesCost<T> {
 
 
     public void buyEntity(ConqueringPlayer player,T entity) throws NonExistentEntityException {
-        int i =0;
-        List<T> keys = new ArrayList<>(this.tableCost.keySet());
-        while (!keys.get(i).equals(entity)){
-            i++;
-            if (i == this.tableCost.size()){
-                throw new NonExistentEntityException("Error : entity " + entity.toString() + " not found");
-            }
+        
+        if (this.tableCost.get(entity) == null){
+            throw new NonExistentEntityException("Error : entity " + entity.toString() + " not found");
         }
-        Cost cost = this.getTableCost().get(keys.get(i));
-        for (Item key: cost.getRequirements().keySet()) {
-            player.getInventory().put(key, player.getInventory().get(key) - this.getCost(keys.get(i)).getItemQuantity(key));
+        
+        Cost cost = this.getTableCost().get(entity);
+        for (Map.Entry<Item,Integer> entry: cost.getRequirements().entrySet()) {
+            player.removeItem(entry.getKey(), entry.getValue());
         }
     }
     
