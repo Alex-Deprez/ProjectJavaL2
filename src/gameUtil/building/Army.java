@@ -1,5 +1,6 @@
 package gameUtil.building;
 
+import gameUtil.listchooser.ChooseAmountArmy;
 import gameUtil.player.*;
 import static java.lang.Math.abs;
 
@@ -76,7 +77,14 @@ public class Army extends Building {
     
     // JAVADOC
     public Army newInstanceOf(Player player) {
-        return new Army(player);
+        ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
+        int nbSoldiers;
+        do{
+             nbSoldiers = chooseAmountArmy.choose((ConqueringPlayer) player);
+        }while(nbSoldiers < 0 && nbSoldiers > 6);
+        
+
+        return new Army(player,this.getName(),this.getHarvestRate(),nbSoldiers);
     }
 
     public Army generiqueInstance() {
