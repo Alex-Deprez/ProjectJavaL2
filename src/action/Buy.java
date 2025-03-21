@@ -17,9 +17,9 @@ public class Buy extends Action {
      * @param name the name of the action
      * @param consumablEntitiesCost the list of consumable available
      */
-    public Buy(String name, EntitiesCost consumablEntitiesCost) {
+    public Buy(String name, EntitiesCost<Consumable> consumablEntitiesCost) {
         super(name, null);
-        this.consumablesAvailable = new ArrayList<util.Entity>();
+        this.consumablesAvailable = new ArrayList<Consumable>();
         this.consumablesCost = consumablEntitiesCost;
     }
 
@@ -28,8 +28,8 @@ public class Buy extends Action {
      * @param player the player that will execute the action
      */
     public void execute(ConqueringPlayer player) {
-        InteractiveListChooser<util.Entity> ChooseItem = new InteractiveListChooser<util.Entity>();
-        Consumable wishedItem = (Consumable) ChooseItem.choose("le consomable que vous voulez acheter",this.consumablesAvailable);
+        InteractiveListChooser<Consumable> ChooseItem = new InteractiveListChooser<Consumable>();
+        Consumable wishedItem = ChooseItem.choose("le consomable que vous voulez acheter",this.consumablesAvailable);
         if(wishedItem == null){
             return;
         }
@@ -46,6 +46,7 @@ public class Buy extends Action {
     }
 
     public boolean canExecute(ConqueringPlayer player) {
+        this.consumablesAvailable.clear();
         this.consumablesCost.getTableCost().forEach( (entity, cost) -> {
     		if(cost.isEnough(player.getInventory())){
                 this.consumablesAvailable.add(entity);
