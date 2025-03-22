@@ -28,7 +28,7 @@ public enum ADRequirements {
 	/**
 	 *  resources needed to build an Army
 	 */
-	ARMY(new HashMap<>(Map.of(Wood.INSTANCE, 1, Sheep.INSTANCE, 1, Wheat.INSTANCE, 1))),
+	ARMY(new HashMap<>(Map.of(Wood.INSTANCE, 1, Sheep.INSTANCE, 1, Wheat.INSTANCE, 1,Soldier.INSTANCE,1))),
 	
 	/**
 	 *  resources needed to build an Army Camp

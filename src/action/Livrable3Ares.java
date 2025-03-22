@@ -80,13 +80,12 @@ public class Livrable3Ares {
             p1.addItem(r,10);
         }
         p1.addItem(Soldier.INSTANCE,30);
-
         System.out.println(p1.getInventory());
         try{
             if(toBuildAres.canExecute(p1)){
                 toBuildAres.execute(p1);
             }
-            System.out.println("Nombre de soldat " + p1.getInventory().get(Soldier.INSTANCE));
+            System.out.println("Nombre de soldats " + p1.getInventory().get(Soldier.INSTANCE));
             System.out.println(p1.getInventory());
             if(toBuildAres.canExecute(p1)){
                 toBuildAres.execute(p1);
