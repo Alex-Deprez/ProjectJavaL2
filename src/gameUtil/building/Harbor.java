@@ -30,7 +30,7 @@ public class Harbor extends Building {
     }
 
 	// JAVADOC
-    public Harbor newInstanceOf(Player player) {
+    public Harbor newInstanceOf(ConqueringPlayer player) {
         return new Harbor(player);
     }
 

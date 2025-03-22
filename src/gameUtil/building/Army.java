@@ -77,13 +77,19 @@ public class Army extends Building {
     }
     
     // JAVADOC
-    public Army newInstanceOf(Player player) {
+    public Army newInstanceOf(ConqueringPlayer player) {
         ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
         int nbSoldiers;
         do{
-             nbSoldiers = chooseAmountArmy.choose((ConqueringPlayer) player);
+            if(player.getInventory().get(Soldier.INSTANCE) < 5){
+                System.out.println("Entrez le nombre de soldats que vous voulez ajouter à votre armée (1 à"+player.getInventory().get(Soldier.INSTANCE)+" ) :");
+                return null;
+            }else{
+            System.out.println("Entrez le nombre de soldats que vous voulez ajouter à votre armée (1 à 5 ) :");
+        }
+            nbSoldiers = chooseAmountArmy.choose((ConqueringPlayer) player);
         }while(nbSoldiers < 0 || nbSoldiers > 6);
-        ((ConqueringPlayer) player).getInventory().replace(Soldier.INSTANCE,((ConqueringPlayer) player).getInventory().get(Soldier.INSTANCE) - nbSoldiers);
+        ((ConqueringPlayer) player).getInventory().replace(Soldier.INSTANCE,((ConqueringPlayer) player).getInventory().get(Soldier.INSTANCE) - nbSoldiers-1);
         
 
         return new Army(player,this.getName(),this.getHarvestRate(),nbSoldiers);

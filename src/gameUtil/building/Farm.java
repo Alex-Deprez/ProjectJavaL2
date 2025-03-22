@@ -32,7 +32,7 @@ public class Farm extends Building {
     }
 
 	// JAVADOC
-    public Farm newInstanceOf(Player player) {
+    public Farm newInstanceOf(ConqueringPlayer player) {
         return new Farm(player);
     }
 

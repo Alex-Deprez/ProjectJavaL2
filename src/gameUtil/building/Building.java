@@ -50,7 +50,7 @@ public abstract class Building extends Entity{
     public abstract Building upgrade();
 
     // JAVADOC
-    public abstract Building newInstanceOf(Player player);
+    public abstract Building newInstanceOf(ConqueringPlayer player);
 
     /**
      * Returns a string representation of the building.

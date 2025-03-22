@@ -7,10 +7,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-import gameUtil.building.Army;
 import gameUtil.item.Item;
 
-import gameUtil.item.Soldier;
 import gameUtil.player.ConqueringPlayer;
 
 import util.NonExistentEntityException;
@@ -76,10 +74,7 @@ public class EntitiesCost<T> {
     public List<T> available(ConqueringPlayer player) {
     	List<T> res = new ArrayList<>();
     	this.getTableCost().forEach( (entity, cost) -> {
-            if(entity.getClass().getName() == Army.INSTANCE.getClass().getName() && player.getInventory().get(Soldier.INSTANCE) > 0){
-                res.add(entity);
-            }
-            else if(entity.getClass().getName() != Army.INSTANCE.getClass().getName()){
+            if(cost.isEnough(player.getInventory())) {
                 res.add(entity);
             }
 
