@@ -66,7 +66,8 @@ public class BuildWithRestriction extends Build{
 
 
        try{
-            this.buildingCost.buyEntity(player,building);
+           player.addConqueredPosition(building.generiqueInstance(),position);
+           this.buildingCost.buyEntity(player,building);
             building = building.newInstanceOf(player);
             this.board.getCellAt(position).setBuilding(building);
             System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);

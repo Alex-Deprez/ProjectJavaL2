@@ -61,6 +61,7 @@ public class Build extends Action{
         }while(building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position) && this.board.getCellAt(position).fieldIsEmpty());
 
         try{
+            player.addConqueredPosition(building.generiqueInstance(),position);
             this.buildingCost.buyEntity(player,building);
             building = building.newInstanceOf(player);
             this.board.getCellAt(position).setBuilding(building);
