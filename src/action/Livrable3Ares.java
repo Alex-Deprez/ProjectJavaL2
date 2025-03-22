@@ -67,9 +67,14 @@ public class Livrable3Ares {
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
 
+        EntitiesCost costOfUpgrades = new EntitiesCost();
+        costOfUpgrades.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
+
+
         
         Build toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
+        UpgradeBuilding u1 = new UpgradeBuilding("upgrade",board,costOfUpgrades);
 
 
 
@@ -95,6 +100,13 @@ public class Livrable3Ares {
                 e1.execute(p1);
             }
             p1.displayInventory();
+            System.out.println(p1.getTerritory());
+            if(u1.canExecute(p1)){
+                u1.execute(p1);
+            }
+
+            p1.displayInventory();
+
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
