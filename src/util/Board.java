@@ -1,6 +1,7 @@
 package util;
 
-
+import java.util.ArrayList;
+import java.util.List;
 /**
  * Represents a game board consisting of a 2D grid of cells.
  */
@@ -91,6 +92,25 @@ public class Board {
             throw new InvalidPositionException("Invalid position selected, out of the grid");
         }
         return this.grid[position.getY()][position.getX()];
+    }
+
+    /**
+     * Gets the neighbours of a position in the grid.
+     * @param position the position to get the neighbours of
+     * @return a list of neighbouring positions
+     */
+
+    public List<Position> getNeighbours(Position position)  {
+        List<Position> neighbours = new ArrayList<>();
+        int x = position.getX();
+        int y = position.getY();
+        for (Direction direction : new Direction[]{Direction.E, Direction.W, Direction.N, Direction.S}) {
+            Position neighbour = new Position(x + direction.getDeltaX(), y + direction.getDeltaY());
+            if (this.isInGrid(neighbour)) {
+                neighbours.add(neighbour);
+            }
+        }
+        return neighbours;
     }
     
     //TODO update display with symbols/letter for each building and initial for player
