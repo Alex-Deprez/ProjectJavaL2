@@ -35,6 +35,19 @@ public abstract class ConqueringPlayer extends Player {
     }
 
     /**
+     * Returns the number of positions the player has conquered under a specific building.
+     * @param bat the building to check
+     * @return the number of positions conquered under the building
+     */
+    public int getNbConqueredPositions(Building bat) {
+        List<Position> builds=this.territory.get(bat);
+        if(builds != null ){
+            return builds.size();
+        }
+        return 0;
+    }
+    
+    /**
      * Returns the inventory of items the player owns, mapped to quantities.
      * @return a map of items to their quantities
      */
