@@ -57,12 +57,13 @@ public class Livrable3Ares {
         } catch (Exception e) {
             System.out.println(e);
         }
-        
 
+        //Divers
         ArrayList<Building> buildings = new ArrayList<Building>(Arrays.asList(Harbor.INSTANCE, Army.INSTANCE));
         List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
         ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
+        //Couts
         EntitiesCost cost = new EntitiesCost();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
@@ -71,10 +72,11 @@ public class Livrable3Ares {
         costOfUpgrades.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
 
 
-        
+        //Actions
         Build toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
         UpgradeBuilding u1 = new UpgradeBuilding("upgrade",board,costOfUpgrades);
+        AddSoldier adding = new AddSoldier("adding",board);
 
 
 
@@ -90,17 +92,20 @@ public class Livrable3Ares {
             if(toBuildAres.canExecute(p1)){
                 toBuildAres.execute(p1);
             }
-            System.out.println("Nombre de soldats " + p1.getInventory().get(Soldier.INSTANCE));
-            System.out.println(p1.getInventory());
+            System.out.println(p1.getName() +" "+ p1.getInventory());
             if(toBuildAres.canExecute(p1)){
+                System.out.println(board.displayableGrid());
                 toBuildAres.execute(p1);
+            }
+
+            if(adding.canExecute(p1)){
+                adding.execute(p1);
             }
 
             if(e1.canExecute(p1)){
                 e1.execute(p1);
             }
-            p1.displayInventory();
-            System.out.println(p1.getTerritory());
+            System.out.println(p1.getName() +" "+ p1.getInventory());
             if(u1.canExecute(p1)){
                 u1.execute(p1);
             }
