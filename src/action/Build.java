@@ -85,10 +85,10 @@ public class Build extends Action{
 	 */
     public boolean canExecute(ConqueringPlayer p) throws InvalidPositionException {
         int i = 0;
-        int j = 0;
         boolean condition = true;
-        while (condition) {
-            while (condition) {
+        while (condition && i < this.board.getXAxis()) {
+            int j = 0;
+            while (condition && j < this.board.getYAxis()) {
                 if(this.board.getCellAt(new Position(i, j)).fieldIsEmpty()){
                     condition = false;
                 }
