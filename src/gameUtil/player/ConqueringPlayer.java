@@ -39,7 +39,7 @@ public abstract class ConqueringPlayer extends Player {
      * @param bat the building to check
      * @return the number of positions conquered under the building
      */
-    public int getNbConqueredPositions(Building bat) {
+    public int getNbBuild(Building bat) {
         List<Position> builds=this.territory.get(bat);
         if(builds != null ){
             return builds.size();
