@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.Queue;
 
 import gameUtil.biome.Sea;
+import gameUtil.building.Harbor;
+import gameUtil.player.ConqueringPlayer;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,7 +29,7 @@ public class IslandDetector {
      * @param bord the islands to detect
      */
     public IslandDetector(Board board) {
-        this.islands = new HashMap<String,List<Position>>();
+        this.islands = this.detectIslands();
         this.board = board;
     }
 
@@ -44,7 +46,7 @@ public class IslandDetector {
     /**
      * Detects the islands on the board.
     */
-    public void detectIslands() throws InvalidPositionException{
+    private void detectIslands() throws InvalidPositionException{
         int nb = 1 ;
         for (int i = 0; i < this.board.getXAxis(); i++){
             for (int j = 0; j < this.board.getYAxis(); j++){
@@ -66,7 +68,7 @@ public class IslandDetector {
      * @param pos the position to check
      * @return the list of position who composed an Island
      */
-    public List<Position> getIsland(Position pos) throws InvalidPositionException{
+    private List<Position> getIsland(Position pos) throws InvalidPositionException{
         Queue<Position> queue = new LinkedList<>();
         ArrayList<Position> island = new ArrayList<>();
         Position current ;
