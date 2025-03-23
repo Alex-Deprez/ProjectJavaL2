@@ -137,11 +137,11 @@ Création de la superclasse bâtiment et début de la création des classes fill
 ## Semaine 3
 
 ### Ce qui a été réalisé
-Discution sur comment faire evoluer les batiments . On a envisage plussieurs solution : 
-- créer une methode upgrade par classe de batiment par jeu potentiel qui modifie le batiment de la cell par le batiment évolué
-- faire l'evolution grace a une cell mis en attribut du batiment
+Discussion sur comment faire évoluer les bâtiments. On a envisagé plusieurs solution : 
+- créer une methode upgrade par classe de bâtiment par jeu potentiel qui modifie le batiment de la cell par le batiment évolué
+- faire l'évolution grace a une cell mis en attribut du batiment
 - le faire depuis les regles du jeu 
-- mettre en place un "evolutionneur "
+- mettre en place un "évolutioneur"
 solution choisie : option 1+3 mais return du batiment évolué et gestion du remplacement dans les règles du jeu
 Et aussi code de tests sur la generation et ecriture de documentation.
 
@@ -151,38 +151,38 @@ Et aussi code de tests sur la generation et ecriture de documentation.
 
 ### Objectifs pour la semaine 4
 - faire la documentation
-- finir batiemnt
--reflechir pour la suite :  les actions   	
+- finir bâtiment
+- réfléchir pour la suite : les actions   	
 
 ## Semaine 4
 
 ### Ce qui a été réalisé
-Avance sur le compte rendu du livrable 1 , améliaration de la création de la carte, évolution des noms de classe pour les batiments, code de la methode getIsland qui détecte le nombre d'ile et renvoie les tuiles  qui composent une ile , création d'une classe qui va repertorié tous les prix des batiments ,création de la sous classe ConqueringPlayer qui serviras dans ares.
+Avance sur le compte rendu du livrable 1, amélioration de la création de la carte, évolution des noms de classe pour les batiments, code de la methode getIsland qui détecte le nombre d'ile et renvoie les tuiles  qui composent une ile , création d'une classe qui va repertorié tous les prix des batiments ,création de la sous classe ConqueringPlayer qui serviras dans ares.
 
 ### Difficultés rencontrées
-revision de la vision sur les enums de biomes et resources.
+Révision de la vision sur les enums de biomes et resources.
 ### Objectifs pour la semaine 5
 - FAIRE LES DOCS !!!!
 - bien faire les packages
-- finir de completer la partie livreable 1
+- finir de completer la partie livrable 1
 
 ## Semaine 5
 
 ### Ce qui a été réalisé
-Code de la classe de test de tout les buildings, debut du main pour le le livrable2 , reflexion sur les actions ou l'on verifie la possibilite de faire une action 
+Code de la classe de test de tout les buildings, début du main pour le livrable2, réflexion sur les actions ou l'on vérifie la possibilitée de faire une action 
 
 ### Difficultés rencontrées
 
 ### Objectifs pour la semaine 6
 - (Alex)	
-- (Zakary)	revoir le code de merge et check iland dnas create map comme le prof a dit (attention au break), continuer livrable2 
+- (Zakary)	revoir le code de merge et check iland dans create map comme le prof a dit (attention au break), continuer livrable2 
 - (Louis)	code de la classe demeter players et si le time ares aussi 
 - (Eliot)	
 
 ## Semaine 6
 
 ### Ce qui a été réalisé
-merge de branches , longue discution avec Mr Routier sur l'avancer et comment realiser certaines chose 
+Merge de branches, longue discussion avec Monsieur Routier sur l'avancer et comment réaliser certaines choses 
 
 ### Difficultés rencontrées
 aucune 
@@ -209,9 +209,9 @@ aucune
 
 ### Ce qui a été réalisé
 
-Discution sur l'uml des action, lecture des ressources sur le listChooser envoyé par Mr Varré , correction de fail de test et ajout d'une methode equals dans Entity pour que les hashMap de entityCost
+Discussion sur l'uml des actions, lecture des ressources sur le listChooser envoyé par Monsieur Varré, correction de fail de test et ajout d'une methode equals dans Entity pour que les hashMap de entityCost
 ### Difficultés rencontrées
-equals , verifier que c'est bien une meme instantce de sous-classe dan sentity mais regle par le gait de recuperer le nom de la classe;
+Equals, verifier que c'est bien une meme instance de sous-classe dans sentity mais règle par le fait de récupérer le nom de la classe;
 
 ### Objectifs pour la semaine 9
 - (Alex)	

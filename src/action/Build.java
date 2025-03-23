@@ -3,12 +3,7 @@ import gameUtil.cost.*;
 import gameUtil.listchooser.*;
 import gameUtil.building.*;
 import gameUtil.player.ConqueringPlayer;
-import util.Board;
-import util.InvalidPositionException;
-import util.NonExistentEntityException;
-import util.Position;
-
-
+import util.*;
 
 
 import java.util.List;
@@ -16,7 +11,7 @@ import java.util.List;
 
 
 /**
- * Represent the Build action to build something on a cell
+ * Represent the BuildHarbor action to build something on a cell
  */
 public class Build extends Action{
 
@@ -25,7 +20,7 @@ public class Build extends Action{
 
 
     /**
-	 * Create the Build action
+	 * Create the BuildHarbor action
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
@@ -42,7 +37,7 @@ public class Build extends Action{
      * Will build a building on a given position by a player
 
      * @param player the player that will execute the action
-     * @return the position where the Build action occured
+     * @return the position where the BuildHarbor action occured
      * @throws InvalidPositionException the position given is out of bound
      */
 
@@ -50,16 +45,21 @@ public class Build extends Action{
         Building building;
         Position position;
         InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
+        List<Building> buildingCBB =  buildingCanBeBuild(player);
+        if (buildingCBB.contains(Harbor.INSTANCE)) {
+            if(!BuildHarbor.INSTANCE.canBePlaced(this.board)){
+                buildingCBB.remove(Harbor.INSTANCE);
+            }
+        }
         do{
-            building = chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
+            building = chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"", buildingCBB);
             if (building == null){
                 return ;
             }
 
             position = ChoosePosition.choose(board);
 
-        }while(building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position) && this.board.getCellAt(position).fieldIsEmpty());
-
+        }while(building == Harbor.INSTANCE && BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
         try{
             player.addConqueredPosition(building.generiqueInstance(),position);
             this.buildingCost.buyEntity(player,building);
@@ -84,20 +84,23 @@ public class Build extends Action{
     /**
 	 * 
 	 */
-    public boolean canExecute(ConqueringPlayer p) throws InvalidPositionException {
+    public boolean canExecute(ConqueringPlayer p){
         int i = 0;
         int j = 0;
         boolean condition = true;
-        while (condition) {
-            while (condition) {
-                if(this.board.getCellAt(new Position(i, j)).fieldIsEmpty()){
+        for(Cell[] row: this.board.getGrid()) {
+            for (Cell cell : row) {
+                if (cell.fieldIsEmpty()) {
                     condition = false;
                 }
                 j++;
             }
-            i++; //Provoquera 100% une boucle infinie si il y a aucune position valide
         }
 
-        return buildingCost.available(p).size() > 0 && !condition;
+        return !buildingCanBeBuild(p).isEmpty() && !condition;
+    }
+    public List<Building> buildingCanBeBuild(ConqueringPlayer player){
+
+        return this.buildingCost.available(player);
     }
 }

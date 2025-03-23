@@ -9,11 +9,8 @@ import gameUtil.item.*;
 import gameUtil.player.AresPlayer;
 import gameUtil.building.*;
 import map.CreateMap;
-import util.Board;
-import util.Direction;
+import util.*;
 import gameUtil.listchooser.*;
-import util.InvalidPositionException;
-import util.Position;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -63,11 +60,11 @@ public class Livrable3Ares {
         List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
         ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
-        EntitiesCost cost = new EntitiesCost();
+        EntitiesCost<Building> cost = new EntitiesCost();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
 
-        EntitiesCost costOfUpgrades = new EntitiesCost();
+        EntitiesCost<Building> costOfUpgrades = new EntitiesCost();
         costOfUpgrades.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
 
 

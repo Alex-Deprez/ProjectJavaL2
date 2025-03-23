@@ -62,7 +62,7 @@ public class EntitiesCost<T> {
     }
     
 	// FIXME type de retour de la methode en BOOLEAN + il suffit juste checker pour un unique achat
- 	// la verification d'une LISTE de coût doit se faire dans la classe d'action Build/etc...
+ 	// la verification d'une LISTE de coût doit se faire dans la classe d'action BuildHarbor/etc...
  	// car c'est elle qui propose les achats possibles ou non possibles, ce qui permet aussi
  	// de les separer et de les afficher differement, car impossible de retourner un tuple de Liste
  	// a moins de creer un type Tuple
