@@ -1,0 +1,56 @@
+package action;
+
+import gameUtil.building.Army;
+import gameUtil.building.Building;
+import gameUtil.building.Farm;
+import gameUtil.item.Soldier;
+import gameUtil.listchooser.ChooseAmountArmy;
+import gameUtil.listchooser.InteractiveListChooser;
+import gameUtil.listchooser.util.ChoosePositionUpgrade;
+import gameUtil.player.ConqueringPlayer;
+import util.Board;
+import util.Position;
+
+import java.util.Arrays;
+import java.util.List;
+
+public class AddSoldier extends Action{
+    /**
+     * Create an Action with a name
+     *
+     * @param name  the name of the Action
+     * @param board
+     */
+    public AddSoldier(String name, Board board) {
+        super(name, board);
+    }
+
+    public void execute(ConqueringPlayer player) throws Exception {
+        Position position;
+        List<Integer> options = Arrays.asList(1);
+        Integer decision;
+        int nbSoldiers;
+        InteractiveListChooser<Integer> chooser = new InteractiveListChooser<Integer>();
+
+        do{
+            System.out.println(player.getTerritory());
+            decision = chooser.choose("\"Voulez vous vraiment ajouter des soldats à un batiment ? :\"",options);
+            if(decision == null){
+                return ;
+            }
+
+            position = ChoosePositionUpgrade.choose(board);
+
+
+        }while((player.getTerritory().get(Army.INSTANCE) != null && !player.getTerritory().get(Army.INSTANCE).contains(position)));
+        ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
+        nbSoldiers = chooseAmountArmy.choose(player);
+        ((Army) this.board.getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
+        (player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );
+        System.out.println(this.board.getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
+    }
+
+    public boolean canExecute(ConqueringPlayer player) throws Exception {
+        return player.getTerritory().containsKey(Army.INSTANCE) && player.getInventory().get(Soldier.INSTANCE) > 0;
+    }
+}
