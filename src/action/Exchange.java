@@ -39,6 +39,7 @@ public class Exchange extends Action {
 
         player.addItem(wishedItem,1);
         player.removeItem(itemToExhange,-3);
+        System.out.println(player.getName() + " à échangé " + 3 + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {
