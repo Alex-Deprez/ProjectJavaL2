@@ -29,13 +29,13 @@ public class UpgradeBuilding extends Action{
     }
 
     public void execute(ConqueringPlayer player) throws Exception {
-        Building building;
         Position position;
         List<Integer> options = Arrays.asList(1);
         Integer decision;
         InteractiveListChooser<Integer> chooser = new InteractiveListChooser<Integer>();
 
         do{
+            System.out.println(player.getTerritory());
             decision = chooser.choose("\"Voulez vous vraiment améliorer un batiment ? :\"",options);
             if(decision == null){
                 return ;

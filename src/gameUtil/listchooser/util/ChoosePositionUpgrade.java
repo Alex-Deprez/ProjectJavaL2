@@ -25,7 +25,7 @@ public class ChoosePositionUpgrade {
 	 * Send a message indicating a problem in the given position
 	 */
 	public static void badField() {
-		System.out.println("La position choisie pour ce bâtiment doit être sur un biome terrestre");
+		System.out.println("La position choisie doit être sur un batiment");
 	}
 	public static String[] read(){
         Scanner scanner = ScannerSingleton.getInstance();
@@ -44,7 +44,7 @@ public class ChoosePositionUpgrade {
         
         while(position == null) {
 
-	        System.out.println("Entrez les coordonnées (x, y) pour améliorer le bâtiment :");
+	        System.out.println("Entrez les coordonnées (x, y) du batiment choisi:");
 	       
 	        String[] parts = read();
 			
