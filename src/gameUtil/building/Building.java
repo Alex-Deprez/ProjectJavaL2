@@ -74,7 +74,7 @@ public abstract class Building extends Entity{
     public boolean equals(Object obj) {
         if (obj instanceof Building) {
             Building building = (Building) obj;
-            return this.getName().equals(building.getName()) && this.getPlayer().equals(building.getPlayer());
+            return this.getName().equals(building.getName());
         }
         return false;
     }

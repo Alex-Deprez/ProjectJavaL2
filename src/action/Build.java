@@ -48,6 +48,7 @@ public class Build extends Action{
         List<Building> buildingCBB =  buildingCanBeBuild(player);
         if (buildingCBB.contains(Harbor.INSTANCE)) {
             if(!BuildHarbor.INSTANCE.canBePlaced(this.board)){
+                System.out.println("debug");
                 buildingCBB.remove(Harbor.INSTANCE);
             }
         }
@@ -59,7 +60,7 @@ public class Build extends Action{
 
             position = ChoosePosition.choose(board);
 
-        }while(building == Harbor.INSTANCE && BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
+        }while(building == Harbor.INSTANCE && !BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
         try{
             player.addConqueredPosition(building.generiqueInstance(),position);
             this.buildingCost.buyEntity(player,building);

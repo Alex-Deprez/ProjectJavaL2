@@ -32,12 +32,12 @@ public class BuildWithRestriction extends Build{
 
     @Override
     public void execute(ConqueringPlayer player) throws InvalidPositionException {
-        if(player instanceof  AresPlayer){
+        /*if(player instanceof  AresPlayer){
             execute((AresPlayer) player);
         }
         else{
             super.execute(player);
-        }
-
+        }*/
+        super.execute(player); //ligne a supprimer et if else à decommenter quand le execute de BuildWithRestriction sera fait,  if et else qui est tres bizarre d'ailleurs
     }
 }

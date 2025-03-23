@@ -63,7 +63,7 @@ public class Livrable3Ares {
         ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
         //Couts
-        EntitiesCost cost = new EntitiesCost();
+
         EntitiesCost<Building> cost = new EntitiesCost();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));

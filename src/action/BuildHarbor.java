@@ -7,6 +7,7 @@ import util.Direction;
 import util.InvalidPositionException;
 import util.Position;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class BuildHarbor  {
@@ -14,11 +15,12 @@ public class BuildHarbor  {
     public static final BuildHarbor INSTANCE = new BuildHarbor();
 
     public boolean canPlaceAt(Board board, Position position) {
+        List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
         Position newPosition;
         try{
-            if(board.isEmpty(position)) {
-                for (Direction direction : Direction.values()) {
-                    newPosition = new Position(position.getX() + direction.getDeltaX(), position.getY() + direction.getDeltaX());
+            if(board.getCellAt(position).fieldIsEmpty()) {
+                for (Direction direction : directions) {
+                    newPosition = new Position(position.getX() + direction.getDeltaX(), position.getY() + direction.getDeltaY());
                     try {
                         if (board.getCellAt(newPosition).getBiome() == Sea.INSTANCE) {
                             return true;
@@ -42,7 +44,9 @@ public class BuildHarbor  {
             while(x < board.getXAxis() && !canPlace) {
                 position = new Position(x, y);
                 x+=1;
-                canPlace = canPlaceAt(board, position);
+                if(canPlaceAt(board, position)){
+                    return true;
+                };
             }
         }
         return canPlace;
