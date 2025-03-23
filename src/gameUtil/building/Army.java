@@ -38,7 +38,7 @@ public class Army extends Building {
         super(player, name, harvestRate);
         this.nbSoldiers = nbSoldiers;
     }
-    
+
     /**
      * Returns the number of soldiers in the Army.
      * @return the number of soldiers
@@ -69,7 +69,7 @@ public class Army extends Building {
      * Updates the number of soldiers in the Army.
      * @param nb the number of soldiers to update (can be positive or negative)
      */
-    private void updateSoldiers(int nb) {
+    public void updateSoldiers(int nb) {
         this.nbSoldiers += nb;
         if(this.getNbSoldiers()<0){
             this.nbSoldiers = 0;
@@ -80,7 +80,7 @@ public class Army extends Building {
     public Army newInstanceOf(ConqueringPlayer player) {
         ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
         int nbSoldiers;
-        ((ConqueringPlayer) player).getInventory().replace(Soldier.INSTANCE,((ConqueringPlayer) player).getInventory().get(Soldier.INSTANCE) +1); //Le buy du Build se fait avant de choisir le nb de soldats donc on doit lui redonner un pour eviter qu'il en perde un de trop
+        ((ConqueringPlayer) player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) +1); //Le buy du Build se fait avant de choisir le nb de soldats donc on doit lui redonner un pour eviter qu'il en perde un de trop
 
 
         do{
@@ -90,9 +90,9 @@ public class Army extends Building {
             }else{
             System.out.println("Entrez le nombre de soldats que vous voulez ajouter à votre armée (1 à 5 ) :");
         }
-            nbSoldiers = chooseAmountArmy.choose((ConqueringPlayer) player);
+            nbSoldiers = chooseAmountArmy.choose(player);
         }while(nbSoldiers < 0 || nbSoldiers > 5);
-        ((ConqueringPlayer) player).getInventory().replace(Soldier.INSTANCE,((ConqueringPlayer) player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );
+        (player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );
         
 
         return new Army(player,this.getName(),this.getHarvestRate(),nbSoldiers);
@@ -110,3 +110,4 @@ public class Army extends Building {
         return new ArmyCamp(this.getPlayer(), this.getNbSoldiers());
     }
 }
+
