@@ -15,6 +15,7 @@ public abstract class ConqueringPlayer extends Player {
     
     private Map<Building, List<Position>> territory;
     private Map<Item, Integer> inventory;
+    private  Map<String,int> controlTerritory;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -56,6 +57,13 @@ public abstract class ConqueringPlayer extends Player {
     }
 
     /**
+     * Retrun control map of the player
+     * @return a map of island to the number of building
+     */
+    public Map<String,int> getControlTerritory(){
+        return this.controlTerritory;
+
+    /**
      * Returns the first letter of the player's name, capitalized.
      * @return the capitalized first letter of the player's name
      */
@@ -77,7 +85,20 @@ public abstract class ConqueringPlayer extends Player {
             this.territory.put(bat,new ArrayList<Position>());
             this.territory.get(bat).add(position);
         }
-        
+
+    }
+
+    /**
+     * Updates the control of a territory by the player.
+     * @param island the island to update the control of
+     */
+    public void updateControlTerritory(String island){
+        if(controlTerritory.containsKey(island)){
+            controlTerritory.put(island,controlTerritory.get(island)+1);
+        }
+        else{
+            controlTerritory.put(island,1);
+        }
     }
 
     /**

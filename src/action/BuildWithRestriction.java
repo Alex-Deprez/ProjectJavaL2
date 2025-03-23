@@ -9,6 +9,7 @@ import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.AresPlayer;
 import gameUtil.player.ConqueringPlayer;
+import map.IslandDetector;
 import util.Board;
 import util.InvalidPositionException;
 import util.NonExistentEntityException;
@@ -21,6 +22,8 @@ import java.util.List;
  * Represent the Build action to build something on a cell
  */ 
 public class BuildWithRestriction extends Build{
+
+    private final IslandDetector islandDetector ;
     /**
 	 * Create the Build action
      * @param name the name of the action
@@ -28,6 +31,8 @@ public class BuildWithRestriction extends Build{
 	 */
     public BuildWithRestriction(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
         super(name, board,buildings,buildingCost);
+        this.islandDetector = new IslandDetector(board);
+
 
     }
 
@@ -62,18 +67,41 @@ public class BuildWithRestriction extends Build{
                 return ;
             }
             position = ChoosePosition.choose(board);
-        }while(building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position) && this.board.getCellAt(position).fieldIsEmpty());
+        }while(building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position) && this.canPlace(position));
 
 
        try{
             this.buildingCost.buyEntity(player,building);
             building = building.newInstanceOf(player);
             this.board.getCellAt(position).setBuilding(building);
+            player.addConqueredPosition(building, position);
+            player.addControl(this.islandDetector.getIslandName(position));
             System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (NonExistentEntityException e) {
             throw new RuntimeException(e);
         }
 
+    }
+
+    /**
+     * Can place to the given position 
+     * @param pos given position
+     * @return true if can place else false
+     */
+    public boolean canPlace(Position pos){
+        
+        if(this.board.getCellAt(pos).fieldIsEmpty() && player.getControl().containsKey(this.islandDetector.getIslandName(pos))){
+            return true;
+        }
+        if( player.getNbBuild(Harbor.INSTANCE) >0){
+            for (int value : player.getControl().values()){
+                if(value < 2){
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -86,9 +114,21 @@ public class BuildWithRestriction extends Build{
 	 * 
 	 */
     public boolean canExecute(ConqueringPlayer player) throws InvalidPositionException {
-
-
-        return true;
+        boolean res = buildingCost.available(p).size() > 0;
+        if(!res){
+            return false;
+        }
+        // Map de player.getControl si il y a assez de batiment par ile .
+        boolean condition = true;
+        while (condition && i < this.board.getXAxis()) {
+            int j = 0;
+            while (condition && j < this.board.getYAxis()) {
+                condition = !canPlace(new Position(i,j));
+                j++;
+            }
+            i++; //Provoquera 100% une boucle infinie si il y a aucune position valide
+        }
+        return !condition && res;
         //plus check si il y a une place libre
     }
 }
