@@ -29,8 +29,16 @@ public class IslandDetector {
      * @param bord the islands to detect
      */
     public IslandDetector(Board board) {
-        this.islands = this.detectIslands();
+        
         this.board = board;
+        try{
+            this.islands = new HashMap<>();
+            this.detectIslands();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+
+
     }
 
 

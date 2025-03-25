@@ -15,7 +15,8 @@ public abstract class ConqueringPlayer extends Player {
     
     private Map<Building, List<Position>> territory;
     private Map<Item, Integer> inventory;
-    private  Map<String,int> controlTerritory;
+    private  Map<String,Integer> controlTerritory;
+    private boolean HaveHarbord = false;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -25,6 +26,7 @@ public abstract class ConqueringPlayer extends Player {
         super(name);
         this.territory = new HashMap<>();
         this.inventory = new HashMap<>();
+        this.controlTerritory = new HashMap<String,Integer>();
     }
 
     /**
@@ -35,19 +37,13 @@ public abstract class ConqueringPlayer extends Player {
         return this.territory;
     }
 
-    /**
-     * Returns the number of positions the player has conquered under a specific building.
-     * @param bat the building to check
-     * @return the number of positions conquered under the building
-     */
-    public int getNbBuild(Building bat) {
-        List<Position> builds=this.territory.get(bat);
-        if(builds != null ){
-            return builds.size();
-        }
-        return 0;
+
+    public void SetHaveHarbord(boolean HaveHarbord){
+        this.HaveHarbord = HaveHarbord;
     }
-    
+    public boolean getHaveHarbord(){
+        return this.HaveHarbord;
+    }
     /**
      * Returns the inventory of items the player owns, mapped to quantities.
      * @return a map of items to their quantities
@@ -60,9 +56,9 @@ public abstract class ConqueringPlayer extends Player {
      * Retrun control map of the player
      * @return a map of island to the number of building
      */
-    public Map<String,int> getControlTerritory(){
+    public Map<String,Integer> getControlTerritory(){
         return this.controlTerritory;
-
+    }
     /**
      * Returns the first letter of the player's name, capitalized.
      * @return the capitalized first letter of the player's name

@@ -1,59 +1,103 @@
 package map;
 
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
-import util.Board;
+
+import action.*;
+import gameUtil.building.*;
+import gameUtil.cost.*;
+import gameUtil.item.*;
+import gameUtil.listchooser.*;
+import gameUtil.player.*;
+
+import util.*;
 
 public class testMain {
-    private static final int MIN_X = 10;
-        private static final int MIN_Y = 10;
-        private static final int MAX_X = 52;
-        private static final int MAX_Y = 52;
 
-     public static void usage(){
-        System.out.println("Usage: java BuildingMain <xAxis> <yAxis>");
-        System.out.println("  où <xAxis>(int>10) et <yAxis>(int>10) correspondent aux longueurs des axes x et y du plateau.");
-        System.exit(0);
-    }
 
     public static void main(String[] args) {
 
-         if (args.length != 2) {
-            testMain.usage();
-        }
-        int x = 10;
-        int y = 10;
-        try {
-            x = Integer.parseInt(args[0]);
-            y = Integer.parseInt(args[1]);
-            if (x < MIN_X || MAX_X < x || y < MIN_Y || MAX_Y < y) {
-                testMain.usage();
-            }
-        } catch (NumberFormatException e) {
-            testMain.usage();
-        }
+        
 
         CreateMap create = new CreateMap();
-        Board board = new Board(x, y);
+        Board board = new Board(20, 20);
 
         try {
             create.generateMap(board);
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+
+        ArrayList<Building> buildings = new ArrayList<Building>(Arrays.asList(Harbor.INSTANCE, Army.INSTANCE));
+        ArrayList<Resource> ResourcesInGame = new ArrayList<Resource>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
+        EntitiesCost<Building> cost = new EntitiesCost<Building>();
+        cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
+        cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
+
+        IslandDetector islandDetector = new IslandDetector(board);
+        
+        AresPlayer p1 = new AresPlayer("Routier");
+        for(Resource r : ResourcesInGame){
+            p1.addItem(r,10);
+        }
+        p1.addItem(Soldier.INSTANCE,30);
+
+        
+        int bat =0;
+        while(bat<2){
+            try{
+                System.out.println(board.displayableGrid());
+                Position position = ChoosePosition.choose(board);
+                Building building = Army.INSTANCE.newInstanceOf(p1);
+                board.getCellAt(position).setBuilding(building);
+                p1.addConqueredPosition(building, position);
+                p1.updateControlTerritory(islandDetector.getIslandName(position));
+            }catch(Exception e){
+                System.out.println(e);
+            }
+            bat++;
+        }
+        
+        BuildWithRestriction toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
+        System.out.println(p1.getControlTerritory());
+
+        try{
             System.out.println(board.displayableGrid());
-        } catch (Exception e) {
+            if(toBuildAres.canExecute(p1)){
+                toBuildAres.execute(p1);
+            }
+
+        }catch(Exception e){
             System.out.println(e);
         }
 
-        IslandDetector detector = new IslandDetector(board);
-        try {
-            detector.detectIslands();
-           
-        } catch (Exception e) {
+        try{
+            System.out.println(board.displayableGrid());
+            if(toBuildAres.canExecute(p1)){
+                toBuildAres.execute(p1);
+            }
+            System.out.println(board.displayableGrid());
+
+        }catch(Exception e){
             System.out.println(e);
         }
 
-        for(Map.Entry<String, java.util.List<util.Position>> entry : detector.getIslands().entrySet()) {
-            System.out.println(entry.getKey() + " : " + entry.getValue());
+        try{
+            System.out.println(board.displayableGrid());
+            if(toBuildAres.canExecute(p1)){
+                toBuildAres.execute(p1);
+            }
+            System.out.println(board.displayableGrid());
+
+        }catch(Exception e){
+            System.out.println(e);
         }
+    
+
     }
 }
+
