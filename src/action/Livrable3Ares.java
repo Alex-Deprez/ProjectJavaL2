@@ -64,16 +64,16 @@ public class Livrable3Ares {
 
         //Couts
 
-        EntitiesCost<Building> cost = new EntitiesCost();
+        EntitiesCost<Building> cost = new EntitiesCost<Building>();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
 
-        EntitiesCost<Building> costOfUpgrades = new EntitiesCost();
+        EntitiesCost<Building> costOfUpgrades = new EntitiesCost<Building>();
         costOfUpgrades.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
 
 
         //Actions
-        Build toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
+        BuildWithRestriction toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
         UpgradeBuilding u1 = new UpgradeBuilding("upgrade",board,costOfUpgrades);
         AddSoldier adding = new AddSoldier("adding",board);

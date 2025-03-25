@@ -87,13 +87,15 @@ public class Build extends Action{
 	 */
     public boolean canExecute(ConqueringPlayer p){
         int i = 0;
+
         boolean condition = true;
         for(Cell[] row: this.board.getGrid()) {
+
             for (Cell cell : row) {
                 if (cell.fieldIsEmpty()) {
                     condition = false;
                 }
-                j++;
+            
             }
         }
 
