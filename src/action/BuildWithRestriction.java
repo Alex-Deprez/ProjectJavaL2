@@ -54,21 +54,22 @@ public class BuildWithRestriction extends Action{
         Building building;
         Position position;
         InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
-        
+        List<Building> buildingCBB =  buildingCanBeBuild(player);
+        if (buildingCBB.contains(Harbor.INSTANCE)) {
+            if(!BuildHarbor.INSTANCE.canBePlaced(this.board)){
+                System.out.println("debug");
+                buildingCBB.remove(Harbor.INSTANCE);
+            }
+        }
         
         do{
-            building =  chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",this.buildingCost.available(player));
+            building =  chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"",buildingCBB);
             if (building == null){
                 return ;
             }
             position = ChoosePosition.choose(board);
-            
 
-            if(!this.canPlace(position,player) ||  (building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position))){
-                System.out.println("Vous ne pouvez pas construire ici");
-            }
-
-        }while(!this.canPlace(position,player) ||  (building == Harbor.INSTANCE && !Harbor.seaAround(this.board,position)));
+        }while(!this.canPlace(position,player) ||  building == Harbor.INSTANCE && !BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
 
 
        try{
@@ -93,7 +94,7 @@ public class BuildWithRestriction extends Action{
         if( player.getControlTerritory().containsKey(this.islandDetector.getIslandName(pos))){
             return this.board.getCellAt(pos).fieldIsEmpty() ;
         }
-        if( player.getIsAI()){
+        if( player.getHaveHarbord()){
             for (int value : player.getControlTerritory().values()){
                 if(value < 2){
                     return false;
@@ -133,5 +134,9 @@ public class BuildWithRestriction extends Action{
         //plus check si il y a une place libre
     }
 
+    public List<Building> buildingCanBeBuild(ConqueringPlayer player){
+
+        return this.buildingCost.available(player);
+    }
 
 }
