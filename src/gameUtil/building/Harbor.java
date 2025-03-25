@@ -31,6 +31,7 @@ public class Harbor extends Building {
 
 	// JAVADOC
     public Harbor newInstanceOf(ConqueringPlayer player) {
+        player.setIsAI(true);
         return new Harbor(player);
     }
 

@@ -15,6 +15,8 @@ public abstract class ConqueringPlayer extends Player {
     
     private Map<Building, List<Position>> territory;
     private Map<Item, Integer> inventory;
+    private  Map<String,Integer> controlTerritory;
+    private boolean HaveHarbord = false;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -24,6 +26,7 @@ public abstract class ConqueringPlayer extends Player {
         super(name);
         this.territory = new HashMap<>();
         this.inventory = new HashMap<>();
+        this.controlTerritory = new HashMap<String,Integer>();
     }
 
     /**
@@ -34,6 +37,13 @@ public abstract class ConqueringPlayer extends Player {
         return this.territory;
     }
 
+
+    public void SetHaveHarbord(boolean HaveHarbord){
+        this.HaveHarbord = HaveHarbord;
+    }
+    public boolean getHaveHarbord(){
+        return this.HaveHarbord;
+    }
     /**
      * Returns the inventory of items the player owns, mapped to quantities.
      * @return a map of items to their quantities
@@ -42,6 +52,13 @@ public abstract class ConqueringPlayer extends Player {
         return this.inventory;
     }
 
+    /**
+     * Retrun control map of the player
+     * @return a map of island to the number of building
+     */
+    public Map<String,Integer> getControlTerritory(){
+        return this.controlTerritory;
+    }
     /**
      * Returns the first letter of the player's name, capitalized.
      * @return the capitalized first letter of the player's name
@@ -64,7 +81,20 @@ public abstract class ConqueringPlayer extends Player {
             this.territory.put(bat,new ArrayList<Position>());
             this.territory.get(bat).add(position);
         }
-        
+
+    }
+
+    /**
+     * Updates the control of a territory by the player.
+     * @param island the island to update the control of
+     */
+    public void updateControlTerritory(String island){
+        if(controlTerritory.containsKey(island)){
+            controlTerritory.put(island,controlTerritory.get(island)+1);
+        }
+        else{
+            controlTerritory.put(island,1);
+        }
     }
 
     /**
