@@ -8,6 +8,7 @@ import gameUtil.item.*;
 import gameUtil.player.AresPlayer;
 import gameUtil.building.*;
 import map.CreateMap;
+import map.IslandDetector;
 import util.Board;
 import util.Direction;
 import gameUtil.listchooser.*;
@@ -71,31 +72,55 @@ public class Livrable3Ares {
         EntitiesCost<Building> costOfUpgrades = new EntitiesCost<Building>();
         costOfUpgrades.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
 
-
+        IslandDetector islandDetect = new IslandDetector(board);
         //Actions
+        Build toBuild = new Build("buildNormal",board,buildings,cost);
         BuildWithRestriction toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
         UpgradeBuilding u1 = new UpgradeBuilding("upgrade",board,costOfUpgrades);
         AddSoldier adding = new AddSoldier("adding",board);
 
-
-
+        Position position;
         AresPlayer p1 = new AresPlayer("Routier");
 
+        InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
+        Army arméeBase = new Army(p1);
+        arméeBase.addSoldiers(5);
+        System.out.println(p1.getControlTerritory());
+        try{
+            System.out.println("Veuillez placer votre premiere armée");
+            position = ChoosePosition.choose(board);
+            p1.addConqueredPosition(Army.INSTANCE,position);
+            board.getCellAt(position).setBuilding(arméeBase);
+            System.out.println(p1.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
+        p1.updateControlTerritory(islandDetect.getIslandName(position));
+        System.out.println(p1.getControlTerritory());
         for(Resource r : ResourcesInGame){
             p1.addItem(r,10);
         }
         p1.addItem(Soldier.INSTANCE,30);
         System.out.println(p1.getInventory());
         try{
-            if(toBuildAres.canExecute(p1)){
-                toBuildAres.execute(p1);
-            }
-            System.out.println(p1.getName() +" "+ p1.getInventory());
-            if(toBuildAres.canExecute(p1)){
-                System.out.println(board.displayableGrid());
-                toBuildAres.execute(p1);
+            for(int i = 0 ; i <  3 ; i++){
+                if(toBuildAres.canExecute(p1)){
+                    if (p1.getHaveHarbord()){
+                        toBuild.execute(p1);
+                        System.out.println(p1.getName() +" "+ p1.getInventory());
+                    }
+                    else{
+                        toBuildAres.execute(p1);
+                        System.out.println(p1.getName() +" "+ p1.getInventory());
+                    }
+
+                }
+                else{
+                    System.out.println("Test");
+                }
+
             }
 
             if(adding.canExecute(p1)){

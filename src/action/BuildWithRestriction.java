@@ -76,7 +76,7 @@ public class BuildWithRestriction extends Action{
             this.buildingCost.buyEntity(player,building);
             building = building.newInstanceOf(player);
             this.board.getCellAt(position).setBuilding(building);
-            player.addConqueredPosition(building, position);
+            player.addConqueredPosition(building.generiqueInstance(), position);
             player.updateControlTerritory(this.islandDetector.getIslandName(position));
             System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (NonExistentEntityException e) {
@@ -128,7 +128,7 @@ public class BuildWithRestriction extends Action{
                 condition = !canPlace(new Position(i,j),player);
                 j++;
             }
-            i++; //Provoquera 100% une boucle infinie si il y a aucune position valide
+            i++;
         }
         return !condition && res;
         //plus check si il y a une place libre

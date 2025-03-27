@@ -26,7 +26,7 @@ public class IslandDetector {
 
     /**
      * Constructs an IslandDetector with the specified bord.
-     * @param bord the islands to detect
+     * @param board the islands to detect
      */
     public IslandDetector(Board board) {
         
