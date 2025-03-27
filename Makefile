@@ -9,6 +9,8 @@ SRC_FILES = \
 	src/gameUtil/cost/*.java \
 	src/gameUtil/item/*.java \
 	src/gameUtil/player/*.java \
+	src/gameUtil/listchooser/*.java \
+	src/action/*.java \
 	src/map/*.java \
 	src/util/*.java
 
@@ -22,10 +24,13 @@ TEST_FILES = \
 
 #CLASS_FILES = $(patsubst $(SRC_DIR)/%.java, $(CLASSES_DIR)/%.class, $(SRC_FILES))
 
-all: main
+all : Livrable3Ares Livrable3Demeter
 
-main: $(SRC_FILES)
-	$(JAVAC) -sourcepath $(SRC_DIR) $(SRC_DIR)/gameUtil/building/Livrable2.java -d $(CLASSES_DIR)
+Livrable3Demeter: $(SRC_FILES)
+	$(JAVAC) -sourcepath $(SRC_DIR) $(SRC_DIR)/action/Livrable3Demeter.java -d $(CLASSES_DIR)
+
+Livrable3Ares: $(SRC_FILES)
+	$(JAVAC) -sourcepath $(SRC_DIR) $(SRC_DIR)/action/Livrable3Ares.java -d $(CLASSES_DIR)
 	
 
 clean:
@@ -33,15 +38,20 @@ clean:
 
 jar:
 	make clean
-	make
-	jar cvfe livrable2.jar gameUtil.building.Livrable2 -C $(CLASSES_DIR) .
+	make Livrable3Ares
+	make Livrable3Demeter
+	jar cvfe livrable3Ares.jar action.Livrable3Ares -C $(CLASSES_DIR) .
+	jar cvfe Livrable3Demeter.jar action.Livrable3Demeter -C $(CLASSES_DIR) .
 
 doc:
-	javadoc -quiet -sourcepath $(SRC_FILES) -subpackages gameUtil.cost gameUtil.biome gameUtil.building gameUtil.item gameUtil.player map util -d docs
+	javadoc -quiet -sourcepath $(SRC_FILES) -subpackages gameUtil.cost gameUtil.biome gameUtil.building gameUtil.item gameUtil.player gameUtil.listchooser map util action -d docs
 
 
-try:
-	java -classpath $(CLASSES_DIR) gameUtil.building.Livrable2 15 15
+tryAres:
+	java -classpath $(CLASSES_DIR) action.Livrable3Ares 15 15
+
+tryDemeter:
+	java -classpath $(CLASSES_DIR) action.Livrable3Demeter 15 15
 
 test: $(TEST_FILES)
 	make clean

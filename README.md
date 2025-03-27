@@ -79,8 +79,24 @@ Comment quand le joueur a choisit un batiment a construire, l'initialiser, sans 
 ## Livrable 3
 
 ### Atteinte des objectifs
+Tous les objectifs ont été realisé. Creation de toutes les actions (sauf celles qui demandent deux joueurs).
+Chaque action possèdent un canExecute et un execute héritant de Action, les actions sont éxécutées en fonction de leur conditions.
+Creation des chooser dans listchooser
+Creation d'une classe pour détecter les îles 
 
 ### Difficultés restant à résoudre
+Passer une liste d'action pour chaque joueur et proposer seulement celles pouvant être effectuées
+
+#### COMMANDES 
+- générer la javadoc : ```make doc```
+- nettoyer les .class : ```make clean```
+- compilation des classes du livrable3Ares et livrable3Demeter : ```make```
+- création des jar 'livrable3Ares.jar' et 'livrable3Demeter.jar' : ```make jar```
+- exécuter le jar d'Ares : ```java -jar livrable3Ares.jar <board_width> <board_height>```
+- exécuter le jar de Demeter : ```java -jar livrable3Demeter.jar <board_width> <board_height>```
+- compil et execution des tests : ``` make test```
+- essayer Ares : ``` make tryAres ```
+- essayer Ares : ``` make tryDemeter ```
 
 ## Livrable 4
 
