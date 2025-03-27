@@ -10,15 +10,11 @@ import gameUtil.building.*;
 import map.CreateMap;
 import map.IslandDetector;
 import util.Board;
-import util.Direction;
 import gameUtil.listchooser.*;
-import util.InvalidPositionException;
 import util.Position;
-
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+
 
 public class Livrable3Ares {
     private static final int MIN_X = 10;
@@ -60,7 +56,6 @@ public class Livrable3Ares {
 
         //Divers
         ArrayList<Building> buildings = new ArrayList<Building>(Arrays.asList(Harbor.INSTANCE, Army.INSTANCE));
-        List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
         ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
         //Couts
@@ -72,18 +67,24 @@ public class Livrable3Ares {
         EntitiesCost<Building> costOfUpgrades = new EntitiesCost<Building>();
         costOfUpgrades.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
 
+        EntitiesCost<Consumable> costOfItems = new EntitiesCost<Consumable>();
+        costOfItems.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
+
+
         IslandDetector islandDetect = new IslandDetector(board);
+
+
         //Actions
         Build toBuild = new Build("buildNormal",board,buildings,cost);
         BuildWithRestriction toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
         UpgradeBuilding u1 = new UpgradeBuilding("upgrade",board,costOfUpgrades);
         AddSoldier adding = new AddSoldier("adding",board);
+        Buy buyingItems = new Buy("buy",costOfItems);
 
         Position position;
         AresPlayer p1 = new AresPlayer("Routier");
 
-        InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
         Army arméeBase = new Army(p1);
         arméeBase.addSoldiers(5);
         System.out.println(p1.getControlTerritory());
@@ -133,6 +134,13 @@ public class Livrable3Ares {
             System.out.println(p1.getName() +" "+ p1.getInventory());
             if(u1.canExecute(p1)){
                 u1.execute(p1);
+            }
+
+            if(buyingItems.canExecute(p1) && (p1.getInventory().get(SecretWeapon.INSTANCE) == null) ){
+                buyingItems.execute(p1);
+            }
+            if(buyingItems.canExecute(p1) && (p1.getInventory().get(SecretWeapon.INSTANCE) == null)){
+                buyingItems.execute(p1);
             }
 
             p1.displayInventory();

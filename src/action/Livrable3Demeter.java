@@ -66,6 +66,11 @@ public class Livrable3Demeter {
         EntitiesCost<Building> costOfUpgrades = new EntitiesCost<Building>();
         costOfUpgrades.addCost(AgrHolding.INSTANCE, new Cost(ADRequirements.AGR_HOLDING.get()));
 
+        EntitiesCost<Consumable> costOfItems = new EntitiesCost<Consumable>();
+        costOfItems.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));
+
+        Buy buyingItems = new Buy("buy",costOfItems);
+
         //Actions
         Build toBuild = new Build("buildNormal",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
@@ -102,6 +107,13 @@ public class Livrable3Demeter {
             System.out.println(p1.getName() +" "+ p1.getInventory());
             if(u1.canExecute(p1)){
                 u1.execute(p1);
+            }
+
+            if(buyingItems.canExecute(p1) && (p1.getInventory().get(Thief.INSTANCE) == null)){
+                buyingItems.execute(p1);
+            }
+            if(buyingItems.canExecute(p1) && (p1.getInventory().get(Thief.INSTANCE) == null)){
+                buyingItems.execute(p1);
             }
 
             p1.displayInventory();
