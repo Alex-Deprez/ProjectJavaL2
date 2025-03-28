@@ -54,7 +54,8 @@ public class ChoosePosition {
 	        String[] parts = read();
 			
 	        if (parts.length != 2 && parts[0].length() == 1 && parts[1].length() == 1) {
-	            ChoosePosition.usage();
+	            System.out.println( parts[0].length());
+				ChoosePosition.usage();
 	        }
 
 	        try {
@@ -64,13 +65,14 @@ public class ChoosePosition {
 				List<Integer> liste = Arrays.asList((int) c,(int) d); // Convertir en entier
 				for(int i = 0; i < 2; i++) {
 					if(liste.get(i)>=65 && liste.get(i)<=90) {
-						x = liste.get(i) - 65;
+						liste.set(i,liste.get(i) - 65);
 					}
 					if(liste.get(i)>=97 && liste.get(i)<=122) {
-						y = liste.get(i) - 97;
+						liste.set(i,liste.get(i) - 97);
 					}
 				}
-
+				x = liste.get(0);
+				y = liste.get(1);
 	            if (board.getXAxis() > x && board.getYAxis() > y && x > -1 && y > -1 ) {
 					position = new Position(x, y);
 					if(!board.getCellAt(position).fieldIsEmpty() || board.getCellAt(position).getBiome() ==Sea.INSTANCE) {
