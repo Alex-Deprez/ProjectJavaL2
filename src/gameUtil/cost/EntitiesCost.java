@@ -11,9 +11,10 @@ import gameUtil.item.Item;
 
 import gameUtil.player.ConqueringPlayer;
 
+import util.Entity;
 import util.NonExistentEntityException;
 
-public class EntitiesCost<T> {
+public class EntitiesCost<T extends Entity> {
 
 	private final Map<T, Cost> tableCost;
 
@@ -97,9 +98,12 @@ public class EntitiesCost<T> {
     
 
     // TODO make it with parameters : <entity_name> => resource:qty  resource:qty...
-    public String stringCost(T entity) throws NonExistentEntityException {
+    public String stringCost(T entity) throws NonExistentEntityException{
         int i =0;
         List<T> keys = new ArrayList<>(this.tableCost.keySet());
+        if(keys.isEmpty()){
+            throw new NonExistentEntityException("Error : entity " + entity.toString() + " not found");
+        }
         while (!keys.get(i).equals(entity)){
             i++;
             if (i == this.tableCost.size()){
@@ -107,7 +111,7 @@ public class EntitiesCost<T> {
             }
         }
     	Cost cost = this.getTableCost().get(keys.get(i));
-    	String str = entity.toString() /*(entity?)*/ + " => ";
+    	String str = entity.getName() /*(entity?)*/ + " => ";
         if (!cost.isEmpty()) {
         	for (Item item : cost.getRequirements().keySet()) {
             	str += " " + item.toString() + ":" + this.getCost(keys.get(i)).getItemQuantity(item);

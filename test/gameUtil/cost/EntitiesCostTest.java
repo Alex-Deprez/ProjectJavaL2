@@ -17,14 +17,14 @@ import static org.junit.Assert.assertEquals;
 
 // FIXME all
 public class EntitiesCostTest {
-    EntitiesCost buildingsCost;
+    EntitiesCost<Building> buildingsCost;
     Farm farm;
     Cost map;
     Player player1;
     
     @BeforeEach
     void setUp() {
-        buildingsCost = new EntitiesCost();
+        buildingsCost = new EntitiesCost<Building>();
         map =  new Cost(new HashMap<>(Map.ofEntries(
                 Map.entry(Wood.INSTANCE, 5),
                 Map.entry(Ore.INSTANCE, 3)
@@ -71,6 +71,8 @@ public class EntitiesCostTest {
     @Test
     public void testStringBuildingCostNonexistentBuilding()  {
         assertThrows(NonExistentEntityException.class,()->buildingsCost.stringCost(farm));
+        buildingsCost.addCost(farm,new Cost());
+        assertThrows(NonExistentEntityException.class,()->buildingsCost.stringCost(new Army(player1)));
     }
 
 }

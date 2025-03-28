@@ -31,4 +31,7 @@ public abstract class Entity {
         Entity other = (Entity) obj;
         return this.getName().equals(other.getName());
     }
+	public String toString(){
+		return this.getName();
+	}
 }
