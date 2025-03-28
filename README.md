@@ -272,7 +272,7 @@ check que tout les tests sont fait et ok
 rework l'upgrade 
 faire un exchange avec un port 
 modifier la maniere de savoir si on a un batiment particulier et avoir aussi le nombre 
-	
+ajouter un excuteRandom dans toute les Actions où il y a un choice a avoir 	
 
 ## Semaine 12
 
