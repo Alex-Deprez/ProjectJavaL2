@@ -42,7 +42,7 @@ public class AddSoldier extends Action{
             position = ChoosePositionUpgrade.choose(board);
 
 
-        }while((player.getTerritory().get(Army.INSTANCE) != null && !player.getTerritory().get(Army.INSTANCE).contains(position)));
+        }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
         ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
         nbSoldiers = chooseAmountArmy.choose(player);
         ((Army) this.board.getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
