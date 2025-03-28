@@ -4,6 +4,11 @@ import gameUtil.listchooser.util.ScannerSingleton;
 import gameUtil.biome.Sea;
 import util.Board;
 import util.Position;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 
@@ -48,13 +53,24 @@ public class ChoosePosition {
 	       
 	        String[] parts = read();
 			
-	        if (parts.length != 2) {
+	        if (parts.length != 2 && parts[0].length() == 1 && parts[1].length() == 1) {
 	            ChoosePosition.usage();
 	        }
 
 	        try {
-	            int x = Integer.parseInt(parts[0]); // Convertir en entier
-	            int y = Integer.parseInt(parts[1]);
+				int x = -1,y = -1;
+	            char c = parts[0].charAt(0);
+				char d = parts[1].charAt(0);
+				List<Integer> liste = Arrays.asList((int) c,(int) d); // Convertir en entier
+				for(int i = 0; i < 2; i++) {
+					if(liste.get(i)>=65 && liste.get(i)<=90) {
+						x = liste.get(i) - 65;
+					}
+					if(liste.get(i)>=97 && liste.get(i)<=122) {
+						y = liste.get(i) - 97;
+					}
+				}
+
 	            if (board.getXAxis() > x && board.getYAxis() > y && x > -1 && y > -1 ) {
 					position = new Position(x, y);
 					if(!board.getCellAt(position).fieldIsEmpty() || board.getCellAt(position).getBiome() ==Sea.INSTANCE) {
