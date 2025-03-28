@@ -68,7 +68,7 @@ public class ChoosePosition {
 						liste.set(i,liste.get(i) - 65);
 					}
 					if(liste.get(i)>=97 && liste.get(i)<=122) {
-						liste.set(i,liste.get(i) - 97);
+						liste.set(i,liste.get(i) - 97 + 26);
 					}
 				}
 				x = liste.get(0);
