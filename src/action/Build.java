@@ -15,15 +15,25 @@ import java.util.List;
  */
 public class Build extends Action{
 
+    /**
+     * List of available buildings that can be constructed.
+     */
     protected final List<Building> buildings;
+
+    /**
+     * The cost associated with each building.
+     */
     protected final EntitiesCost<Building> buildingCost;
 
 
     /**
-	 * Create the BuildHarbor action
-     * @param name the name of the action
-     * @param buildings the list of building available
-	 */
+     * Creates a Build action.
+     *
+     * @param name         the name of the action
+     * @param board        the game board
+     * @param buildings    the list of buildings available for construction
+     * @param buildingCost the cost associated with constructing each building
+     */
     public Build(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
         super(name, board);
         this.buildings = buildings;
@@ -34,11 +44,10 @@ public class Build extends Action{
 
 
     /**
-     * Will build a building on a given position by a player
-
-     * @param player the player that will execute the action
-     * @return the position where the BuildHarbor action occured
-     * @throws InvalidPositionException the position given is out of bound
+     * Executes the build action by placing a building at a specified position.
+     *
+     * @param player the player executing the action
+     * @throws InvalidPositionException if the specified position is out of bounds
      */
 
     public void execute(ConqueringPlayer player)  throws InvalidPositionException {
@@ -75,34 +84,41 @@ public class Build extends Action{
     }
 
     /**
-	 * 
-	 */
-    public void addBuilding(Building building, Cost cost){
+     * Adds a building to the list of available buildings with its associated cost.
+     *
+     * @param building the building to add
+     * @param cost     the cost associated with the building
+     */
+    public void addBuilding(Building building, Cost cost) {
         this.buildings.add(building);
         this.buildingCost.addCost(building, cost);
     }
 
     /**
-	 * 
-	 */
-    public boolean canExecute(ConqueringPlayer p){
-        int i = 0;
-
+     * Checks if the build action can be executed.
+     *
+     * @param player the player attempting to execute the action
+     * @return true if the player can execute the action, false otherwise
+     */
+    public boolean canExecute(ConqueringPlayer player) {
         boolean condition = true;
-        for(Cell[] row: this.board.getGrid()) {
-
+        for (Cell[] row : this.board.getGrid()) {
             for (Cell cell : row) {
                 if (cell.fieldIsEmpty()) {
                     condition = false;
                 }
-            
             }
         }
-
-        return !buildingCanBeBuild(p).isEmpty() && !condition;
+        return !buildingCanBeBuild(player).isEmpty() && !condition;
     }
-    public List<Building> buildingCanBeBuild(ConqueringPlayer player){
 
+    /**
+     * Retrieves the list of buildings that the player can construct.
+     *
+     * @param player the player attempting to build
+     * @return a list of buildings the player can construct
+     */
+    public List<Building> buildingCanBeBuild(ConqueringPlayer player) {
         return this.buildingCost.available(player);
     }
 }

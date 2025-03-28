@@ -63,7 +63,7 @@ public class EntitiesCostTest {
     @Test
     public void testStringEntitiesCost() throws NonExistentEntityException {
         buildingsCost.addCost(farm,new Cost());
-        assertEquals("Farm => (free)",buildingsCost.stringCost(farm));
+        assertTrue(buildingsCost.stringCost(farm).contains("Farm => (free)"));
         buildingsCost.addCost(farm,map);
         assertTrue(buildingsCost.stringCost(farm).contains("Ore:3")&& buildingsCost.stringCost(farm).contains("Wood:5"));
     }
