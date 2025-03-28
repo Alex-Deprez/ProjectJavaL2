@@ -106,6 +106,9 @@ public abstract class ConqueringPlayer extends Player {
         List<Position> builds=this.territory.get(bat);
         if(builds != null ){
             builds.remove(position);
+            if (builds.size() == 0){
+                this.territory.remove(bat.generiqueInstance());
+            }
         }
 
     }
