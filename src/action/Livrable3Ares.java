@@ -78,6 +78,7 @@ public class Livrable3Ares {
         Build toBuild = new Build("buildNormal",board,buildings,cost);
         BuildWithRestriction toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
+        ExchangeWithHarbor e2 = new ExchangeWithHarbor("echangeHarbor",board,ResourcesInGame);
         UpgradeBuilding u1 = new UpgradeBuilding("upgrade",board,costOfUpgrades);
         AddSoldier adding = new AddSoldier("adding",board);
         Buy buyingItems = new Buy("buy",costOfItems);
@@ -128,9 +129,11 @@ public class Livrable3Ares {
                 adding.execute(p1);
             }
 
-            if(e1.canExecute(p1)){
-                e1.execute(p1);
+
+            if(e2.canExecute(p1)){
+                e2.execute(p1);
             }
+
             System.out.println(p1.getName() +" "+ p1.getInventory());
 
             System.out.println(p1.getName() +" "+ p1.getTerritory());

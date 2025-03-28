@@ -13,6 +13,7 @@ import java.util.ArrayList;
 public class Exchange extends Action {
     private List<Resource> resources;
     private List<Resource> exchangeableResources;
+    protected  static  int ressourceneeded = 3;
 
     /**
      * Create the Exchange action
@@ -38,8 +39,8 @@ public class Exchange extends Action {
         }while(itemToExhange ==null);
 
         player.addItem(wishedItem,1);
-        player.removeItem(itemToExhange,-3);
-        System.out.println(player.getName() + " à échangé " + 3 + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
+        player.removeItem(itemToExhange,-this.ressourceneeded);
+        System.out.println(player.getName() + " à échangé " + this.ressourceneeded + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {
@@ -50,7 +51,7 @@ public class Exchange extends Action {
         this.exchangeableResources.clear();
         for (Resource resource : this.resources) {
             if(inventory.containsKey(resource)){
-                if(  inventory.get(resource) >=3){
+                if(  inventory.get(resource) >=this.ressourceneeded){
                     this.exchangeableResources.add(resource);
                 }
                     
