@@ -266,10 +266,13 @@ Equals, verifier que c'est bien une meme instance de sous-classe dans sentity ma
 ### Difficultés rencontrées
 
 ### Objectifs pour la semaine 12
-- (Alex)	
-- (Zakary)	
-- (Louis)	
-- (Eliot)	
+Rework les builder 
+changer comment on input les position 
+check que tout les tests sont fait et ok 
+rework l'upgrade 
+faire un exchange avec un port 
+modifier la maniere de savoir si on a un batiment particulier et avoir aussi le nombre 
+	
 
 ## Semaine 12
 
