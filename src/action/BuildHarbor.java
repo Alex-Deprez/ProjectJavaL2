@@ -41,12 +41,12 @@ public class BuildHarbor {
                             return true;
                         }
                     }
-                    catch (Exception _) {
+                    catch (Exception e) {
                     }
                 }
             }
         }
-        catch (InvalidPositionException _) {}
+        catch (InvalidPositionException e) {}
         return false;
     }
 

@@ -3,6 +3,7 @@ package action;
 import gameUtil.building.Army;
 import gameUtil.building.Building;
 import gameUtil.building.Farm;
+import gameUtil.building.ArmyCamp;
 import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChooseAmountArmy;
 import gameUtil.listchooser.InteractiveListChooser;
@@ -42,10 +43,16 @@ public class AddSoldier extends Action{
             position = ChoosePositionUpgrade.choose(board);
 
 
-        }while((player.getTerritory().get(Army.INSTANCE) != null && !player.getTerritory().get(Army.INSTANCE).contains(position)));
+        }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
         ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
         nbSoldiers = chooseAmountArmy.choose(player);
         ((Army) this.board.getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
+        if(((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() > 5){
+            this.board.getCellAt(position).setBuilding(((Army) this.board.getCellAt(position).getBuilding()).upgrade());
+            player.addConqueredPosition(ArmyCamp.INSTANCE,position);
+            player.removeConqueredPosition(Army.INSTANCE,position);
+        }
+
         (player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );
         System.out.println(this.board.getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
     }
