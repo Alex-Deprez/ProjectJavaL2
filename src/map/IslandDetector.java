@@ -58,7 +58,7 @@ public class IslandDetector {
         int nb = 1 ;
         for (int i = 0; i < this.board.getXAxis(); i++){
             for (int j = 0; j < this.board.getYAxis(); j++){
-                Position pos = new Position(j,i);
+                Position pos = new Position(i,j);
                 Cell cell = this.board.getCellAt(pos);
                 if(cell.getBiome() != Sea.INSTANCE && this.getIslandName(pos) == null){
                     List<Position> island = getIsland(pos);
