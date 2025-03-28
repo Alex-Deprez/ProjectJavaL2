@@ -132,6 +132,8 @@ public class Livrable3Ares {
                 e1.execute(p1);
             }
             System.out.println(p1.getName() +" "+ p1.getInventory());
+
+            System.out.println(p1.getName() +" "+ p1.getTerritory());
             if(u1.canExecute(p1)){
                 u1.execute(p1);
             }

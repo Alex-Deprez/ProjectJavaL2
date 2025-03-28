@@ -44,7 +44,6 @@ public abstract class Action {
      *
      *
      * @param player the player that will execute the action
-     * @return the position where the Action occured
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
     public abstract void execute(ConqueringPlayer player) throws Exception;
@@ -58,6 +57,12 @@ public abstract class Action {
      */
     public abstract boolean canExecute(ConqueringPlayer player) throws Exception;
 
+    /**
+     * Wil execute the action rendomly
+     * @param player the player that will execute the action
+     * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
+     */
+    public abstract void executeRandom(ConqueringPlayer player) throws Exception;
 }
 
 
