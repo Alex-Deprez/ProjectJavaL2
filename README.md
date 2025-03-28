@@ -262,17 +262,16 @@ Equals, verifier que c'est bien une meme instance de sous-classe dans sentity ma
 ## Semaine 11
 
 ### Ce qui a été réalisé
+Fixer les probleme qui ont ete souleve par le compte rendu sur le livrable 3 
 
 ### Difficultés rencontrées
 
 ### Objectifs pour la semaine 12
 Rework les builder 
-changer comment on input les position 
 check que tout les tests sont fait et ok 
-rework l'upgrade 
-faire un exchange avec un port 
 modifier la maniere de savoir si on a un batiment particulier et avoir aussi le nombre 
 ajouter un excuteRandom dans toute les Actions où il y a un choice a avoir 	
+relier les Actions avec un joueur
 
 
 ## Semaine 12
