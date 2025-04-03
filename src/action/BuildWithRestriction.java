@@ -128,7 +128,7 @@ public class BuildWithRestriction extends Action{
             }
             i++;
         }
-        return !condition && res;
+        return !condition && res && !player.getHaveHarbord();
         //plus check si il y a une place libre
     }
 

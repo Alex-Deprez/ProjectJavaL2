@@ -109,7 +109,7 @@ public class Build extends Action{
                 }
             }
         }
-        return !buildingCanBeBuild(player).isEmpty() && !condition;
+        return !buildingCanBeBuild(player).isEmpty() && !condition && player.getHaveHarbord();
     }
 
     /**

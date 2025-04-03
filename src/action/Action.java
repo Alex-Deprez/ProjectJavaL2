@@ -60,6 +60,10 @@ public abstract class Action {
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
     //public abstract void executeRandom(ConqueringPlayer player) throws Exception;
+
+    public String toString() {
+        return this.getName();
+    }
 }
 
 

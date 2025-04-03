@@ -69,6 +69,7 @@ public class BuildTest {
         for(Map.Entry<Item, Integer> entry : ADRequirements.ARMY.get().entrySet()){
             player.addItem(entry.getKey(), entry.getValue());
         }
+        player.SetHaveHarbord(true);
         assertTrue(b.canExecute(player));
 
 
