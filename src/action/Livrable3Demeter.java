@@ -7,6 +7,7 @@ import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
 import gameUtil.listchooser.ChoosePosition;
+import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.DemeterPlayer;
 import map.CreateMap;
 import util.Board;
@@ -14,6 +15,7 @@ import util.Position;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class Livrable3Demeter {
     private static final int MIN_X = 10;
@@ -72,9 +74,12 @@ public class Livrable3Demeter {
         Buy buyingItems = new Buy("buy",costOfItems);
 
         //Actions
-        Build toBuild = new Build("buildNormal",board,buildings,cost);
-        Exchange e1 = new Exchange("echange", board,ResourcesInGame);
-        UpgradeBuilding u1 = new UpgradeBuilding("upgrade",board,costOfUpgrades);
+        List<Action> actionsOfTheGame = new ArrayList<>();
+
+        actionsOfTheGame.add(new Build("buildNormal",board,buildings,cost));
+        actionsOfTheGame.add(new Exchange("echange", board,ResourcesInGame));
+        actionsOfTheGame.add(new UpgradeBuilding("upgrade",board,costOfUpgrades));
+        actionsOfTheGame.add(new Buy("buy",costOfItems));
 
         Position position;
         DemeterPlayer p1 = new DemeterPlayer("Varre");
@@ -84,6 +89,7 @@ public class Livrable3Demeter {
             System.out.println("Veuillez placer votre premiere ferme");
             position = ChoosePosition.choose(board);
             p1.addConqueredPosition(Farm.INSTANCE,position);
+            p1.setAllActions(actionsOfTheGame);
             board.getCellAt(position).setBuilding(farmBase);
             System.out.println(p1.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (Exception e) {
@@ -93,29 +99,17 @@ public class Livrable3Demeter {
         for(Resource r : ResourcesInGame){
             p1.addItem(r,10);
         }
+
+        //Chooser
+        InteractiveListChooser chooseAction = new InteractiveListChooser();
+
         System.out.println(p1.getInventory());
         try{
-
-            if (toBuild.canExecute(p1)){
-                toBuild.execute(p1);
-                System.out.println(p1.getName() +" "+ p1.getInventory());
-            }
-
-            if(e1.canExecute(p1)){
-                e1.execute(p1);
-            }
-            System.out.println(p1.getName() +" "+ p1.getInventory());
-
-            System.out.println(p1.getName() +" "+ p1.getTerritory());
-            if(u1.canExecute(p1)){
-                u1.execute(p1);
-            }
-
-            if(buyingItems.canExecute(p1) && (p1.getInventory().get(Thief.INSTANCE) == null)){
-                buyingItems.execute(p1);
-            }
-            if(buyingItems.canExecute(p1) && (p1.getInventory().get(Thief.INSTANCE) == null)){
-                buyingItems.execute(p1);
+            for(int i = 0 ; i <  3 ; i++){
+                Action act = (Action) chooseAction.choose("Choisissez une action à effectuer : ",p1.actualizeActions());
+                if (act != null){
+                    act.execute(p1);
+                }
             }
 
             p1.displayInventory();
@@ -123,19 +117,6 @@ public class Livrable3Demeter {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }

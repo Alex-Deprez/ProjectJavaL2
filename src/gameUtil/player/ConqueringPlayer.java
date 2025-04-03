@@ -190,7 +190,6 @@ public abstract class ConqueringPlayer extends Player {
         List<Action> actionCanDo = new ArrayList<>();
         for(Action action : this.actions){
             if (action.canExecute(this)){
-                System.out.println("Ajout de la classe " + action);
                 actionCanDo.add(action);
             }
         }

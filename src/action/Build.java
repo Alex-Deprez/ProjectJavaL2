@@ -2,6 +2,7 @@ package action;
 import gameUtil.cost.*;
 import gameUtil.listchooser.*;
 import gameUtil.building.*;
+import gameUtil.player.AresPlayer;
 import gameUtil.player.ConqueringPlayer;
 import util.*;
 
@@ -109,7 +110,12 @@ public class Build extends Action{
                 }
             }
         }
-        return !buildingCanBeBuild(player).isEmpty() && !condition && player.getHaveHarbord();
+        if (player instanceof AresPlayer){
+            return !buildingCanBeBuild(player).isEmpty() && !condition && player.getHaveHarbord();
+        }
+        else{
+            return !buildingCanBeBuild(player).isEmpty() && !condition;
+        }
     }
 
     /**

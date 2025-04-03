@@ -125,29 +125,12 @@ public class Livrable3Ares {
                 if (act != null){
                     act.execute(p1);
                 }
-
-
             }
-
-
             p1.displayInventory();
 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }
