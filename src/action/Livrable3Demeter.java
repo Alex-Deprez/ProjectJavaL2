@@ -80,9 +80,10 @@ public class Livrable3Demeter {
         actionsOfTheGame.add(new Exchange("echange", board,ResourcesInGame));
         actionsOfTheGame.add(new UpgradeBuilding("upgrade",board,costOfUpgrades));
         actionsOfTheGame.add(new Buy("buy",costOfItems));
+        actionsOfTheGame.add(new ExchangeWithHarbor("echangeWithHarbor", board,ResourcesInGame));
 
         Position position;
-        DemeterPlayer p1 = new DemeterPlayer("Varre");
+        DemeterPlayer p1 = new DemeterPlayer("Varre",actionsOfTheGame);
 
         Farm farmBase = new Farm(p1);
         try{

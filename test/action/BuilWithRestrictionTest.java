@@ -37,7 +37,7 @@ public class BuilWithRestrictionTest {
         cost.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
 
         b = new BuildWithRestriction("Build", board, buildings, cost);
-        player = new AresPlayer("Michel");
+        player = new AresPlayer("Michel",null);
     }
 
     @Test

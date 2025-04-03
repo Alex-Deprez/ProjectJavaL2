@@ -186,13 +186,5 @@ public abstract class ConqueringPlayer extends Player {
         this.actions = allActions;
     }
 
-    public List<Action> actualizeActions() throws Exception {
-        List<Action> actionCanDo = new ArrayList<>();
-        for(Action action : this.actions){
-            if (action.canExecute(this)){
-                actionCanDo.add(action);
-            }
-        }
-        return actionCanDo;
-    }
+
 }

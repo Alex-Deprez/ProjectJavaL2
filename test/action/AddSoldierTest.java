@@ -17,7 +17,7 @@ public class AddSoldierTest {
     AddSoldier action;
     @BeforeEach
     public void before() {
-        player = new DemeterPlayer("Alice");
+        player = new DemeterPlayer("Alice",null);
         action = new AddSoldier("addSoldier", null);
     }
 

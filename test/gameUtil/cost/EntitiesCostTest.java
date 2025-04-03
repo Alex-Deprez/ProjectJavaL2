@@ -29,7 +29,7 @@ public class EntitiesCostTest {
                 Map.entry(Wood.INSTANCE, 5),
                 Map.entry(Ore.INSTANCE, 3)
         )));
-        player1 = new AresPlayer("Timo");
+        player1 = new AresPlayer("Timo",null);
         farm = new Farm(player1);
     }
     @Test

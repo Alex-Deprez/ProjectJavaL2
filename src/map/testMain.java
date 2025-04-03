@@ -3,7 +3,7 @@ package map;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-
+import java.util.List;
 
 
 import action.*;
@@ -38,8 +38,8 @@ public class testMain {
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
 
         IslandDetector islandDetector = new IslandDetector(board);
-        
-        AresPlayer p1 = new AresPlayer("Routier");
+        List<Action> actionsOfTheGame = new ArrayList<>();
+        AresPlayer p1 = new AresPlayer("Routier",actionsOfTheGame);
         for(Resource r : ResourcesInGame){
             p1.addItem(r,10);
         }

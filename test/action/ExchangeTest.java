@@ -18,7 +18,7 @@ public class ExchangeTest {
     Exchange exchange;
     @BeforeEach
     public void before() {
-        player = new DemeterPlayer("Alice");
+        player = new DemeterPlayer("Alice",null);
         exchange = new Exchange("Exchange", null,  new ArrayList<>(Arrays.asList(Wood.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE, Wheat.INSTANCE)));
     }
 

@@ -89,7 +89,7 @@ public class Livrable3Ares {
 
 
         Position position;
-        AresPlayer p1 = new AresPlayer("Routier");
+        AresPlayer p1 = new AresPlayer("Routier",actionsOfTheGame);
         p1.setAllActions(actionsOfTheGame);
         Army arméeBase = new Army(p1);
         arméeBase.addSoldiers(5);
