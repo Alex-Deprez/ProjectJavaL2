@@ -12,7 +12,7 @@ public class ExchangeWithHarbor extends Exchange{
      */
     public ExchangeWithHarbor(String name, Board board, List<Resource> resources) {
         super(name, board, resources);
-        this.ressourceneeded = 2;
+        ExchangeWithHarbor.ressourceneeded = 2;
     }
 
     

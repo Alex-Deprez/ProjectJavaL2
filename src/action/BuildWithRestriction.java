@@ -4,17 +4,15 @@ import gameUtil.building.Building;
 import gameUtil.building.Harbor;
 import gameUtil.cost.EntitiesCost;
 
-import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
-import gameUtil.player.AresPlayer;
+
 import gameUtil.player.ConqueringPlayer;
 import map.IslandDetector;
 import util.*;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+
 
 
 /**

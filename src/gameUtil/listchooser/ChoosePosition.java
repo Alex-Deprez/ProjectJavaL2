@@ -5,8 +5,7 @@ import gameUtil.biome.Sea;
 import util.Board;
 import util.Position;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;

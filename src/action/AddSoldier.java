@@ -1,9 +1,7 @@
 package action;
 
-import gameUtil.building.Army;
-import gameUtil.building.Building;
-import gameUtil.building.Farm;
-import gameUtil.building.ArmyCamp;
+
+import gameUtil.building.*;
 import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChooseAmountArmy;
 import gameUtil.listchooser.InteractiveListChooser;

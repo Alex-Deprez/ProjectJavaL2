@@ -129,7 +129,9 @@ public class Livrable3Ares {
                 adding.execute(p1);
             }
 
-
+            if(e1.canExecute(p1)){
+                e1.execute(p1);
+            }
             if(e2.canExecute(p1)){
                 e2.execute(p1);
             }
