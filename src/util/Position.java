@@ -60,5 +60,9 @@ public class Position {
     public String toString(){
         return "(" + this.getX() + "," + this.getY() + ")";
     }
+    
+    public String toLetters() {
+    	return "";
+    }
 
 }
