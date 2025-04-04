@@ -68,7 +68,8 @@ public class Build extends Action{
                 return ;
             }
 
-            position = ChoosePosition.choose(board);
+            ChoosePosition chooserInstance = new ChoosePosition();
+            position = chooserInstance.choose(board);
 
         }while(building == Harbor.INSTANCE && !BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
         try{

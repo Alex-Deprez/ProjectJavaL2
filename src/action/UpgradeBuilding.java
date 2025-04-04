@@ -41,7 +41,8 @@ public class UpgradeBuilding extends Action{
                 return ;
             }
 
-            position = ChoosePositionUpgrade.choose(board);
+            ChoosePositionUpgrade positionChooser = new ChoosePositionUpgrade();
+            position = positionChooser.choose(board);
 
 
         }while((player.getTerritory().get(Army.INSTANCE) != null && !player.getTerritory().get(Army.INSTANCE).contains(position)) || (player.getTerritory().get(Farm.INSTANCE) != null && !player.getTerritory().get(Farm.INSTANCE).contains(position)));

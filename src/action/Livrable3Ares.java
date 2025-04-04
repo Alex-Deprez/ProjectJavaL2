@@ -101,7 +101,8 @@ public class Livrable3Ares {
         //Premiere action
         try{
             System.out.println("Veuillez placer votre premiere armée");
-            position = ChoosePosition.choose(board);
+            ChoosePosition chooser = new ChoosePosition();
+            position = chooser.choose(board);
             p1.addConqueredPosition(Army.INSTANCE,position);
             board.getCellAt(position).setBuilding(arméeBase);
             System.out.println(p1.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);

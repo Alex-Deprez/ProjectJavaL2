@@ -88,7 +88,8 @@ public class Livrable3Demeter {
         Farm farmBase = new Farm(p1);
         try{
             System.out.println("Veuillez placer votre premiere ferme");
-            position = ChoosePosition.choose(board);
+            ChoosePosition chooser = new ChoosePosition();
+            position = chooser.choose(board);
             p1.addConqueredPosition(Farm.INSTANCE,position);
             p1.setAllActions(actionsOfTheGame);
             board.getCellAt(position).setBuilding(farmBase);

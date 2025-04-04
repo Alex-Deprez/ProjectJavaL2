@@ -65,7 +65,8 @@ public class BuildWithRestriction extends Action{
             if (building == null){
                 return ;
             }
-            position = ChoosePosition.choose(board);
+            ChoosePosition choosePosition = new ChoosePosition();
+            position = choosePosition.choose(board);
 
         }while(!this.canPlace(position,player) ||  building == Harbor.INSTANCE && !BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
 

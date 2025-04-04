@@ -6,11 +6,7 @@ import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChooseAmountArmy;
 import gameUtil.listchooser.ChoosePositionUpgrade;
 import gameUtil.listchooser.InteractiveListChooser;
-<<<<<<< HEAD
-=======
 import gameUtil.listchooser.RandomListChooser;
-import gameUtil.listchooser.util.ChoosePositionUpgrade;
->>>>>>> branch 'main' of git@gitlab-etu.fil.univ-lille.fr:louis.golliot.etu/l2s4-projet-2025.git
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 import util.Position;
@@ -43,7 +39,8 @@ public class AddSoldier extends Action{
                 return ;
             }
 
-            position = ChoosePositionUpgrade.choose(board);
+            ChoosePositionUpgrade choosePositionUpgrade = new ChoosePositionUpgrade();
+            position = choosePositionUpgrade.choose(board);
 
 
         }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
@@ -74,7 +71,8 @@ public class AddSoldier extends Action{
                 return ;
             }
 
-            position = ChoosePositionUpgrade.choose(board);
+            ChoosePositionUpgrade choosePositionUpgrade = new ChoosePositionUpgrade();
+            position = choosePositionUpgrade.choose(board);
 
 
         }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
