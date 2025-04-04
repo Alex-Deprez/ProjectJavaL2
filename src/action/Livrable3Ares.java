@@ -87,6 +87,9 @@ public class Livrable3Ares {
         actionsOfTheGame.add(new AddSoldier("adding",board));
         actionsOfTheGame.add(new Buy("buy",costOfItems));
 
+        Exchange e1 = new Exchange("echange", board,ResourcesInGame);
+        Buy b1 = new Buy("buy",costOfItems);
+        AddSoldier a1 = new AddSoldier("adding",board);
 
         Position position;
         AresPlayer p1 = new AresPlayer("Routier",actionsOfTheGame);
@@ -127,6 +130,19 @@ public class Livrable3Ares {
                 }
             }
             p1.displayInventory();
+
+            if(e1.canExecute(p1)){
+                e1.executeRandom(p1);
+            }
+
+            if(b1.canExecute(p1)){
+                b1.executeRandom(p1);
+            }
+
+            if(a1.canExecute(p1)){
+                a1.executeRandom(p1);
+            }
+
 
         } catch (Exception e) {
             throw new RuntimeException(e);

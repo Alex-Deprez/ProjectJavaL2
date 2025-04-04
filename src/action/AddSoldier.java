@@ -5,6 +5,7 @@ import gameUtil.building.*;
 import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChooseAmountArmy;
 import gameUtil.listchooser.InteractiveListChooser;
+import gameUtil.listchooser.RandomListChooser;
 import gameUtil.listchooser.util.ChoosePositionUpgrade;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
@@ -44,6 +45,37 @@ public class AddSoldier extends Action{
         }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
         ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
         nbSoldiers = chooseAmountArmy.choose(player);
+        ((Army) this.board.getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
+        if(((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() > 5){
+            this.board.getCellAt(position).setBuilding(((Army) this.board.getCellAt(position).getBuilding()).upgrade());
+            player.addConqueredPosition(ArmyCamp.INSTANCE,position);
+            player.removeConqueredPosition(Army.INSTANCE,position);
+        }
+
+        (player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );
+        System.out.println(this.board.getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
+    }
+
+    public void executeRandom(ConqueringPlayer player) throws Exception {
+        Position position;
+        List<Integer> options = Arrays.asList(1);
+        Integer decision;
+        int nbSoldiers;
+        RandomListChooser<Integer> chooser = new RandomListChooser<Integer>();
+
+        do{
+            System.out.println(player.getTerritory());
+            decision = chooser.choose("\"Voulez vous vraiment ajouter des soldats à un batiment ? :\"",options);
+            if(decision == null){
+                return ;
+            }
+
+            position = ChoosePositionUpgrade.choose(board);
+
+
+        }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
+        ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
+        nbSoldiers = chooseAmountArmy.chooseRandom(player);
         ((Army) this.board.getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
         if(((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() > 5){
             this.board.getCellAt(position).setBuilding(((Army) this.board.getCellAt(position).getBuilding()).upgrade());
