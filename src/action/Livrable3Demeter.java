@@ -71,7 +71,7 @@ public class Livrable3Demeter {
         EntitiesCost<Consumable> costOfItems = new EntitiesCost<Consumable>();
         costOfItems.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));
 
-        Buy buyingItems = new Buy("buy",costOfItems);
+       
 
         //Actions
         List<Action> actionsOfTheGame = new ArrayList<>();
@@ -103,7 +103,7 @@ public class Livrable3Demeter {
         }
 
         //Chooser
-        InteractiveListChooser chooseAction = new InteractiveListChooser();
+        InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
 
         System.out.println(p1.getInventory());
         try{

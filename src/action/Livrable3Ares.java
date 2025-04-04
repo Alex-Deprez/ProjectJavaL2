@@ -12,8 +12,6 @@ import map.IslandDetector;
 import util.Board;
 import gameUtil.listchooser.*;
 import util.Position;
-
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -120,7 +118,7 @@ public class Livrable3Ares {
         System.out.println(p1.getInventory());
 
         //Chooser
-        InteractiveListChooser chooseAction = new InteractiveListChooser();
+        InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
 
 
         try{
