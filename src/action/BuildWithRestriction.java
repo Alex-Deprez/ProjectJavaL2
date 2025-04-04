@@ -81,6 +81,8 @@ public class BuildWithRestriction extends Action{
             System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (NonExistentEntityException e) {
             throw new RuntimeException(e);
+        } catch(NotEnougthItem e){
+            throw new RuntimeException(e);
         }
 
     }

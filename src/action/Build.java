@@ -81,6 +81,8 @@ public class Build extends Action{
             
         } catch (NonExistentEntityException e) {
             throw new RuntimeException(e);
+        }catch(NotEnougthItem e){
+            throw new RuntimeException(e);
         }
 
     }
