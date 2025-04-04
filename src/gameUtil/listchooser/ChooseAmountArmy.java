@@ -62,4 +62,13 @@ public class ChooseAmountArmy {
         }
         return amount;
     }
+
+	public  int chooseRandom(ConqueringPlayer player) {
+        
+		int amount = (int)(Math.random() * player.getInventory().get(Soldier.INSTANCE)) + 1 ; 
+		return amount;
+
+
+    }
+    
 }

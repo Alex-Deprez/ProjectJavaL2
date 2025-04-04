@@ -27,7 +27,7 @@ public class UpgradeBuilding extends Action{
         super(name, board);
         this.buildingCost = upgradeCost;
     }
-
+    //TODO : Rework comment on verifie les truc qui sont upgradable car la c'est en dur et c'est pas ce qu'on veux 
     public void execute(ConqueringPlayer player) throws Exception {
         Position position;
         List<Integer> options = Arrays.asList(1);
