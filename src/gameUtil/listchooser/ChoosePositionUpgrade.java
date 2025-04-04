@@ -12,9 +12,9 @@ import util.Position;
  */
 public class ChoosePositionUpgrade extends ChoosePosition{
 	
-	public ChoosePositionUpgrade(ConqueringPlayer player) {
+	/*public ChoosePositionUpgrade(ConqueringPlayer player) {
 		super(player);
-	}
+	}*/
 	
 	/**
 	 * Send a message indicating a problem in the given position

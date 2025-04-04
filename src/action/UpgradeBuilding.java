@@ -5,8 +5,8 @@ import gameUtil.building.Building;
 import gameUtil.building.Farm;
 
 import gameUtil.cost.EntitiesCost;
+import gameUtil.listchooser.ChoosePositionUpgrade;
 import gameUtil.listchooser.InteractiveListChooser;
-import gameUtil.listchooser.util.ChoosePositionUpgrade;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 import util.Position;

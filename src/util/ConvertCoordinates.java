@@ -3,7 +3,7 @@ package util;
 import java.util.Arrays;
 import java.util.List;
 
-public class ConvertLetterCoordinates {
+public class ConvertCoordinates {
 
 	public static List<Integer> toIntegers(char x, char y) {
 		List<Integer> liste = Arrays.asList((int) x,(int) y);

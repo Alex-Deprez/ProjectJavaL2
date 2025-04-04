@@ -18,11 +18,11 @@ import java.util.Scanner;
  */
 public class ChoosePosition {
 	
-	private ConqueringPlayer player;
+	//private ConqueringPlayer player;
 	
-	public ChoosePosition(ConqueringPlayer player) {
+	/*public ChoosePosition(ConqueringPlayer player) {
 		this.player = player;
-	}
+	}*/
 	
 	/**
 	 * Send a message giving input indication
@@ -91,7 +91,4 @@ public class ChoosePosition {
 		return board.getCellAt(position).getBiome() == Sea.INSTANCE || !board.getCellAt(position).fieldIsEmpty();
 	}
 	
-	protected List<Integer> convertLetterCoordinates(char x, char y){
-		
-	}
 }
