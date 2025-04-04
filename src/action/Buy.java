@@ -3,6 +3,7 @@ import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
 import gameUtil.listchooser.InteractiveListChooser;
+import gameUtil.listchooser.RandomListChooser;
 import gameUtil.player.ConqueringPlayer;
 import java.util.*;
 
@@ -31,9 +32,11 @@ public class Buy extends Action {
         InteractiveListChooser<Consumable> ChooseItem = new InteractiveListChooser<Consumable>();
         Consumable wishedItem = ChooseItem.choose("le consomable que vous voulez acheter",this.consumablesAvailable);
         if(wishedItem == null){
+            System.out.println("Vous n'avez rien acheté");
             return;
         }
         if (wishedItem == Soldier.INSTANCE){
+            System.out.println("Vous avez acheté 5 Soldats");
             player.addItem(wishedItem, 5);
             return;
         }
@@ -41,6 +44,28 @@ public class Buy extends Action {
         for (Map.Entry<Item,Integer> entry: cost.getRequirements().entrySet()) {
             player.removeItem(entry.getKey(), entry.getValue());
         }
+        System.out.println("Vous avez acheté " + wishedItem);
+        player.addItem(wishedItem,1);
+    }
+
+
+    public void executeRandom(ConqueringPlayer player) {
+        RandomListChooser<Consumable> ChooseItem = new RandomListChooser<Consumable>();
+        Consumable wishedItem = ChooseItem.choose("le consomable que vous voulez acheter",this.consumablesAvailable);
+        if(wishedItem == null){
+            System.out.println("Vous n'avez rien acheté");
+            return;
+        }
+        if (wishedItem == Soldier.INSTANCE){
+            System.out.println("Vous avez acheté 5 Soldats");
+            player.addItem(wishedItem, 5);
+            return;
+        }
+        Cost cost = this.consumablesCost.getCost(wishedItem);
+        for (Map.Entry<Item,Integer> entry: cost.getRequirements().entrySet()) {
+            player.removeItem(entry.getKey(), entry.getValue());
+        }
+        System.out.println("Vous avez acheté " + wishedItem);
         
         player.addItem(wishedItem,1);
     }

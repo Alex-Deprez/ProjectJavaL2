@@ -6,6 +6,7 @@ import java.util.Map;
 
 import gameUtil.item.*;
 import gameUtil.listchooser.InteractiveListChooser;
+import gameUtil.listchooser.RandomListChooser;
 import gameUtil.player.*;
 import util.Board;
 import java.util.ArrayList;
@@ -41,6 +42,24 @@ public class Exchange extends Action {
         player.addItem(wishedItem,1);
         player.removeItem(itemToExhange,-Exchange.ressourceneeded);
         System.out.println(player.getName() + " à échangé " + Exchange.ressourceneeded + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
+    }
+
+    public void executeRandom(ConqueringPlayer player) throws Exception {
+        RandomListChooser<Item> ChooseItem = new RandomListChooser<Item>();
+        Item wishedItem;
+        Item itemToExhange;
+        do{
+        wishedItem = ChooseItem.choose("la ressource que vous voulez",this.resources);
+        if(wishedItem == null){
+            return;
+        }
+        itemToExhange = ChooseItem.choose("la ressource à échanger",this.exchangeableResources);
+        }while(itemToExhange ==null);
+
+        player.addItem(wishedItem,1);
+        player.removeItem(itemToExhange,-Exchange.ressourceneeded);
+        System.out.println(player.getName() + " à échangé " + Exchange.ressourceneeded + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
+
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {
