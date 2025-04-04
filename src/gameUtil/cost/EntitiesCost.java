@@ -13,6 +13,7 @@ import gameUtil.player.ConqueringPlayer;
 
 import util.Entity;
 import util.NonExistentEntityException;
+import util.NotEnougthItem;
 
 public class EntitiesCost<T extends Entity> {
 
@@ -62,34 +63,32 @@ public class EntitiesCost<T extends Entity> {
         return this.tableCost.get(entity);
     }
     
-	// FIXME type de retour de la methode en BOOLEAN + il suffit juste checker pour un unique achat
- 	// la verification d'une LISTE de coût doit se faire dans la classe d'action BuildHarbor/etc...
- 	// car c'est elle qui propose les achats possibles ou non possibles, ce qui permet aussi
- 	// de les separer et de les afficher differement, car impossible de retourner un tuple de Liste
- 	// a moins de creer un type Tuple
+
      /**
-      * Checks what are the player options in terms of entities.
-      * @param player	the player to check
-      * @return list of building the player can build 
+      * Checks if the player can buy the entity.
+      * @param player the player to check
+      * @return True if the player can buy the entity, false otherwise
       */
-    public List<T> available(ConqueringPlayer player) {
-    	List<T> res = new ArrayList<>();
-    	this.getTableCost().forEach( (entity, cost) -> {
+    public boolean available(ConqueringPlayer player) {
+        List<T> res = new ArrayList<>();
+        this.getTableCost().forEach( (entity, cost) -> {
             if(cost.isEnough(player.getInventory())) {
                 res.add(entity);
             }
 
         } );
-        return res; 
+        return res.size() >0; 
     }
 
 
-    public void buyEntity(ConqueringPlayer player,T entity) throws NonExistentEntityException {
+    public void buyEntity(ConqueringPlayer player,T entity) throws NonExistentEntityException, NotEnougthItem {
         
         if (this.tableCost.get(entity) == null){
             throw new NonExistentEntityException("Error : entity " + entity.toString() + " not found");
         }
-        
+        if(!this.available(player)){
+            throw new NotEnougthItem("Error: you have enough resources to buy this entity");
+        }
         Cost cost = this.getTableCost().get(entity);
         for (Map.Entry<Item,Integer> entry: cost.getRequirements().entrySet()) {
             player.removeItem(entry.getKey(), entry.getValue());
@@ -97,28 +96,27 @@ public class EntitiesCost<T extends Entity> {
     }
     
 
-    // TODO make it with parameters : <entity_name> => resource:qty  resource:qty...
-    public String stringCost(T entity) throws NonExistentEntityException{
-        int i =0;
-        List<T> keys = new ArrayList<>(this.tableCost.keySet());
-        if(keys.isEmpty()){
-            throw new NonExistentEntityException("Error : entity " + entity.toString() + " not found");
+    /**
+     * Returns a string representation of the cost for the specified entity.
+     * Format: <entity_name> => resource:qty resource:qty...
+     * @param entity the entity whose cost is to be represented as a string
+     * @return a formatted string of the entity's cost
+     * @throws NonExistentEntityException if the entity does not exist in the cost table
+     */
+    public String stringCost(T entity) throws NonExistentEntityException {
+        if (!this.tableCost.containsKey(entity)) {
+            throw new NonExistentEntityException("Error: entity " + entity.toString() + " not found");
         }
-        while (!keys.get(i).equals(entity)){
-            i++;
-            if (i == this.tableCost.size()){
-                throw new NonExistentEntityException("Error : entity " + entity.toString() + " not found");
-            }
-        }
-    	Cost cost = this.getTableCost().get(keys.get(i));
-    	String str = entity.getName() /*(entity?)*/ + " => ";
+        Cost cost = this.getTableCost().get(entity);
+        String str = entity.getName() + " =>";
         if (!cost.isEmpty()) {
-        	for (Item item : cost.getRequirements().keySet()) {
-            	str += " " + item.toString() + ":" + this.getCost(keys.get(i)).getItemQuantity(item);
+            for (Map.Entry<Item, Integer> entry : cost.getRequirements().entrySet()) {
+                str += " " + entry.getKey().toString() + ":" + entry.getValue();
             }
-			return str;
-		}
-		return str + "(free)";
-	}
+        } else {
+            str += " (free)";
+        }
+        return str;
+    }
 
 }

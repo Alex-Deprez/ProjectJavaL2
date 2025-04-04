@@ -6,7 +6,7 @@ import gameUtil.player.AresPlayer;
 import gameUtil.player.ConqueringPlayer;
 import util.*;
 
-
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -121,6 +121,13 @@ public class Build extends Action{
      * @return a list of buildings the player can construct
      */
     public List<Building> buildingCanBeBuild(ConqueringPlayer player) {
-        return this.buildingCost.available(player);
+       List<Building> res = new ArrayList<>();
+        this.buildingCost.getTableCost().forEach( (entity, cost) -> {
+            if(cost.isEnough(player.getInventory())) {
+                res.add(entity);
+            }
+
+        } );
+        return res;
     }
 }

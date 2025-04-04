@@ -11,6 +11,7 @@ import gameUtil.player.ConqueringPlayer;
 import map.IslandDetector;
 import util.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -114,7 +115,7 @@ public class BuildWithRestriction extends Action{
 	 * 
 	 */
     public boolean canExecute(ConqueringPlayer player) throws InvalidPositionException {
-        boolean res = buildingCost.available(player).size() > 0;
+        boolean res = buildingCost.available(player);
         if(!res){
             return false;
         }
@@ -134,8 +135,14 @@ public class BuildWithRestriction extends Action{
     }
 
     public List<Building> buildingCanBeBuild(ConqueringPlayer player){
+       List<Building> res = new ArrayList<>();
+        this.buildingCost.getTableCost().forEach( (entity, cost) -> {
+            if(cost.isEnough(player.getInventory())) {
+                res.add(entity);
+            }
 
-        return this.buildingCost.available(player);
+        } );
+        return res;
     }
 
 }
