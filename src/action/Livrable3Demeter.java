@@ -8,11 +8,14 @@ import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
+import gameUtil.listchooser.util.Input;
+import gameUtil.player.ConqueringPlayer;
 import gameUtil.player.DemeterPlayer;
 import map.CreateMap;
 import util.Board;
 import util.Position;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -29,7 +32,7 @@ public class Livrable3Demeter {
         System.exit(0);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         if (args.length != 2) {
             Livrable3Demeter.usage();
         }
@@ -83,38 +86,56 @@ public class Livrable3Demeter {
         actionsOfTheGame.add(new ExchangeWithHarbor("echangeWithHarbor", board,ResourcesInGame));
 
         Position position;
-        DemeterPlayer p1 = new DemeterPlayer("Varre",actionsOfTheGame);
+        Input nbPlayer = new Input();
+        Input nomJoueur = new Input();
+        System.out.println("Veuillez entrer le nombre de joueurs");
+        int nbChoosed = nbPlayer.readInt();
+        List<DemeterPlayer> listeJoueurs = new ArrayList<DemeterPlayer>();
+        for(int i = 0; i < nbChoosed;i++){
+            System.out.println("Nom du joueur numero : " + (i+1));
+            String nom = nomJoueur.readString();
+            listeJoueurs.add(new DemeterPlayer(nom,actionsOfTheGame));
 
-        Farm farmBase = new Farm(p1);
+        }
+
+        actionsOfTheGame.add(new Steal("steal",listeJoueurs,ResourcesInGame));
+
+
+        Farm farmBase = new Farm(listeJoueurs.get(0));
         try{
             System.out.println("Veuillez placer votre premiere ferme");
             ChoosePosition chooser = new ChoosePosition();
             position = chooser.choose(board);
-            p1.addConqueredPosition(Farm.INSTANCE,position);
-            p1.setAllActions(actionsOfTheGame);
+            listeJoueurs.get(0).addConqueredPosition(Farm.INSTANCE,position);
+            listeJoueurs.get(0).setAllActions(actionsOfTheGame);
             board.getCellAt(position).setBuilding(farmBase);
-            System.out.println(p1.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
+            System.out.println(listeJoueurs.get(0).getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+        for(DemeterPlayer players : listeJoueurs){
+            for(Resource r : ResourcesInGame){
+                players.addItem(r,10);
 
-        for(Resource r : ResourcesInGame){
-            p1.addItem(r,10);
+            }
         }
+
 
         //Chooser
         InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
 
-        System.out.println(p1.getInventory());
+        System.out.println(listeJoueurs.get(0).getInventory());
         try{
             for(int i = 0 ; i <  3 ; i++){
-                Action act = (Action) chooseAction.choose("Choisissez une action à effectuer : ",p1.actualizeActions());
+                Action act = (Action) chooseAction.choose("Choisissez une action à effectuer : ",listeJoueurs.get(0).actualizeActions());
                 if (act != null){
-                    act.execute(p1);
+                    act.execute(listeJoueurs.get(0));
                 }
+                System.out.println(board.displayableGrid());
+
             }
 
-            p1.displayInventory();
+            listeJoueurs.get(0).displayInventory();
 
         } catch (Exception e) {
             throw new RuntimeException(e);

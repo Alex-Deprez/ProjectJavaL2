@@ -144,8 +144,13 @@ public abstract class ConqueringPlayer extends Player {
      * @param number    the number of the item to remove
      */
     public void removeItem(Item item, Integer number) {
+
         this.updateItem(item, -abs(number));
+        if(this.inventory.get(item) <= 0){
+            this.inventory.remove(item);
+        }
     }
+
 
     /**
      * Updates the amount of a item in the player's inventory.

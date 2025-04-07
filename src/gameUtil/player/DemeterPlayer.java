@@ -71,7 +71,6 @@ public class DemeterPlayer extends ConqueringPlayer{
                 actionCanDo.add(action);
             }
         }
-        System.out.println(actionCanDo);
         if(this.getHaveHarbord()){
             actionCanDo.removeIf(action -> action.getClass() == Exchange.class);
         }
