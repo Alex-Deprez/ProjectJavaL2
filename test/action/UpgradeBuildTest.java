@@ -15,6 +15,9 @@ import util.*;
 import gameUtil.player.ConqueringPlayer;
 import gameUtil.player.DemeterPlayer;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class UpgradeBuildTest {
     ConqueringPlayer player;
     UpgradeBuilding up;;
@@ -26,7 +29,7 @@ public class UpgradeBuildTest {
 
 
         player = new DemeterPlayer("Alice",null);
-        up = new UpgradeBuilding("Buy",null, costOfUpgrades);
+        up = new UpgradeBuilding("Buy",null, costOfUpgrades,new ArrayList<>(List.of(Farm.INSTANCE,Army.INSTANCE)));
     }
 
     @Test
