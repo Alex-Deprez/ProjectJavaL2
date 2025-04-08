@@ -146,9 +146,7 @@ public abstract class ConqueringPlayer extends Player {
     public void removeItem(Item item, Integer number) {
 
         this.updateItem(item, -abs(number));
-        if(this.inventory.get(item) <= 0){
-            this.inventory.remove(item);
-        }
+
     }
 
 

@@ -49,6 +49,6 @@ public class Steal extends Action{
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {
-        return player.getInventory().containsKey(Thief.INSTANCE);
+        return player.getInventory().containsKey(Thief.INSTANCE) && player.getInventory().get(Thief.INSTANCE) > 0;
     }
 }

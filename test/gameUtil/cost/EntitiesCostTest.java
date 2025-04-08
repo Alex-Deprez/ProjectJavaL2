@@ -89,8 +89,8 @@ public class EntitiesCostTest {
         player1.addItem(Wood.INSTANCE, 5);
         player1.addItem(Ore.INSTANCE, 3);
         buildingsCost.buyEntity(player1, farm);
-        assertEquals(0, player1.getInventory().get(Wood.INSTANCE));
-        assertEquals(0, player1.getInventory().get(Ore.INSTANCE));
+        assertEquals(0, (int) player1.getInventory().get(Wood.INSTANCE));
+        assertEquals(0, (int) player1.getInventory().get(Ore.INSTANCE));
     }
 
     @Test
