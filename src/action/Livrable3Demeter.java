@@ -81,9 +81,11 @@ public class Livrable3Demeter {
 
         actionsOfTheGame.add(new Build("buildNormal",board,buildings,cost));
         actionsOfTheGame.add(new Exchange("echange", board,ResourcesInGame));
-        actionsOfTheGame.add(new UpgradeBuilding("upgrade",board,costOfUpgrades));
+        actionsOfTheGame.add(new UpgradeBuilding("upgrade",board,costOfUpgrades,new ArrayList<>(List.of(Farm.INSTANCE))));
         actionsOfTheGame.add(new Buy("buy",costOfItems));
         actionsOfTheGame.add(new ExchangeWithHarbor("echangeWithHarbor", board,ResourcesInGame));
+        Harvest harvest = new Harvest("harvest", board);
+
 
         Position position;
         Input nbPlayer = new Input();
@@ -131,6 +133,7 @@ public class Livrable3Demeter {
                 if (act != null){
                     act.execute(listeJoueurs.get(0));
                 }
+                harvest.execute(listeJoueurs.get(0));
                 System.out.println(board.displayableGrid());
 
             }

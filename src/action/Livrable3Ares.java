@@ -81,7 +81,7 @@ public class Livrable3Ares {
         actionsOfTheGame.add(new Build("buildNormal",board,buildings,cost));
         actionsOfTheGame.add(new BuildWithRestriction("buildWithRestriction",board,buildings,cost));
         actionsOfTheGame.add(new Exchange("echange", board,ResourcesInGame));
-        actionsOfTheGame.add(new UpgradeBuilding("upgrade",board,costOfUpgrades));
+        actionsOfTheGame.add(new UpgradeBuilding("upgrade",board,costOfUpgrades,new ArrayList<>(List.of(Army.INSTANCE))));
         actionsOfTheGame.add(new AddSoldier("adding",board));
         actionsOfTheGame.add(new Buy("buy",costOfItems));
 
