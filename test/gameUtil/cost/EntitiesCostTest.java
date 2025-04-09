@@ -3,24 +3,22 @@ package gameUtil.cost;
 import gameUtil.building.*;
 import gameUtil.item.*;
 import gameUtil.player.AresPlayer;
-import gameUtil.player.Player;
+import gameUtil.player.ConqueringPlayer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import util.NonExistentEntityException;
+import util.NotEnougthItem;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.HashMap;
 import java.util.Map;
-
 import static org.junit.Assert.assertEquals;
 
-// FIXME all
 public class EntitiesCostTest {
     EntitiesCost<Building> buildingsCost;
     Farm farm;
     Cost map;
-    Player player1;
+    ConqueringPlayer player1;
     
     @BeforeEach
     void setUp() {
@@ -29,7 +27,7 @@ public class EntitiesCostTest {
                 Map.entry(Wood.INSTANCE, 5),
                 Map.entry(Ore.INSTANCE, 3)
         )));
-        player1 = new AresPlayer("Timo");
+        player1 = new AresPlayer("Timo",null);
         farm = new Farm(player1);
     }
     @Test
@@ -74,5 +72,37 @@ public class EntitiesCostTest {
         buildingsCost.addCost(farm,new Cost());
         assertThrows(NonExistentEntityException.class,()->buildingsCost.stringCost(new Army(player1)));
     }
+
+    @Test
+    public void testAvailable() {
+        assertFalse( buildingsCost.available(player1));
+        buildingsCost.addCost(farm, map);
+        player1.addItem(Wood.INSTANCE, 5);
+        assertFalse( buildingsCost.available(player1));
+        player1.addItem(Ore.INSTANCE, 3);
+        assertTrue(buildingsCost.available( player1));
+    }
+
+    @Test
+    public void testBuyEntity() throws NonExistentEntityException, NotEnougthItem {
+        buildingsCost.addCost(farm, map);
+        player1.addItem(Wood.INSTANCE, 5);
+        player1.addItem(Ore.INSTANCE, 3);
+        buildingsCost.buyEntity(player1, farm);
+        assertEquals(0, (int) player1.getInventory().get(Wood.INSTANCE));
+        assertEquals(0, (int) player1.getInventory().get(Ore.INSTANCE));
+    }
+
+    @Test
+    public void testBuyEntityNonExistent() {
+        assertThrows(NonExistentEntityException.class, () -> buildingsCost.buyEntity(player1, farm));
+        buildingsCost.addCost(farm, map);
+        player1.addItem(Wood.INSTANCE, 2); 
+        player1.addItem(Ore.INSTANCE, 1);
+
+        assertThrows(NotEnougthItem.class, () -> buildingsCost.buyEntity(player1, farm));    
+    }
+
+    
 
 }

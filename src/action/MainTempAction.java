@@ -12,7 +12,8 @@ import java.util.*;
 // marche plus
 public class MainTempAction {
     public static void main(String[] args) {
-        AresPlayer j1 = new AresPlayer("alex");
+        List<Action> actionsOfTheGame = new ArrayList<>();
+        AresPlayer j1 = new AresPlayer("alex",actionsOfTheGame);
         Board board = new Board(10,10);
         Army a1 = new Army(j1);
         Harbor h1 = new Harbor(j1);

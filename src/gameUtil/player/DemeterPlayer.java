@@ -1,5 +1,10 @@
 package gameUtil.player;
 
+import action.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import static java.lang.Math.abs;
 
 // FIXME
@@ -13,14 +18,15 @@ public class DemeterPlayer extends ConqueringPlayer{
 	
 	//Objective objective;
     int nbPoints;
-
+    private List<Action> actions;
     /**
      * Constructs a Demeter player with the specified name and put the number of points to 0.
      * @param name the name of the player
      */
-    public DemeterPlayer(String name){
+    public DemeterPlayer(String name,List<Action> actions){
         super(name);
         this.nbPoints = 0;
+        this.actions = actions;
     }
 
     /**
@@ -56,6 +62,22 @@ public class DemeterPlayer extends ConqueringPlayer{
      */
     private void updatePoints(int nb) {
         this.nbPoints += nb;
+    }
+
+    public List<Action> actualizeActions() throws Exception {
+        List<Action> actionCanDo = new ArrayList<>();
+        for(Action action : this.actions){
+            if (action.canExecute(this)){
+                actionCanDo.add(action);
+            }
+        }
+        if(this.getHaveHarbord()){
+            actionCanDo.removeIf(action -> action.getClass() == Exchange.class);
+        }
+        else{
+            actionCanDo.removeIf(action -> action.getClass() == ExchangeWithHarbor.class);
+        }
+        return actionCanDo;
     }
 
 }

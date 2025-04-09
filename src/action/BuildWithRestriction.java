@@ -4,17 +4,16 @@ import gameUtil.building.Building;
 import gameUtil.building.Harbor;
 import gameUtil.cost.EntitiesCost;
 
-import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
-import gameUtil.player.AresPlayer;
+
 import gameUtil.player.ConqueringPlayer;
 import map.IslandDetector;
 import util.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+
 
 
 /**
@@ -67,7 +66,8 @@ public class BuildWithRestriction extends Action{
             if (building == null){
                 return ;
             }
-            position = ChoosePosition.choose(board);
+            ChoosePosition choosePosition = new ChoosePosition();
+            position = choosePosition.choose(board);
 
         }while(!this.canPlace(position,player) ||  building == Harbor.INSTANCE && !BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
 
@@ -80,6 +80,8 @@ public class BuildWithRestriction extends Action{
             player.updateControlTerritory(this.islandDetector.getIslandName(position));
             System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (NonExistentEntityException e) {
+            throw new RuntimeException(e);
+        } catch(NotEnougthItem e){
             throw new RuntimeException(e);
         }
 
@@ -115,7 +117,7 @@ public class BuildWithRestriction extends Action{
 	 * 
 	 */
     public boolean canExecute(ConqueringPlayer player) throws InvalidPositionException {
-        boolean res = buildingCost.available(player).size() > 0;
+        boolean res = buildingCost.available(player);
         if(!res){
             return false;
         }
@@ -135,8 +137,14 @@ public class BuildWithRestriction extends Action{
     }
 
     public List<Building> buildingCanBeBuild(ConqueringPlayer player){
+       List<Building> res = new ArrayList<>();
+        this.buildingCost.getTableCost().forEach( (entity, cost) -> {
+            if(cost.isEnough(player.getInventory())) {
+                res.add(entity);
+            }
 
-        return this.buildingCost.available(player);
+        } );
+        return res;
     }
 
 }

@@ -1,12 +1,9 @@
 package action;
 
-import gameUtil.player.AresPlayer;
+
 import gameUtil.player.ConqueringPlayer;
-import gameUtil.player.Player;
-import gameUtil.player.ConqueringPlayer;
+
 import util.Board;
-import util.InvalidPositionException;
-import util.Position;
 
 
 
@@ -63,6 +60,10 @@ public abstract class Action {
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
     //public abstract void executeRandom(ConqueringPlayer player) throws Exception;
+
+    public String toString() {
+        return this.getName();
+    }
 }
 
 

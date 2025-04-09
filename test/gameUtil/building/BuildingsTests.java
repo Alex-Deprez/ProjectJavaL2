@@ -19,8 +19,8 @@ public class BuildingsTests {
     
     @BeforeEach
 	public void before() {
-    	Alice = new DemeterPlayer("Alice");
-    	Bob = new AresPlayer("Bob");
+    	Alice = new DemeterPlayer("Alice",null);
+    	Bob = new AresPlayer("Bob",null);
 		farm = new Farm(Alice);
         army = new Army(Bob);
         harbor = new Harbor(Alice);

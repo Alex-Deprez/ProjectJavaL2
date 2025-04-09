@@ -20,7 +20,8 @@ TEST_FILES = \
 	test/gameUtil/cost/*.java \
 	test/gameUtil/item/*.java \
 	test/map/*.java \
-	test/util/*.java
+	test/util/*.java \
+	test/action/*.java \
 
 #CLASS_FILES = $(patsubst $(SRC_DIR)/%.java, $(CLASSES_DIR)/%.class, $(SRC_FILES))
 

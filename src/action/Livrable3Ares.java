@@ -14,6 +14,7 @@ import gameUtil.listchooser.*;
 import util.Position;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 
 public class Livrable3Ares {
@@ -75,23 +76,31 @@ public class Livrable3Ares {
 
 
         //Actions
-        Build toBuild = new Build("buildNormal",board,buildings,cost);
-        BuildWithRestriction toBuildAres = new BuildWithRestriction("build",board,buildings,cost);
+        List<Action> actionsOfTheGame = new ArrayList<>();
+
+        actionsOfTheGame.add(new Build("buildNormal",board,buildings,cost));
+        actionsOfTheGame.add(new BuildWithRestriction("buildWithRestriction",board,buildings,cost));
+        actionsOfTheGame.add(new Exchange("echange", board,ResourcesInGame));
+        actionsOfTheGame.add(new UpgradeBuilding("upgrade",board,costOfUpgrades,new ArrayList<>(List.of(Army.INSTANCE))));
+        actionsOfTheGame.add(new AddSoldier("adding",board));
+        actionsOfTheGame.add(new Buy("buy",costOfItems));
+
         Exchange e1 = new Exchange("echange", board,ResourcesInGame);
-        ExchangeWithHarbor e2 = new ExchangeWithHarbor("echangeHarbor",board,ResourcesInGame);
-        UpgradeBuilding u1 = new UpgradeBuilding("upgrade",board,costOfUpgrades);
-        AddSoldier adding = new AddSoldier("adding",board);
-        Buy buyingItems = new Buy("buy",costOfItems);
+        Buy b1 = new Buy("buy",costOfItems);
+        AddSoldier a1 = new AddSoldier("adding",board);
 
         Position position;
-        AresPlayer p1 = new AresPlayer("Routier");
-
+        AresPlayer p1 = new AresPlayer("Routier",actionsOfTheGame);
+        p1.setAllActions(actionsOfTheGame);
         Army arméeBase = new Army(p1);
         arméeBase.addSoldiers(5);
         System.out.println(p1.getControlTerritory());
+
+        //Premiere action
         try{
             System.out.println("Veuillez placer votre premiere armée");
-            position = ChoosePosition.choose(board);
+            ChoosePosition chooser = new ChoosePosition();
+            position = chooser.choose(board);
             p1.addConqueredPosition(Army.INSTANCE,position);
             board.getCellAt(position).setBuilding(arméeBase);
             System.out.println(p1.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
@@ -99,6 +108,7 @@ public class Livrable3Ares {
             throw new RuntimeException(e);
         }
 
+        //set Ressources
         p1.updateControlTerritory(islandDetect.getIslandName(position));
         System.out.println(p1.getControlTerritory());
         for(Resource r : ResourcesInGame){
@@ -106,66 +116,36 @@ public class Livrable3Ares {
         }
         p1.addItem(Soldier.INSTANCE,30);
         System.out.println(p1.getInventory());
+
+        //Chooser
+        InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
+
+
         try{
             for(int i = 0 ; i <  3 ; i++){
-                if(toBuildAres.canExecute(p1)){
-                    if (p1.getHaveHarbord()){
-                        toBuild.execute(p1);
-                        System.out.println(p1.getName() +" "+ p1.getInventory());
-                    }
-                    else{
-                        toBuildAres.execute(p1);
-                        System.out.println(p1.getName() +" "+ p1.getInventory());
-                    }
-
+                Action act = (Action) chooseAction.choose("Choisissez une action à effectuer : ",p1.actualizeActions());
+                if (act != null){
+                    act.execute(p1);
                 }
-                else{
-                    System.out.println("Test");
-                }
-
             }
-
-            if(adding.canExecute(p1)){
-                adding.execute(p1);
-            }
-
-
-            if(e2.canExecute(p1)){
-                e2.execute(p1);
-            }
-
-            System.out.println(p1.getName() +" "+ p1.getInventory());
-
-            System.out.println(p1.getName() +" "+ p1.getTerritory());
-            if(u1.canExecute(p1)){
-                u1.execute(p1);
-            }
-
-            if(buyingItems.canExecute(p1) && (p1.getInventory().get(SecretWeapon.INSTANCE) == null) ){
-                buyingItems.execute(p1);
-            }
-            if(buyingItems.canExecute(p1) && (p1.getInventory().get(SecretWeapon.INSTANCE) == null)){
-                buyingItems.execute(p1);
-            }
-
             p1.displayInventory();
+
+            if(e1.canExecute(p1)){
+                e1.executeRandom(p1);
+            }
+
+            if(b1.canExecute(p1)){
+                b1.executeRandom(p1);
+            }
+
+            if(a1.canExecute(p1)){
+                a1.executeRandom(p1);
+            }
+
 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }

@@ -1,5 +1,6 @@
 package gameUtil.building;
 
+import action.Action;
 import gameUtil.biome.Sea;
 import gameUtil.player.AresPlayer;
 import gameUtil.player.DemeterPlayer;
@@ -49,11 +50,11 @@ public class Livrable2 {
         catch(Exception e){
             System.out.println(e);
         }
-
+        List<Action> actionsOfTheGame = new ArrayList<>();
         List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
 
-        DemeterPlayer p1 = new DemeterPlayer("Alice");
-        AresPlayer p2 = new AresPlayer("Bob");
+        DemeterPlayer p1 = new DemeterPlayer("Alice",actionsOfTheGame);
+        AresPlayer p2 = new AresPlayer("Bob",actionsOfTheGame);
         ArrayList<Building> listBuild = new ArrayList<Building>();
         listBuild.add(new Farm(p1));
         listBuild.add(new AgrHolding(p1));

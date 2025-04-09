@@ -1,5 +1,6 @@
 package gameUtil.player;
 
+import action.Action;
 import util.*;
 import gameUtil.item.*;
 import java.util.*;
@@ -16,6 +17,7 @@ public abstract class ConqueringPlayer extends Player {
     private Map<Building, List<Position>> territory;
     private Map<Item, Integer> inventory;
     private  Map<String,Integer> controlTerritory;
+    private List<Action> actions;
     private boolean HaveHarbord = false;
 
     /**
@@ -27,6 +29,7 @@ public abstract class ConqueringPlayer extends Player {
         this.territory = new HashMap<>();
         this.inventory = new HashMap<>();
         this.controlTerritory = new HashMap<String,Integer>();
+        this.actions = new ArrayList<>();
     }
 
     /**
@@ -36,6 +39,8 @@ public abstract class ConqueringPlayer extends Player {
     public Map<Building, List<Position>> getTerritory() {
         return this.territory;
     }
+
+    public List<Action> getActions(){ return this.actions;}
 
 
     public void SetHaveHarbord(boolean HaveHarbord){
@@ -139,8 +144,11 @@ public abstract class ConqueringPlayer extends Player {
      * @param number    the number of the item to remove
      */
     public void removeItem(Item item, Integer number) {
+
         this.updateItem(item, -abs(number));
+
     }
+
 
     /**
      * Updates the amount of a item in the player's inventory.
@@ -164,4 +172,22 @@ public abstract class ConqueringPlayer extends Player {
             System.out.println(entry.getKey().getName() + " : " + entry.getValue());
         }
     }
+
+    public void addAction(Action action){
+        if (!this.actions.contains(action)){
+            this.actions.add(action);
+        }
+    }
+
+    public void removeAction(Action action){
+        if (this.actions.contains(action)){
+            this.actions.remove(action);
+        }
+    }
+
+    public void setAllActions(List<Action> allActions){
+        this.actions = allActions;
+    }
+
+
 }

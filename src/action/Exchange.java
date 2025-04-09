@@ -6,6 +6,7 @@ import java.util.Map;
 
 import gameUtil.item.*;
 import gameUtil.listchooser.InteractiveListChooser;
+import gameUtil.listchooser.RandomListChooser;
 import gameUtil.player.*;
 import util.Board;
 import java.util.ArrayList;
@@ -39,8 +40,26 @@ public class Exchange extends Action {
         }while(itemToExhange ==null);
 
         player.addItem(wishedItem,1);
-        player.removeItem(itemToExhange,-this.ressourceneeded);
-        System.out.println(player.getName() + " à échangé " + this.ressourceneeded + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
+        player.removeItem(itemToExhange,-Exchange.ressourceneeded);
+        System.out.println(player.getName() + " à échangé " + Exchange.ressourceneeded + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
+    }
+
+    public void executeRandom(ConqueringPlayer player) throws Exception {
+        RandomListChooser<Item> ChooseItem = new RandomListChooser<Item>();
+        Item wishedItem;
+        Item itemToExhange;
+        do{
+        wishedItem = ChooseItem.choose("la ressource que vous voulez",this.resources);
+        if(wishedItem == null){
+            return;
+        }
+        itemToExhange = ChooseItem.choose("la ressource à échanger",this.exchangeableResources);
+        }while(itemToExhange ==null);
+
+        player.addItem(wishedItem,1);
+        player.removeItem(itemToExhange,-Exchange.ressourceneeded);
+        System.out.println(player.getName() + " à échangé " + Exchange.ressourceneeded + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
+
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {
@@ -51,7 +70,7 @@ public class Exchange extends Action {
         this.exchangeableResources.clear();
         for (Resource resource : this.resources) {
             if(inventory.containsKey(resource)){
-                if(  inventory.get(resource) >=this.ressourceneeded){
+                if(  inventory.get(resource) >=Exchange.ressourceneeded){
                     this.exchangeableResources.add(resource);
                 }
                     

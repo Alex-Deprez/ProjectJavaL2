@@ -4,22 +4,24 @@ import gameUtil.building.Building;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
+import util.Cell;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Build {
+public class Build extends Action{
 
     private final List<Builder> builders;
     private final EntitiesCost<Building> entitiesCost;
 
-    public Build(List<Builder> builders, EntitiesCost<Building> entitiesCost) {
+    public Build(String name, Board board, List<Builder> builders, EntitiesCost<Building> entitiesCost) {
+        super(name, board);
         this.builders = builders;
         this.entitiesCost = entitiesCost;
     }
 
-    public void execute(ConqueringPlayer player, Board board) {
+    public void execute(ConqueringPlayer player) {
         List<Builder> availableBuilders = getAvailableBuilders(player, board);
 
         if (availableBuilders.isEmpty()) {
@@ -68,4 +70,8 @@ public class Build {
         }
         return available;
     }
+    public boolean canExecute(ConqueringPlayer player,Builder builder) {
+        return true;
+    }
+
 }
