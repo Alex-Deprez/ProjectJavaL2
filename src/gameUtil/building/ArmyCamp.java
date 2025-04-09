@@ -18,7 +18,7 @@ public class ArmyCamp extends Army {
      * Constructs an Army Camp for the specified player with default values.
      * @param player the player who owns the Army Camp
      */
-    public ArmyCamp(Player player) {
+    public ArmyCamp(ConqueringPlayer player) {
         this(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE, DEFAULT_NB_SOLDIERS);
     }
     
@@ -27,7 +27,7 @@ public class ArmyCamp extends Army {
      * @param player      the player who owns the Army Camp
      * @param nbSoldiers  the number of soldiers in the Army Camp
      */
-    protected ArmyCamp(Player player, int nbSoldiers) {
+    protected ArmyCamp(ConqueringPlayer player, int nbSoldiers) {
         this(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE, nbSoldiers);
     }
     
@@ -38,7 +38,7 @@ public class ArmyCamp extends Army {
      * @param harvestRate the harvest rate of the Army Camp
      * @param nbSoldiers  the number of soldiers in the Army Camp
      */
-    protected ArmyCamp(Player player, String name, int harvestRate, int nbSoldiers) {
+    protected ArmyCamp(ConqueringPlayer player, String name, int harvestRate, int nbSoldiers) {
         super(player, name, harvestRate, nbSoldiers);
     }
 

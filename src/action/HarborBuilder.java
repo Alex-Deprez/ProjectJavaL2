@@ -25,7 +25,7 @@ public class HarborBuilder extends Builder {
     }
     @Override
     public boolean canExecute(Board board, ConqueringPlayer player) {
-        return super.canExecute(board,player) && canBePlaced(board);
+        return getCost().isEnough(player.getInventory()) && hasValidBuildableTile(board) && canBePlaced(board);
     }
 
     private boolean canBePlaced(Board board) {

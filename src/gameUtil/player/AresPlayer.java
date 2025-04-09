@@ -17,18 +17,13 @@ import java.util.List;
 // TODO start & finish class, based on the same pattern as demeter player
 public class AresPlayer extends ConqueringPlayer{
 
-    //Objective objective;
-    private List<Action> actions;
     /**
      * Constructs an Ares player with the specified name and start with 30 soldiers.
      * @param name the name of the player
      */
     public AresPlayer(String name, List<Action> actions){
-
         super(name);
         this.actions = actions;
-
-        
     }
 
     public List<Action> actualizeActions() throws Exception {
@@ -38,12 +33,13 @@ public class AresPlayer extends ConqueringPlayer{
                 actionCanDo.add(action);
             }
         }
+        /*
         if(this.getHaveHarbord()){
             actionCanDo.removeIf(action -> action instanceof BuildWithRestriction);
         }
         else{
             actionCanDo.removeIf(action -> action instanceof Build);
-        }
+        }*/
         return actionCanDo;
     }
 

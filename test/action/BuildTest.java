@@ -72,4 +72,8 @@ public class BuildTest {
         List<Builder> available = buildAction.getAvailableBuilders(player, board);
         assertTrue(available.isEmpty(), "Le joueur ne devrait plus pouvoir construire de bâtiment");
     }
+    @Test
+    public void testCanExecute() {
+        assertTrue(buildAction.canExecute(player));
+    }
 }

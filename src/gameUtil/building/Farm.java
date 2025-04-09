@@ -17,7 +17,7 @@ public class Farm extends Building {
      * Constructs a Farm building for the specified player with default settings.
      * @param player the player who owns the Farm
      */
-    public Farm(Player player) {
+    public Farm(ConqueringPlayer player) {
         this(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE);
     }
     
@@ -27,7 +27,7 @@ public class Farm extends Building {
      * @param name        the name of the Farm
      * @param harvestRate the harvest rate of the Farm
      */
-    protected Farm(Player player, String name, int harvestRate) {
+    protected Farm(ConqueringPlayer player, String name, int harvestRate) {
         super(player, name, harvestRate);
     }
 

@@ -4,10 +4,10 @@ import gameUtil.building.Army;
 import gameUtil.building.Building;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.player.ConqueringPlayer;
+import util.Board;
 
 
-
-public abstract class ArmyBuilder extends Builder{
+public class ArmyBuilder extends Builder{
 
     public ArmyBuilder(EntitiesCost<Building> entitiesCost){
         super(entitiesCost);
@@ -16,6 +16,9 @@ public abstract class ArmyBuilder extends Builder{
     @Override
     public Building createInstance(ConqueringPlayer player) {
         return new Army(player);
+    }
+    public boolean canExecute(Board board, ConqueringPlayer player) {
+        return getCost().isEnough(player.getInventory()) && hasValidBuildableTile(board);
     }
     public Building referenceEntity() {
         return Army.INSTANCE;

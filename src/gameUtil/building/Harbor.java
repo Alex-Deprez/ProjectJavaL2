@@ -18,7 +18,7 @@ public class Harbor extends Building {
      * Constructs a Harbor building for the specified player.
      * @param player the player who owns the Harbor
      */
-    public Harbor(Player player) {
+    public Harbor(ConqueringPlayer player) {
         super(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE);
     }
 

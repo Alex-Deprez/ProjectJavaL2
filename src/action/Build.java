@@ -2,6 +2,8 @@ package action;
 
 import gameUtil.building.Building;
 import gameUtil.cost.EntitiesCost;
+import gameUtil.listchooser.InteractiveListChooser;
+import gameUtil.listchooser.ListChooser;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 import util.Cell;
@@ -29,28 +31,10 @@ public class Build extends Action {
             return;
         }
 
-        System.out.println("Voici les bâtiments que vous pouvez construire :");
-        for (int i = 0; i < availableBuilders.size(); i++) {
-            Builder builder = availableBuilders.get(i);
-            try {
-                System.out.println(i + ". " + entitiesCost.stringCost(builder.referenceEntity()));
-            } catch (Exception e) {
-                System.out.println(i + ". " + builder.referenceEntity().getName());
-            }
-        }
+        InteractiveListChooser<Builder> chooser = new InteractiveListChooser<>();
+        Builder chosenBuilder = chooser.choose("Voici les bâtiments que vous pouvez construire :", availableBuilders);
 
-        Scanner scanner = new Scanner(System.in);
-        int choice = -1;
-        while (choice < 0 || choice >= availableBuilders.size()) {
-            System.out.print("Choisissez le numéro du bâtiment à construire : ");
-            try {
-                choice = Integer.parseInt(scanner.nextLine());
-            } catch (NumberFormatException e) {
-                choice = -1;
-            }
-        }
 
-        Builder chosenBuilder = availableBuilders.get(choice);
         try {
             chosenBuilder.execute(player, board);
         } catch (Exception e) {

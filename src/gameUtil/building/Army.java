@@ -23,7 +23,7 @@ public class Army extends Building {
      * Constructs an Army building for the specified player with default values.
      * @param player the player who owns the Army
      */
-    public Army(Player player) {
+    public Army(ConqueringPlayer player) {
         this(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE, DEFAULT_NB_SOLDIERS);
     }
     
@@ -34,7 +34,7 @@ public class Army extends Building {
      * @param harvestRate the harvest rate of the Army
      * @param nbSoldiers  the number of soldiers in the Army
      */
-    protected Army(Player player, String name, int harvestRate, int nbSoldiers) {
+    protected Army(ConqueringPlayer player, String name, int harvestRate, int nbSoldiers) {
         super(player, name, harvestRate);
         this.nbSoldiers = nbSoldiers;
     }

@@ -4,10 +4,10 @@ import gameUtil.building.AgrHolding;
 import gameUtil.building.Building;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.player.ConqueringPlayer;
+import util.Board;
 
 
-
-public abstract class AgrHoldingBuilder extends Builder{
+public class AgrHoldingBuilder extends Builder{
 
     public AgrHoldingBuilder(EntitiesCost<Building>entitiesCost){
         super(entitiesCost);
@@ -16,6 +16,9 @@ public abstract class AgrHoldingBuilder extends Builder{
     @Override
     public Building createInstance(ConqueringPlayer player) {
         return new AgrHolding(player);
+    }
+    public boolean canExecute(Board board, ConqueringPlayer player) {
+        return getCost().isEnough(player.getInventory()) && hasValidBuildableTile(board);
     }
     public Building referenceEntity() {
         return AgrHolding.INSTANCE;

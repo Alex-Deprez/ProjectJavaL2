@@ -3,6 +3,7 @@ package action;
 import gameUtil.biome.Sea;
 import gameUtil.building.Building;
 import gameUtil.cost.*;
+import gameUtil.item.Item;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.player.ConqueringPlayer;
 import util.*;
@@ -32,14 +33,15 @@ public abstract class Builder {
         Building building = createInstance(player);
         player.addConqueredPosition(building, position);
         board.getCellAt(position).setBuilding(building);
-
+        Cost cost = entitiesCost.getCost(referenceEntity());
+        for(Item item : cost.getRequirements().keySet()){
+            player.removeItem(item, cost.getRequirements().get(item));
+        }
         System.out.println(player.getName() + " a construit " + building.getName() + " en " + position);
 
     }
 
-    public boolean canExecute(Board board, ConqueringPlayer player) {
-        return getCost().isEnough(player.getInventory()) && hasValidBuildableTile(board);
-    }
+    public abstract boolean canExecute(Board board, ConqueringPlayer player);
 
     public boolean isValidPosition(Board board, Position position) {
         try{
@@ -59,5 +61,8 @@ public abstract class Builder {
             }
         }
         return false;
+    }
+    public String toString(){
+        return referenceEntity().toString();
     }
 }

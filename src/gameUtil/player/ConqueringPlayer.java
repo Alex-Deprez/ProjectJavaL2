@@ -17,7 +17,7 @@ public abstract class ConqueringPlayer extends Player {
     private Map<Building, List<Position>> territory;
     private Map<Item, Integer> inventory;
     private  Map<String,Integer> controlTerritory;
-    private List<Action> actions;
+    protected List<Action> actions;
     private boolean HaveHarbord = false;
 
     /**
@@ -58,7 +58,7 @@ public abstract class ConqueringPlayer extends Player {
     }
 
     /**
-     * Retrun control map of the player
+     * Return control map of the player
      * @return a map of island to the number of building
      */
     public Map<String,Integer> getControlTerritory(){

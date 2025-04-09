@@ -17,7 +17,7 @@ public class AgrHolding extends Farm {
      * Constructs an Agricultural Holding building for the specified player with default values.
      * @param player the player who owns the Agricultural Holding
      */
-    public AgrHolding(Player player) {
+    public AgrHolding(ConqueringPlayer player) {
         this(player, DEFAULT_NAME, DEFAULT_HARVEST_RATE);
     }
     
@@ -27,7 +27,7 @@ public class AgrHolding extends Farm {
      * @param name        the name of the Agricultural Holding
      * @param harvestRate the harvest rate of the Agricultural Holding
      */
-    protected AgrHolding(Player player, String name, int harvestRate) {
+    protected AgrHolding(ConqueringPlayer player, String name, int harvestRate) {
         super(player, name, harvestRate);
     }
 
