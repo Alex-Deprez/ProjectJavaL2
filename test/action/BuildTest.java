@@ -30,8 +30,7 @@ public class BuildTest {
 
     @BeforeEach
     public void setUp() {
-        player = new AresPlayer("Testeur");
-
+        player = new AresPlayer("Testeur",null);
         player.addItem(Wood.INSTANCE, 10);
         player.addItem(Ore.INSTANCE, 5);
         player.addItem(Sheep.INSTANCE, 3);
@@ -58,7 +57,7 @@ public class BuildTest {
         FarmBuilder farmBuilder = new FarmBuilder(entCost);
         List<Builder> builders = List.of(harborBuilder,farmBuilder);
 
-        buildAction = new Build(builders, entCost);
+        buildAction = new Build("build", board ,builders, entCost);
     }
 
     @Test

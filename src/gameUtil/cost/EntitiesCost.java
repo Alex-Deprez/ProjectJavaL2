@@ -77,7 +77,7 @@ public class EntitiesCost<T extends Entity> {
             }
 
         } );
-        return res.size() >0; 
+        return !res.isEmpty();
     }
 
 

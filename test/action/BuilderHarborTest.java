@@ -33,7 +33,7 @@ public class BuilderHarborTest {
 
     @BeforeEach
     public void setUp() {
-        player = new AresPlayer("Testeur");
+        player = new AresPlayer("Testeur",null);
         player.addItem(Wood.INSTANCE, 10);
         player.addItem(Ore.INSTANCE, 5);
         player.addItem(Wheat.INSTANCE, 5);

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Build extends Action{
+public class Build extends Action {
 
     private final List<Builder> builders;
     private final EntitiesCost<Building> entitiesCost;
@@ -70,8 +70,13 @@ public class Build extends Action{
         }
         return available;
     }
-    public boolean canExecute(ConqueringPlayer player,Builder builder) {
-        return true;
-    }
 
+    public boolean canExecute(ConqueringPlayer player) {
+        for(Builder builder : builders) {
+            if (builder.canExecute(board, player)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

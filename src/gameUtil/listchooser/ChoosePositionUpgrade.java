@@ -19,12 +19,12 @@ public class ChoosePositionUpgrade extends ChoosePosition{
 	/**
 	 * Send a message indicating a problem in the given position
 	 */
-	protected void badField() {
+	protected static void badField() {
 		System.out.println("La position choisie doit être sur un batiment");
 	}
 	
 	
-	protected boolean condition(Board board, Position position) throws InvalidPositionException{
+	protected static boolean condition(Board board, Position position) throws InvalidPositionException{
 		return board.getCellAt(position).getBiome() == Sea.INSTANCE;
 	}
 }
