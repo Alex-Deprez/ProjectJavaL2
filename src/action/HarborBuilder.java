@@ -2,7 +2,6 @@ package action;
 
 import gameUtil.biome.Sea;
 import gameUtil.building.Building;
-import gameUtil.building.Farm;
 import gameUtil.building.Harbor;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.player.ConqueringPlayer;
@@ -47,7 +46,7 @@ public class HarborBuilder extends Builder {
         return canPlace;
     }
 
-    private boolean hasSeaAround(Board board,Position position) {
+    private boolean hasSeaAround(Board board ,Position position) {
         List<Position> neighbours;
         neighbours = board.getNeighbours(position);
         try {
