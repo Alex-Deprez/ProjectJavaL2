@@ -10,7 +10,7 @@ import util.Entity;
  */
 public abstract class Building extends Entity{
     
-    private final Player player;
+    private final ConqueringPlayer player;
     private final int harvestRate;
     
     /**
@@ -19,7 +19,7 @@ public abstract class Building extends Entity{
      * @param name        the name of the building
      * @param harvestRate the rate at which the building generates resources
      */
-    protected Building(Player player, String name, int harvestRate) {
+    protected Building(ConqueringPlayer player, String name, int harvestRate) {
     	super(name);
     	this.player = player;
         this.harvestRate = harvestRate;
@@ -29,7 +29,7 @@ public abstract class Building extends Entity{
      * Retrieves the player who owns this building.
      * @return the player associated with this building
      */
-    public Player getPlayer() {
+    public ConqueringPlayer getPlayer() {
         return this.player;
     }
     
