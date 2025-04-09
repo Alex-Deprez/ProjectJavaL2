@@ -10,8 +10,8 @@ import util.Entity;
  */
 public abstract class Building extends Entity{
     
-    private Player player;
-    private int harvestRate;
+    private final Player player;
+    private final int harvestRate;
     
     /**
      * Constructs a building with the specified player, name, and harvest rate.
@@ -72,8 +72,7 @@ public abstract class Building extends Entity{
      * @return true if the object is a building with the same name and player, false otherwise
      */
     public boolean equals(Object obj) {
-        if (obj instanceof Building) {
-            Building building = (Building) obj;
+        if (obj instanceof Building building) {
             return this.getName().equals(building.getName());
         }
         return false;

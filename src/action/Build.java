@@ -1,124 +1,71 @@
 package action;
-import gameUtil.cost.*;
-import gameUtil.listchooser.*;
-import gameUtil.building.*;
+
+import gameUtil.building.Building;
+import gameUtil.cost.EntitiesCost;
 import gameUtil.player.ConqueringPlayer;
-import util.*;
+import util.Board;
 
-
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
+public class Build {
 
+    private final List<Builder> builders;
+    private final EntitiesCost<Building> entitiesCost;
 
-/**
- * Represent the BuildHarbor action to build something on a cell
- */
-public class Build extends Action{
-
-    /**
-     * List of available buildings that can be constructed.
-     */
-    protected final List<Building> buildings;
-
-    /**
-     * The cost associated with each building.
-     */
-    protected final EntitiesCost<Building> buildingCost;
-
-
-    /**
-     * Creates a Build action.
-     *
-     * @param name         the name of the action
-     * @param board        the game board
-     * @param buildings    the list of buildings available for construction
-     * @param buildingCost the cost associated with constructing each building
-     */
-    public Build(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
-        super(name, board);
-        this.buildings = buildings;
-        this.buildingCost = buildingCost;
-
+    public Build(List<Builder> builders, EntitiesCost<Building> entitiesCost) {
+        this.builders = builders;
+        this.entitiesCost = entitiesCost;
     }
 
+    public void execute(ConqueringPlayer player, Board board) {
+        List<Builder> availableBuilders = getAvailableBuilders(player, board);
 
-
-    /**
-     * Executes the build action by placing a building at a specified position.
-     *
-     * @param player the player executing the action
-     * @throws InvalidPositionException if the specified position is out of bounds
-     */
-
-    public void execute(ConqueringPlayer player)  throws InvalidPositionException {
-        Building building;
-        Position position;
-        InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
-        List<Building> buildingCBB =  buildingCanBeBuild(player);
-        if (buildingCBB.contains(Harbor.INSTANCE)) {
-            if(!BuildHarbor.INSTANCE.canBePlaced(this.board)){
-                System.out.println("debug");
-                buildingCBB.remove(Harbor.INSTANCE);
-            }
-        }
-        do{
-            building = chooser.choose("\"Entrez l'indice du bâtiment que vous voulez placez :\"", buildingCBB);
-            if (building == null){
-                return ;
-            }
-
-            position = ChoosePosition.choose(board);
-
-        }while(building == Harbor.INSTANCE && !BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
-        try{
-            player.addConqueredPosition(building.generiqueInstance(),position);
-            this.buildingCost.buyEntity(player,building);
-            building = building.newInstanceOf(player);
-            this.board.getCellAt(position).setBuilding(building);
-            System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
-            
-        } catch (NonExistentEntityException e) {
-            throw new RuntimeException(e);
+        if (availableBuilders.isEmpty()) {
+            System.out.println("Aucun bâtiment ne peut être construit pour le moment.");
+            return;
         }
 
-    }
-
-    /**
-     * Adds a building to the list of available buildings with its associated cost.
-     *
-     * @param building the building to add
-     * @param cost     the cost associated with the building
-     */
-    public void addBuilding(Building building, Cost cost) {
-        this.buildings.add(building);
-        this.buildingCost.addCost(building, cost);
-    }
-
-    /**
-     * Checks if the build action can be executed.
-     *
-     * @param player the player attempting to execute the action
-     * @return true if the player can execute the action, false otherwise
-     */
-    public boolean canExecute(ConqueringPlayer player) {
-        boolean condition = true;
-        for (Cell[] row : this.board.getGrid()) {
-            for (Cell cell : row) {
-                if (cell.fieldIsEmpty()) {
-                    condition = false;
-                }
+        System.out.println("Voici les bâtiments que vous pouvez construire :");
+        for (int i = 0; i < availableBuilders.size(); i++) {
+            Builder builder = availableBuilders.get(i);
+            try {
+                System.out.println(i + ". " + entitiesCost.stringCost(builder.referenceEntity()));
+            } catch (Exception e) {
+                System.out.println(i + ". " + builder.referenceEntity().getName());
             }
         }
-        return !buildingCanBeBuild(player).isEmpty() && !condition;
+
+        Scanner scanner = new Scanner(System.in);
+        int choice = -1;
+        while (choice < 0 || choice >= availableBuilders.size()) {
+            System.out.print("Choisissez le numéro du bâtiment à construire : ");
+            try {
+                choice = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                choice = -1;
+            }
+        }
+
+        Builder chosenBuilder = availableBuilders.get(choice);
+        try {
+            chosenBuilder.execute(player, board);
+        } catch (Exception e) {
+            System.out.println("Erreur lors de la construction : " + e.getMessage());
+        }
     }
 
     /**
-     * Retrieves the list of buildings that the player can construct.
-     *
-     * @param player the player attempting to build
-     * @return a list of buildings the player can construct
+     * Filtre les builders disponibles selon les ressources et les positions valides.
      */
-    public List<Building> buildingCanBeBuild(ConqueringPlayer player) {
-        return this.buildingCost.available(player);
+    public List<Builder> getAvailableBuilders(ConqueringPlayer player, Board board) {
+        List<Builder> available = new ArrayList<>();
+        for (Builder builder : builders) {
+            if (builder.canExecute(board, player)) {
+                available.add(builder);
+            }
+        }
+        return available;
     }
 }
