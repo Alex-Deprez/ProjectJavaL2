@@ -5,10 +5,12 @@ import gameUtil.cost.ADRequirements;
 import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
+import gameUtil.item.rules.construction.AresRestriction;
 import gameUtil.player.AresPlayer;
 import gameUtil.building.*;
 import map.CreateMap;
 import map.GameMap;
+
 
 import gameUtil.listchooser.*;
 import util.Position;
@@ -45,13 +47,14 @@ public class Livrable3Ares {
             Livrable3Ares.usage();
         }
 
+        System.out.println("Test1");
         GameMap map = new GameMap(x, y);
-       
+
 
         try {
-            
+            System.out.println("test2");
             System.out.println(map.getBoard().displayableGrid());
-            
+
         } catch (Exception e) {
             System.out.println(e);
         }
@@ -62,10 +65,10 @@ public class Livrable3Ares {
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
 
         //Divers
-        ArrayList<Builder> buildings = new ArrayList<Builder>(Arrays.asList(new HarborBuilder(cost),new ArmyBuilder(cost)));
+        AresRestriction restriction = new AresRestriction(map);
+        ArrayList<Builder> buildings = new ArrayList<Builder>(Arrays.asList(new HarborBuilder(cost, restriction), new ArmyBuilder(cost,restriction)));
         ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
-        
 
         EntitiesCost<Building> costOfUpgrades = new EntitiesCost<Building>();
         costOfUpgrades.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
@@ -74,76 +77,67 @@ public class Livrable3Ares {
         costOfItems.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
 
 
-        
 
 
         //Actions
         List<Action> actionsOfTheGame = new ArrayList<>();
 
-        actionsOfTheGame.add(new Build("buildNormal",map,buildings,cost));
+        actionsOfTheGame.add(new Build("build", map, buildings));
         //fixe quand on modifira BuildWithRestriction
-        actionsOfTheGame.add(new BuildWithRestriction("buildWithRestriction",map,buildings,cost));
-        actionsOfTheGame.add(new Exchange("echange", map,ResourcesInGame));
-        actionsOfTheGame.add(new UpgradeBuilding("upgrade",map,costOfUpgrades,new ArrayList<>(List.of(Army.INSTANCE))));
-        actionsOfTheGame.add(new AddSoldier("adding",map));
-        actionsOfTheGame.add(new Buy("buy",costOfItems));
+        actionsOfTheGame.add(new Exchange("echange", map, ResourcesInGame));
+        actionsOfTheGame.add(new UpgradeBuilding("upgrade", map, costOfUpgrades, new ArrayList<>(List.of(Army.INSTANCE))));
+        actionsOfTheGame.add(new AddSoldier("adding", map));
+        actionsOfTheGame.add(new Buy("buy", costOfItems));
 
-        Exchange e1 = new Exchange("echange", map,ResourcesInGame);
-        Buy b1 = new Buy("buy",costOfItems);
-        AddSoldier a1 = new AddSoldier("adding",map);
 
-        Position position;
-        AresPlayer p1 = new AresPlayer("Routier",actionsOfTheGame);
+
+        Position position = null;
+        AresPlayer p1 = new AresPlayer("Routier", actionsOfTheGame);
         p1.setAllActions(actionsOfTheGame);
         Army arméeBase = new Army(p1);
         arméeBase.addSoldiers(5);
         System.out.println(p1.getControlTerritory());
-
+        System.out.println("test3");
+        
         //Premiere action
-        try{
-            System.out.println("Veuillez placer votre premiere armée");
-           
-            position =  ChoosePosition.choose(map.getBoard());
-            p1.addConqueredPosition(Army.INSTANCE,position);
-            map.getBoard().getCellAt(position).setBuilding(arméeBase);
-            System.out.println(p1.getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en "+ position);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        boolean done = false;
+        while(!done){
+            try {
+                System.out.println("Veuillez placer votre premiere armée");
+
+                position = ChoosePosition.choose(map.getBoard());
+                System.out.println("test4");
+                p1.addConqueredPosition(Army.INSTANCE, position);
+                map.getBoard().getCellAt(position).setBuilding(arméeBase);
+                System.out.println(p1.getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en " + position);
+                done = true;
+            } catch (Exception e) {
+                System.out.println("Veuillez entrer une coordonnée valide");
+            }
         }
+
 
         //set Ressources
         p1.updateControlTerritory(map.getIslandName(position));
         System.out.println(p1.getControlTerritory());
-        for(Resource r : ResourcesInGame){
-            p1.addItem(r,10);
+        for (Resource r : ResourcesInGame) {
+            p1.addItem(r, 10);
         }
-        p1.addItem(Soldier.INSTANCE,30);
+
         System.out.println(p1.getInventory());
 
         //Chooser
         InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
 
 
-        try{
-            for(int i = 0 ; i <  3 ; i++){
-                Action act = (Action) chooseAction.choose("Choisissez une action à effectuer : ",p1.actualizeActions());
-                if (act != null){
+        try {
+            for (int i = 0; i < 3; i++) {
+                Action act = (Action) chooseAction.choose("Choisissez une action à effectuer : ", p1.actualizeActions());
+                if (act != null) {
                     act.execute(p1);
                 }
             }
             p1.displayInventory();
-
-            if(e1.canExecute(p1)){
-                e1.executeRandom(p1);
-            }
-
-            if(b1.canExecute(p1)){
-                b1.executeRandom(p1);
-            }
-
-            if(a1.canExecute(p1)){
-                a1.executeRandom(p1);
-            }
 
 
         } catch (Exception e) {

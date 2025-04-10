@@ -2,6 +2,7 @@ package action;
 
 import gameUtil.building.*;
 import gameUtil.cost.*;
+import gameUtil.item.rules.construction.DemeterRestriction;
 import gameUtil.player.AresPlayer;
 import map.GameMap;
 import gameUtil.item.*;
@@ -27,10 +28,10 @@ public class MainTempAction {
         costBuilding.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         costBuilding.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
         costBuilding.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
-
-        ArmyBuilder a1 = new ArmyBuilder(costBuilding);
-        HarborBuilder h1 = new HarborBuilder(costBuilding);
-        FarmBuilder f1 = new FarmBuilder(costBuilding);
+        DemeterRestriction restriction = new DemeterRestriction();
+        ArmyBuilder a1 = new ArmyBuilder(costBuilding,restriction);
+        HarborBuilder h1 = new HarborBuilder(costBuilding,restriction);
+        FarmBuilder f1 = new FarmBuilder(costBuilding,restriction);
         ArrayList<Builder> Liste = new ArrayList<Builder>(Arrays.asList(a1, h1, f1));
 
         Build placeB1= new Build("place",board,Liste);

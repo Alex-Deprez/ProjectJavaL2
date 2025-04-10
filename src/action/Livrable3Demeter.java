@@ -6,6 +6,8 @@ import gameUtil.cost.ADRequirements;
 import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
+import gameUtil.item.rules.construction.AresRestriction;
+import gameUtil.item.rules.construction.DemeterRestriction;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.util.Input;
@@ -68,7 +70,8 @@ public class Livrable3Demeter {
         EntitiesCost<Consumable> costOfItems = new EntitiesCost<Consumable>();
         costOfItems.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));
         //Divers
-        ArrayList<Builder> buildings = new ArrayList<Builder>(Arrays.asList(new HarborBuilder(cost), new FarmBuilder(cost)));
+        DemeterRestriction restriction = new DemeterRestriction();
+        ArrayList<Builder> buildings = new ArrayList<Builder>(Arrays.asList(new HarborBuilder(cost,restriction), new FarmBuilder(cost,restriction)));
         ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
        
@@ -84,7 +87,7 @@ public class Livrable3Demeter {
         Harvest harvest = new Harvest("harvest", map);
 
 
-        Position position;
+        Position position = null;
         
         System.out.println("Veuillez entrer le nombre de joueurs");
         int nbChoosed = Input.readInt();
@@ -100,17 +103,23 @@ public class Livrable3Demeter {
 
 
         Farm farmBase = new Farm(listeJoueurs.get(0));
-        try{
-            System.out.println("Veuillez placer votre premiere ferme");
-            
-            position = ChoosePosition.choose(map.getBoard());
-            listeJoueurs.get(0).addConqueredPosition(Farm.INSTANCE,position);
-            listeJoueurs.get(0).setAllActions(actionsOfTheGame);
-            map.getBoard().getCellAt(position).setBuilding(farmBase);
-            System.out.println(listeJoueurs.get(0).getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en "+ position);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+
+        boolean done = false;
+        while(!done){
+            try{
+                System.out.println("Veuillez placer votre premiere ferme");
+
+                position = ChoosePosition.choose(map.getBoard());
+                listeJoueurs.get(0).addConqueredPosition(Farm.INSTANCE,position);
+                listeJoueurs.get(0).setAllActions(actionsOfTheGame);
+                map.getBoard().getCellAt(position).setBuilding(farmBase);
+                System.out.println(listeJoueurs.get(0).getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en "+ position);
+                done = true;
+            } catch (Exception e) {
+                System.out.println("Veuillez entrer une coordonnée valide");
+            }
         }
+
         for(DemeterPlayer players : listeJoueurs){
             for(Resource r : ResourcesInGame){
                 players.addItem(r,10);

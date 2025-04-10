@@ -1,7 +1,7 @@
 package gameUtil.item.rules.construction;
 
 import gameUtil.player.ConqueringPlayer;
-import map.IslandDetector;
+import map.GameMap;
 import util.Board;
 import util.InvalidPositionException;
 import util.Position;
@@ -9,13 +9,14 @@ import util.Position;
 import static java.lang.System.exit;
 
 public class AresRestriction implements Restriction {
-    private final IslandDetector islandDetector;
+    private final GameMap islandDetector;
 
-    public AresRestriction(Board board) {
-        this.islandDetector = new IslandDetector(board);
+    public AresRestriction(GameMap islandDetector) {
+        this.islandDetector = islandDetector;
     }
     @Override
     public boolean isPlacementAllowed(Board board, Position position, ConqueringPlayer player) throws InvalidPositionException{
+        System.out.println(islandDetector.getIslands());
         String targetIsland = islandDetector.getIslandName(position);
         if (targetIsland == null) {
             return false;

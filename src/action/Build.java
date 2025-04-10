@@ -5,6 +5,7 @@ import gameUtil.cost.EntitiesCost;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.ListChooser;
 import gameUtil.player.ConqueringPlayer;
+import map.GameMap;
 import util.Board;
 import util.Cell;
 
@@ -24,6 +25,13 @@ public class Build extends Action {
 
     public void execute(ConqueringPlayer player) {
         List<Builder> availableBuilders = getAvailableBuilders(player, map.getBoard());
+        try {
+
+            System.out.println(map.getBoard().displayableGrid());
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
 
         if (availableBuilders.isEmpty()) {
             System.out.println("Aucun bâtiment ne peut être construit pour le moment.");
@@ -33,12 +41,16 @@ public class Build extends Action {
         InteractiveListChooser<Builder> chooser = new InteractiveListChooser<>();
         Builder chosenBuilder = chooser.choose("Voici les bâtiments que vous pouvez construire :", availableBuilders);
 
-
-        try {
-            chosenBuilder.execute(player, map.getBoard());
-        } catch (Exception e) {
-            System.out.println("Erreur lors de la construction : " + e.getMessage());
+        boolean done = false;
+        while(!done){
+            try {
+                chosenBuilder.execute(player, map.getBoard());
+                done = true;
+            } catch (Exception e) {
+                System.out.println("Erreur lors de la construction : " + e.getMessage() + " Veuillez reessayer");
+            }
         }
+
     }
 
     /**
