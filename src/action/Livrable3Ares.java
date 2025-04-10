@@ -8,7 +8,7 @@ import gameUtil.item.*;
 import gameUtil.player.AresPlayer;
 import gameUtil.building.*;
 import map.CreateMap;
-import map.IslandDetector;
+import map.GameMap;
 import util.Board;
 import gameUtil.listchooser.*;
 import util.Position;
@@ -72,7 +72,7 @@ public class Livrable3Ares {
         costOfItems.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
 
 
-        IslandDetector islandDetect = new IslandDetector(board);
+        GameMap islandDetect = new GameMap(board);
 
 
         //Actions

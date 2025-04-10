@@ -3,28 +3,28 @@ package action;
 import gameUtil.building.Building;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.listchooser.InteractiveListChooser;
-import gameUtil.listchooser.ListChooser;
+
 import gameUtil.player.ConqueringPlayer;
+import map.GameMap;
 import util.Board;
-import util.Cell;
+
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+
 
 public class Build extends Action {
 
     private final List<Builder> builders;
-    private final EntitiesCost<Building> entitiesCost;
 
-    public Build(String name, Board board, List<Builder> builders, EntitiesCost<Building> entitiesCost) {
-        super(name, board);
+    public Build(String name, GameMap map, List<Builder> builders, EntitiesCost<Building> entitiesCost) {
+        super(name, map);
         this.builders = builders;
-        this.entitiesCost = entitiesCost;
+        
     }
 
     public void execute(ConqueringPlayer player) {
-        List<Builder> availableBuilders = getAvailableBuilders(player, board);
+        List<Builder> availableBuilders = getAvailableBuilders(player, map.getBoard());
 
         if (availableBuilders.isEmpty()) {
             System.out.println("Aucun bâtiment ne peut être construit pour le moment.");
@@ -36,7 +36,7 @@ public class Build extends Action {
 
 
         try {
-            chosenBuilder.execute(player, board);
+            chosenBuilder.execute(player, map.getBoard());
         } catch (Exception e) {
             System.out.println("Erreur lors de la construction : " + e.getMessage());
         }
@@ -57,7 +57,7 @@ public class Build extends Action {
 
     public boolean canExecute(ConqueringPlayer player) {
         for(Builder builder : builders) {
-            if (builder.canExecute(board, player)) {
+            if (builder.canExecute(map.getBoard(), player)) {
                 return true;
             }
         }

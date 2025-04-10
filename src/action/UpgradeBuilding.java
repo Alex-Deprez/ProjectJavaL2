@@ -1,14 +1,14 @@
 package action;
 
-import gameUtil.building.Army;
+
 import gameUtil.building.Building;
-import gameUtil.building.Farm;
+
 
 import gameUtil.cost.EntitiesCost;
 import gameUtil.listchooser.ChoosePositionUpgrade;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.ConqueringPlayer;
-import util.Board;
+import map.GameMap;
 import util.Position;
 
 import java.util.ArrayList;
@@ -23,10 +23,10 @@ public class UpgradeBuilding extends Action{
      * Create an Action UpgradeBuilding with a name
      *
      * @param name  the name of the Action
-     * @param board
+     * @param map.getBoard()
      */
-    public UpgradeBuilding(String name, Board board, EntitiesCost<Building> upgradeCost,List<Building> upgradableBuildings) {
-        super(name, board);
+    public UpgradeBuilding(String name, GameMap map, EntitiesCost<Building> upgradeCost,List<Building> upgradableBuildings) {
+        super(name, map);
         this.buildingCost = upgradeCost;
         this.upgradableBuildings = upgradableBuildings;
     }
@@ -56,15 +56,15 @@ public class UpgradeBuilding extends Action{
                 return ;
             }
 
-            ChoosePositionUpgrade positionChooser = new ChoosePositionUpgrade();
-            position = positionChooser.choose(board);
+            
+            position =  ChoosePositionUpgrade.choose(map.getBoard());
 
 
-        }while(!this.upgradableBuildings.contains(this.board.getCellAt(position).getBuilding()) && this.board.getCellAt(position).getBuilding().getPlayer() != player);
+        }while(!this.upgradableBuildings.contains(this.map.getBoard().getCellAt(position).getBuilding()) && this.map.getBoard().getCellAt(position).getBuilding().getPlayer() != player);
 
-        this.board.getCellAt(position).setBuilding(this.board.getCellAt(position).getBuilding().upgrade());
-        this.buildingCost.buyEntity(player,this.board.getCellAt(position).getBuilding().generiqueInstance());
-        System.out.println("Vous avez maintenant : " + this.board.getCellAt(position).getBuilding().getName());
+        this.map.getBoard().getCellAt(position).setBuilding(this.map.getBoard().getCellAt(position).getBuilding().upgrade());
+        this.buildingCost.buyEntity(player,this.map.getBoard().getCellAt(position).getBuilding().generiqueInstance());
+        System.out.println("Vous avez maintenant : " + this.map.getBoard().getCellAt(position).getBuilding().getName());
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {

@@ -2,8 +2,8 @@ package action;
 
 
 import gameUtil.player.ConqueringPlayer;
+import map.GameMap;
 
-import util.Board;
 
 
 
@@ -15,16 +15,16 @@ import util.Board;
 public abstract class Action {
 
     private final String name;
-    protected Board board;
+    protected GameMap map;
 
     /**
      * Create an Action with a name
      *
      * @param name the name of the Action
      */
-    public Action(String name, Board board) {
+    public Action(String name, GameMap map) {
         this.name = name;
-        this.board = board;
+        this.map = map;
     }
 
     /**

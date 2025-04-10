@@ -8,7 +8,7 @@ import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
 
 import gameUtil.player.ConqueringPlayer;
-import map.IslandDetector;
+import map.GameMap;
 import util.*;
 
 import java.util.ArrayList;
@@ -21,7 +21,7 @@ import java.util.List;
  */ 
 public class BuildWithRestriction extends Action{
 
-    private final IslandDetector islandDetector ;
+    
     protected final List<Building> buildings;
     protected final EntitiesCost<Building> buildingCost;
     /**
@@ -29,11 +29,10 @@ public class BuildWithRestriction extends Action{
      * @param name the name of the action
      * @param buildings the list of building available
 	 */
-    public BuildWithRestriction(String name, Board board, List<Building> buildings, EntitiesCost<Building> buildingCost) {
-        super(name, board);
+    public BuildWithRestriction(String name, GameMap map, List<Building> buildings, EntitiesCost<Building> buildingCost) {
+        super(name, map);
         this.buildings = buildings;
         this.buildingCost = buildingCost;
-        this.islandDetector =  new IslandDetector(board);
 
 
     }
@@ -55,7 +54,7 @@ public class BuildWithRestriction extends Action{
         InteractiveListChooser<Building> chooser = new InteractiveListChooser<Building>();
         List<Building> buildingCBB =  buildingCanBeBuild(player);
         if (buildingCBB.contains(Harbor.INSTANCE)) {
-            if(!BuildHarbor.INSTANCE.canBePlaced(this.board)){
+            if(!BuildHarbor.INSTANCE.canBePlaced(this.map.getBoard())){
                 System.out.println("debug");
                 buildingCBB.remove(Harbor.INSTANCE);
             }
@@ -66,19 +65,19 @@ public class BuildWithRestriction extends Action{
             if (building == null){
                 return ;
             }
-            ChoosePosition choosePosition = new ChoosePosition();
-            position = choosePosition.choose(board);
+        
+            position = ChoosePosition.choose(map.getBoard());
 
-        }while(!this.canPlace(position,player) ||  building == Harbor.INSTANCE && !BuildHarbor.INSTANCE.canPlaceAt(this.board, position));
+        }while(!this.canPlace(position,player) ||  building == Harbor.INSTANCE && !BuildHarbor.INSTANCE.canPlaceAt(this.map.getBoard(), position));
 
 
        try{
             this.buildingCost.buyEntity(player,building);
             building = building.newInstanceOf(player);
-            this.board.getCellAt(position).setBuilding(building);
+            this.map.getBoard().getCellAt(position).setBuilding(building);
             player.addConqueredPosition(building.generiqueInstance(), position);
-            player.updateControlTerritory(this.islandDetector.getIslandName(position));
-            System.out.println(player.getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
+            player.updateControlTerritory(this.map.getIslandName(position));
+            System.out.println(player.getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (NonExistentEntityException e) {
             throw new RuntimeException(e);
         } catch(NotEnougthItem e){
@@ -93,8 +92,8 @@ public class BuildWithRestriction extends Action{
      * @return true if can place else false
      */
     public boolean canPlace(Position pos,ConqueringPlayer player) throws InvalidPositionException{
-        if( player.getControlTerritory().containsKey(this.islandDetector.getIslandName(pos))){
-            return this.board.getCellAt(pos).fieldIsEmpty() ;
+        if( player.getControlTerritory().containsKey(this.map.getIslandName(pos))){
+            return this.map.getBoard().getCellAt(pos).fieldIsEmpty() ;
         }
         if( player.getHaveHarbord()){
             for (int value : player.getControlTerritory().values()){
@@ -102,7 +101,7 @@ public class BuildWithRestriction extends Action{
                     return false;
                 }
             }
-            return this.board.getCellAt(pos).fieldIsEmpty();
+            return this.map.getBoard().getCellAt(pos).fieldIsEmpty();
         }
         return false;
     }
@@ -124,9 +123,9 @@ public class BuildWithRestriction extends Action{
         int i=0;
         // Map de player.getControlTerritory si il y a assez de batiment par ile .
         boolean condition = true;
-        while (condition && i < this.board.getXAxis()) {
+        while (condition && i < this.map.getBoard().getXAxis()) {
             int j = 0;
-            while (condition && j < this.board.getYAxis()) {
+            while (condition && j < this.map.getBoard().getYAxis()) {
                 condition = !canPlace(new Position(i,j),player);
                 j++;
             }

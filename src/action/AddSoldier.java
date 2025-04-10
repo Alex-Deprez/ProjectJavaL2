@@ -8,7 +8,7 @@ import gameUtil.listchooser.ChoosePositionUpgrade;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.RandomListChooser;
 import gameUtil.player.ConqueringPlayer;
-import util.Board;
+import map.GameMap;
 import util.Position;
 
 import java.util.Arrays;
@@ -19,10 +19,10 @@ public class AddSoldier extends Action{
      * Create an Action with a name
      *
      * @param name  the name of the Action
-     * @param board
+     * @param map
      */
-    public AddSoldier(String name, Board board) {
-        super(name, board);
+    public AddSoldier(String name, GameMap map) {
+        super(name, map);
     }
 
     public void execute(ConqueringPlayer player) throws Exception {
@@ -40,21 +40,21 @@ public class AddSoldier extends Action{
             }
 
             ChoosePositionUpgrade choosePositionUpgrade = new ChoosePositionUpgrade();
-            position = choosePositionUpgrade.choose(board);
+            position = choosePositionUpgrade.choose(map.getBoard());
 
 
         }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
         ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
         nbSoldiers = chooseAmountArmy.choose(player);
-        ((Army) this.board.getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
-        if(((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() > 5){
-            this.board.getCellAt(position).setBuilding(((Army) this.board.getCellAt(position).getBuilding()).upgrade());
+        ((Army) this.map.getBoard().getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
+        if(((Army) this.map.getBoard().getCellAt(position).getBuilding()).getNbSoldiers() > 5){
+            this.map.getBoard().getCellAt(position).setBuilding(((Army) this.map.getBoard().getCellAt(position).getBuilding()).upgrade());
             player.addConqueredPosition(ArmyCamp.INSTANCE,position);
             player.removeConqueredPosition(Army.INSTANCE,position);
         }
 
         (player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );
-        System.out.println(this.board.getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
+        System.out.println(this.map.getBoard().getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.map.getBoard().getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
     }
 
     public void executeRandom(ConqueringPlayer player) throws Exception {
@@ -72,21 +72,21 @@ public class AddSoldier extends Action{
             }
 
             ChoosePositionUpgrade choosePositionUpgrade = new ChoosePositionUpgrade();
-            position = choosePositionUpgrade.choose(board);
+            position = choosePositionUpgrade.choose(map.getBoard());
 
 
         }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
         ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
         nbSoldiers = chooseAmountArmy.chooseRandom(player);
-        ((Army) this.board.getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
-        if(((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() > 5){
-            this.board.getCellAt(position).setBuilding(((Army) this.board.getCellAt(position).getBuilding()).upgrade());
+        ((Army) this.map.getBoard().getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
+        if(((Army) this.map.getBoard().getCellAt(position).getBuilding()).getNbSoldiers() > 5){
+            this.map.getBoard().getCellAt(position).setBuilding(((Army) this.map.getBoard().getCellAt(position).getBuilding()).upgrade());
             player.addConqueredPosition(ArmyCamp.INSTANCE,position);
             player.removeConqueredPosition(Army.INSTANCE,position);
         }
 
         (player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );
-        System.out.println(this.board.getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.board.getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
+        System.out.println(this.map.getBoard().getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.map.getBoard().getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {

@@ -16,13 +16,14 @@ import gameUtil.item.SecretWeapon;
 import gameUtil.listchooser.ChoosePositionUpgrade;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.ConqueringPlayer;
-import util.Board;
+import map.GameMap;
+
 import util.Position;
 
 public class Atack extends Action{
     
-    public Atack(String name, Board board) {
-        super(name, board);
+    public Atack(String name, GameMap map) {
+        super(name, map);
     }
 
     public void execute(ConqueringPlayer player) throws Exception {
@@ -34,7 +35,7 @@ public class Atack extends Action{
         }
         do{
             System.out.println("Choisissez la base qui va attaquer : ");
-            position = ChoosePositionUpgrade.choose(board);
+            position = ChoosePositionUpgrade.choose(map.getBoard());
             System.out.println(position.toString()+ " est la position de l'armée qui va attaquer");
             List<Position> attacked = this.attackedPoition(position, player);
             if(attacked.size() > 0){
@@ -43,8 +44,8 @@ public class Atack extends Action{
                 System.out.println(positionAtacked.toString());
             }
         }while(positionAtacked == null);
-        Army army = (Army) this.board.getCellAt(position).getBuilding();
-        Army armyAtacked = (Army) this.board.getCellAt(positionAtacked).getBuilding();
+        Army army = (Army) this.map.getBoard().getCellAt(position).getBuilding();
+        Army armyAtacked = (Army) this.map.getBoard().getCellAt(positionAtacked).getBuilding();
         
 
         System.out.println("L'armée de " + player.getName() + " attaque l'armée de " + armyAtacked.getPlayer().getName());
@@ -57,18 +58,18 @@ public class Atack extends Action{
             armyAtacked.removeSoldiers(1);
             if(armyAtacked.getNbSoldiers() == 0){
                 System.out.println("The ennemy base is destroy ");
-                this.board.getCellAt(positionAtacked).setBuilding(null);
+                this.map.getBoard().getCellAt(positionAtacked).setBuilding(null);
                 armyAtacked.getPlayer().removeConqueredPosition(armyAtacked.generiqueInstance(), positionAtacked);
-                //Apres rework de la carte, ajouter de l'nelever de l'ile 
+                //Apres rework de comment on ajoute et retire de sposition a un joueur 
             }
         }else{
             System.out.println("You loose the battle ! ");
             army.removeSoldiers(1);
             if(army.getNbSoldiers() == 0){
                 System.out.println("Your base is destroy ");
-                this.board.getCellAt(position).setBuilding(null);
+                this.map.getBoard().getCellAt(position).setBuilding(null);
                 player.removeConqueredPosition(army.generiqueInstance(), position);
-                //Apres rework de la carte, ajouter de l'nelever de l'ile 
+               //idem
             }
         }
         
@@ -97,8 +98,8 @@ public class Atack extends Action{
 
     private List<Position> attackedPoition(Position position, ConqueringPlayer player) throws Exception {
         List<Position> attacked = new ArrayList<Position>();
-            for (Position neighbor : this.board.getNeighbours(position)) {
-                Building building = this.board.getCellAt(neighbor).getBuilding();
+            for (Position neighbor : this.map.getBoard().getNeighbours(position)) {
+                Building building = this.map.getBoard().getCellAt(neighbor).getBuilding();
                 if (building != null && !building.getPlayer().equals(player)) {
                     if(building instanceof Army) {
                         attacked.add(neighbor);
