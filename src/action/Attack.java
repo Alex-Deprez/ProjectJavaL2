@@ -20,9 +20,9 @@ import map.GameMap;
 
 import util.Position;
 
-public class Atack extends Action{
+public class Attack extends Action{
     
-    public Atack(String name, GameMap map) {
+    public Attack(String name, GameMap map) {
         super(name, map);
     }
 
