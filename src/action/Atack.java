@@ -43,7 +43,6 @@ public class Atack extends Action{
                 System.out.println(positionAtacked.toString());
             }
         }while(positionAtacked == null);
-        // faire les interactions d'attaques 
         Army army = (Army) this.board.getCellAt(position).getBuilding();
         Army armyAtacked = (Army) this.board.getCellAt(positionAtacked).getBuilding();
         
