@@ -38,6 +38,10 @@ public class ChoosePosition {
 	protected static void badField() {
 		System.out.println("La position choisie pour ce bâtiment doit être sur un biome terrestre et sur une position non occupé par un autre bâtiment");
 	}
+
+	protected static void demande() {
+		System.out.println("Entrez les coordonnées (x, y) pour placer le bâtiment :");
+	}
 	
 	protected static String[] read(){
         Scanner scanner = ScannerSingleton.getInstance();
@@ -56,10 +60,10 @@ public class ChoosePosition {
         
         while(position == null) {
 
-	        System.out.println("Entrez les coordonnées (x, y) pour placer le bâtiment :");
+	        demande();
 	       
 	        String[] parts = read();
-			
+		
 	        if (parts.length != 2 && parts[0].length() == 1 && parts[1].length() == 1) {
 	            System.out.println( parts[0].length());
 				usage();
@@ -87,7 +91,7 @@ public class ChoosePosition {
         return position;
     }
 	
-	protected static boolean condition(Board board, Position position) throws InvalidPositionException{
+	private static  boolean condition(Board board, Position position) throws InvalidPositionException{
 		return board.getCellAt(position).getBiome() == Sea.INSTANCE || !board.getCellAt(position).fieldIsEmpty();
 	}
 	

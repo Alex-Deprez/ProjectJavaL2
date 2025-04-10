@@ -35,44 +35,62 @@ public class Atack extends Action{
         do{
             System.out.println("Choisissez la base qui va attaquer : ");
             position = ChoosePositionUpgrade.choose(board);
+            System.out.println(position.toString()+ " est la position de l'armée qui va attaquer");
             List<Position> attacked = this.attackedPoition(position, player);
             if(attacked.size() > 0){
                 InteractiveListChooser<Position> list = new InteractiveListChooser<Position>(); 
                 positionAtacked = list.choose("Choose a position to attack", attacked); 
+                System.out.println(positionAtacked.toString());
             }
-        }while(positionAtacked != null);
+        }while(positionAtacked == null);
         // faire les interactions d'attaques 
         Army army = (Army) this.board.getCellAt(position).getBuilding();
         Army armyAtacked = (Army) this.board.getCellAt(positionAtacked).getBuilding();
-        if (scores(army) > scores(armyAtacked)){
+        
+
+        System.out.println("L'armée de " + player.getName() + " attaque l'armée de " + armyAtacked.getPlayer().getName());
+        int score = scores(army);
+        int scoreadv = scores(armyAtacked);
+        System.out.println("Score de l'armée de " + player.getName() + " : " + score);
+        System.out.println("Score de l'armée de " + armyAtacked.getPlayer().getName() + " : " + scoreadv);
+        if (score >scoreadv){
             System.out.println("You win the battle ! ");
             armyAtacked.removeSoldiers(1);
             if(armyAtacked.getNbSoldiers() == 0){
                 System.out.println("The ennemy base is destroy ");
                 this.board.getCellAt(positionAtacked).setBuilding(null);
-                armyAtacked.getPlayer().removeConqueredPosition(armyAtacked, positionAtacked);
+                armyAtacked.getPlayer().removeConqueredPosition(armyAtacked.generiqueInstance(), positionAtacked);
                 //Apres rework de la carte, ajouter de l'nelever de l'ile 
-            }else{
-                System.out.println("You loose the battle ! ");
-                army.removeSoldiers(1);
-                if(army.getNbSoldiers() == 0){
-                    System.out.println("Your base is destroy ");
-                    this.board.getCellAt(position).setBuilding(null);
-                    player.removeConqueredPosition(army, position);
-                    //Apres rework de la carte, ajouter de l'nelever de l'ile 
-                }
+            }
+        }else{
+            System.out.println("You loose the battle ! ");
+            army.removeSoldiers(1);
+            if(army.getNbSoldiers() == 0){
+                System.out.println("Your base is destroy ");
+                this.board.getCellAt(position).setBuilding(null);
+                player.removeConqueredPosition(army.generiqueInstance(), position);
+                //Apres rework de la carte, ajouter de l'nelever de l'ile 
             }
         }
         
-        System.out.println("Executing Atack action for player: " + player.getName());
+        
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {
         List<Position> p = player.getTerritory().get(Army.INSTANCE);
-        p.addAll(player.getTerritory().get(ArmyCamp.INSTANCE));
-        for (Position position : p) {
-            if( this.attackedPoition(position, player).size()>0){
-                return true;
+        if(p!= null){
+            for (Position position : p) {
+                if( this.attackedPoition(position, player).size()>0){
+                    return true;
+                }
+            }
+        }
+        p= (player.getTerritory().get(ArmyCamp.INSTANCE));
+        if (p != null){
+            for (Position position : p) {
+                if( this.attackedPoition(position, player).size()>0){
+                    return true;
+                }
             }
         }
         return false;

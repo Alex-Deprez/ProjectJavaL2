@@ -31,7 +31,7 @@ public abstract class Builder {
         } while (!isValidPosition(board, position));
 
         Building building = createInstance(player);
-        player.addConqueredPosition(building, position);
+        player.addConqueredPosition(building.generiqueInstance(), position);
         board.getCellAt(position).setBuilding(building);
         Cost cost = entitiesCost.getCost(referenceEntity());
         for(Item item : cost.getRequirements().keySet()){
