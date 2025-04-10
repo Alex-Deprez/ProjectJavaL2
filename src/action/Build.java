@@ -1,7 +1,6 @@
 package action;
 
-import gameUtil.building.Building;
-import gameUtil.cost.EntitiesCost;
+
 import gameUtil.listchooser.InteractiveListChooser;
 
 import gameUtil.player.ConqueringPlayer;
@@ -17,7 +16,7 @@ public class Build extends Action {
 
     private final List<Builder> builders;
 
-    public Build(String name, GameMap map, List<Builder> builders, EntitiesCost<Building> entitiesCost) {
+    public Build(String name, GameMap map, List<Builder> builders) {
         super(name, map);
         this.builders = builders;
         
