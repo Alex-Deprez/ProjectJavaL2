@@ -2,7 +2,9 @@ package gameUtil.player;
 
 
 import action.Action;
-
+import action.Build;
+import action.BuildWithRestriction;
+import gameUtil.item.Soldier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +17,7 @@ import java.util.List;
 
 // TODO start & finish class, based on the same pattern as demeter player
 public class AresPlayer extends ConqueringPlayer{
+
     /**
      * Constructs an Ares player with the specified name and start with 30 soldiers.
      * @param name the name of the player
@@ -22,6 +25,7 @@ public class AresPlayer extends ConqueringPlayer{
     public AresPlayer(String name, List<Action> actions){
         super(name);
         this.actions = actions;
+        this.addItem(Soldier.INSTANCE, 30);
     }
 
     public List<Action> actualizeActions() throws Exception {

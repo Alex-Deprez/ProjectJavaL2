@@ -8,7 +8,8 @@ import gameUtil.item.*;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.RandomListChooser;
 import gameUtil.player.*;
-import util.Board;
+import map.GameMap;
+
 import java.util.ArrayList;
 
 public class Exchange extends Action {
@@ -21,8 +22,8 @@ public class Exchange extends Action {
      * @param name the name of the action
      * @param board the board on which we
      */
-    public Exchange(String name, Board board,List<Resource> resources) {
-        super(name, board);
+    public Exchange(String name, GameMap map,List<Resource> resources) {
+        super(name, map);
         this.resources = resources;
     }
 

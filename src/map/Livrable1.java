@@ -1,6 +1,5 @@
 package map;
 
-import util.Board;
 
 
 // JAVADOC
@@ -36,13 +35,12 @@ public class Livrable1{
       		Livrable1.usage();
       	}
 
-		CreateMap create = new CreateMap();
+		GameMap create = new GameMap(x,y);
 		
-		Board board = new Board(x,y);
 
 		try {		
-			create.generateMap(board);
-			System.out.println(board.displayableGrid());
+			
+			System.out.println(create.getBoard().displayableGrid());
 
 		}
 		catch(Exception e){

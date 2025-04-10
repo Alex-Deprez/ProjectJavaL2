@@ -9,10 +9,10 @@ import gameUtil.item.*;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.util.Input;
-import gameUtil.player.ConqueringPlayer;
 import gameUtil.player.DemeterPlayer;
-import map.CreateMap;
-import util.Board;
+
+import map.GameMap;
+
 import util.Position;
 
 import java.io.IOException;
@@ -48,19 +48,13 @@ public class Livrable3Demeter {
             Livrable3Demeter.usage();
         }
 
-        CreateMap create = new CreateMap();
-        Board board = new Board(x, y);
+        GameMap map = new GameMap(x, y);
 
         try {
-            create.generateMap(board);
-            System.out.println(board.displayableGrid());
+            System.out.println(map.getBoard().displayableGrid()); 
         } catch (Exception e) {
             System.out.println(e);
         }
-
-        //Divers
-        ArrayList<Building> buildings = new ArrayList<Building>(Arrays.asList(Harbor.INSTANCE, Farm.INSTANCE));
-        ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
         //Couts
 
@@ -73,29 +67,31 @@ public class Livrable3Demeter {
 
         EntitiesCost<Consumable> costOfItems = new EntitiesCost<Consumable>();
         costOfItems.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));
+        //Divers
+        ArrayList<Builder> buildings = new ArrayList<Builder>(Arrays.asList(new HarborBuilder(cost), new FarmBuilder(cost)));
+        ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
 
        
 
         //Actions
         List<Action> actionsOfTheGame = new ArrayList<>();
 
-        actionsOfTheGame.add(new Build("buildNormal",board,buildings,cost));
-        actionsOfTheGame.add(new Exchange("echange", board,ResourcesInGame));
-        actionsOfTheGame.add(new UpgradeBuilding("upgrade",board,costOfUpgrades,new ArrayList<>(List.of(Farm.INSTANCE))));
+        actionsOfTheGame.add(new Build("buildNormal",map,buildings));
+        actionsOfTheGame.add(new Exchange("echange", map,ResourcesInGame));
+        actionsOfTheGame.add(new UpgradeBuilding("upgrade",map,costOfUpgrades,new ArrayList<>(List.of(Farm.INSTANCE))));
         actionsOfTheGame.add(new Buy("buy",costOfItems));
-        actionsOfTheGame.add(new ExchangeWithHarbor("echangeWithHarbor", board,ResourcesInGame));
-        Harvest harvest = new Harvest("harvest", board);
+        actionsOfTheGame.add(new ExchangeWithHarbor("echangeWithHarbor", map,ResourcesInGame));
+        Harvest harvest = new Harvest("harvest", map);
 
 
         Position position;
-        Input nbPlayer = new Input();
-        Input nomJoueur = new Input();
+        
         System.out.println("Veuillez entrer le nombre de joueurs");
-        int nbChoosed = nbPlayer.readInt();
+        int nbChoosed = Input.readInt();
         List<DemeterPlayer> listeJoueurs = new ArrayList<DemeterPlayer>();
         for(int i = 0; i < nbChoosed;i++){
             System.out.println("Nom du joueur numero : " + (i+1));
-            String nom = nomJoueur.readString();
+            String nom = Input.readString();
             listeJoueurs.add(new DemeterPlayer(nom,actionsOfTheGame));
 
         }
@@ -106,12 +102,12 @@ public class Livrable3Demeter {
         Farm farmBase = new Farm(listeJoueurs.get(0));
         try{
             System.out.println("Veuillez placer votre premiere ferme");
-            ChoosePosition chooser = new ChoosePosition();
-            position = chooser.choose(board);
+            
+            position = ChoosePosition.choose(map.getBoard());
             listeJoueurs.get(0).addConqueredPosition(Farm.INSTANCE,position);
             listeJoueurs.get(0).setAllActions(actionsOfTheGame);
-            board.getCellAt(position).setBuilding(farmBase);
-            System.out.println(listeJoueurs.get(0).getName() + " a construit " + board.getCellAt(position).getBuilding().getName() + " en "+ position);
+            map.getBoard().getCellAt(position).setBuilding(farmBase);
+            System.out.println(listeJoueurs.get(0).getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en "+ position);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -134,7 +130,7 @@ public class Livrable3Demeter {
                     act.execute(listeJoueurs.get(0));
                 }
                 harvest.execute(listeJoueurs.get(0));
-                System.out.println(board.displayableGrid());
+                System.out.println(map.getBoard().displayableGrid());
 
             }
 

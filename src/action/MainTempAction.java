@@ -3,7 +3,7 @@ package action;
 import gameUtil.building.*;
 import gameUtil.cost.*;
 import gameUtil.player.AresPlayer;
-import map.CreateMap;
+import map.GameMap;
 import gameUtil.item.*;
 import util.*;
 import java.util.*;
@@ -14,13 +14,9 @@ public class MainTempAction {
     public static void main(String[] args) {
         List<Action> actionsOfTheGame = new ArrayList<>();
         AresPlayer j1 = new AresPlayer("alex",actionsOfTheGame);
-        Board board = new Board(10,10);
-        Army a1 = new Army(j1);
-        Harbor h1 = new Harbor(j1);
-        Farm f1 = new Farm(j1);
-        ArrayList<Building> Liste = new ArrayList<>(Arrays.asList(a1, h1, f1));
+        GameMap board = new GameMap(10,10);
+        
         Position pos = null;
-        CreateMap create = new CreateMap();
         j1.addItem(Wood.INSTANCE, 4);
         j1.addItem(Sheep.INSTANCE, 2);
         j1.addItem(Ore.INSTANCE, 1); 
@@ -31,7 +27,13 @@ public class MainTempAction {
         costBuilding.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         costBuilding.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
         costBuilding.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
-        Build placeB1= new Build("place",board,Liste,costBuilding);
+
+        ArmyBuilder a1 = new ArmyBuilder(costBuilding);
+        HarborBuilder h1 = new HarborBuilder(costBuilding);
+        FarmBuilder f1 = new FarmBuilder(costBuilding);
+        ArrayList<Builder> Liste = new ArrayList<Builder>(Arrays.asList(a1, h1, f1));
+
+        Build placeB1= new Build("place",board,Liste);
 
         EntitiesCost<Consumable> costConsumable = new EntitiesCost<Consumable>();
         costConsumable.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));
@@ -44,8 +46,8 @@ public class MainTempAction {
         Exchange e1 = new Exchange("echange", board,resources );
         
         try {
-            create.generateMap(board);
-            System.out.println(board.displayableGrid());
+            
+            System.out.println(board.getBoard().displayableGrid());
             j1.displayInventory();
             if (placeB1.canExecute(j1)){
                 placeB1.execute(j1);
@@ -65,9 +67,9 @@ public class MainTempAction {
             j1.displayInventory();
 
             int cpt = 0;
-            for(int i=0; i< board.getXAxis(); i++){
-                for(int j=0; j< board.getYAxis(); j++){
-                    if(!board.getGrid()[i][j].fieldIsEmpty()){
+            for(int i=0; i< board.getBoard().getXAxis(); i++){
+                for(int j=0; j< board.getBoard().getYAxis(); j++){
+                    if(!board.getBoard().getGrid()[i][j].fieldIsEmpty()){
                         cpt++;
                     }
                 }
@@ -85,7 +87,7 @@ public class MainTempAction {
         ecos.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
 
         try {
-            System.out.println(ecos.stringCost(board.getCellAt(pos).getBuilding()));
+            System.out.println(ecos.stringCost(board.getBoard().getCellAt(pos).getBuilding()));
         }
         catch(Exception e) {
             System.out.println(e);

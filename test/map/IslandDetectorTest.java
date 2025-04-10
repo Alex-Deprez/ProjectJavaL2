@@ -15,14 +15,14 @@ import util.*;
 class IslandDetectorTest {
 
     private Board board;
-    private IslandDetector islandDetector;
+    private GameMap islandDetector;
 
     @BeforeEach
     void setUp() throws Exception {
         board = new Board(5, 5); 
         CreateMap createMap = new CreateMap();
         createMap.generateMap(board);
-        islandDetector = new IslandDetector(board);
+        islandDetector = new GameMap(board);
     }
 
     @Test

@@ -3,7 +3,7 @@ package action;
 
 import gameUtil.building.Building;
 import gameUtil.player.ConqueringPlayer;
-import util.Board;
+import map.GameMap;
 import util.Position;
 
 import java.util.ArrayList;
@@ -11,8 +11,8 @@ import java.util.List;
 
 public class Harvest extends Action{
 
-    public Harvest(String name, Board board) {
-        super(name, board);
+    public Harvest(String name, GameMap map) {
+        super(name, map);
     }
 
     public void execute(ConqueringPlayer player) throws Exception {
@@ -20,7 +20,7 @@ public class Harvest extends Action{
             List<Position> posForBuilding = new ArrayList<>(player.getTerritory().get(building));
 
             for(Position pos : posForBuilding){
-                player.addItem(board.getCellAt(pos).getBiome().getResource(), board.getCellAt(pos).getBuilding().getHarvestRate());
+                player.addItem(map.getBoard().getCellAt(pos).getBiome().getResource(), map.getBoard().getCellAt(pos).getBuilding().getHarvestRate());
             }
 
         }

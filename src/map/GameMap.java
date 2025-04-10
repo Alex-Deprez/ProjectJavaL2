@@ -18,7 +18,7 @@ import util.*;
 /**
  * Represents an island detector that can detect islands on a map.
  */
-public class IslandDetector {
+public class GameMap {
     private Map<String,List<Position>> islands;
     private final Board board;
 
@@ -27,10 +27,11 @@ public class IslandDetector {
      * Constructs an IslandDetector with the specified bord.
      * @param board the islands to detect
      */
-    public IslandDetector(Board board) {
+    public GameMap(int x , int y ) {
         
-        this.board = board;
+        this.board = new Board(x,y);
         try{
+            CreateMap.generateMap(board);
             this.islands = new HashMap<>();
             this.detectIslands();
         }catch(Exception e){
@@ -40,7 +41,14 @@ public class IslandDetector {
 
     }
 
-
+    /**
+     * Returns the board of the detector.
+     * @return the board of the detector
+     */
+    public Board getBoard() {
+        return this.board;
+    }
+    
     /**
      * Returns the islands detected by the detector.
      * @return a map of island names to lists of positions

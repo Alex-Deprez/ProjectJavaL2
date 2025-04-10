@@ -5,7 +5,8 @@ import gameUtil.biome.Sea;
 import gameUtil.player.AresPlayer;
 import gameUtil.player.DemeterPlayer;
 import java.util.*;
-import map.CreateMap;
+
+import map.GameMap;
 import util.*;
 import gameUtil.cost.*;
 
@@ -40,16 +41,15 @@ public class Livrable2 {
             Livrable2.usage();
         }
 
-        CreateMap create = new CreateMap();
-        Board board = new Board(x,y);
+        GameMap map = new GameMap(x, y);
 
         try {
-            create.generateMap(board);
-            System.out.println(board.displayableGrid());
+            System.out.println(map.getBoard().displayableGrid());
         }
         catch(Exception e){
             System.out.println(e);
         }
+        Board board = map.getBoard();
         List<Action> actionsOfTheGame = new ArrayList<>();
         List<Direction> directions = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
 

@@ -9,13 +9,13 @@ import util.*;
  * The CreateMap class is responsible for generating a game map,
  * including island placement, biome assignment, and map fusion.
  */
-public class CreateMap {
+public  class CreateMap {
 
     private static final int P_FIELDS = 3;
     private static final Random RANDOM = new Random();
     private static final List<Direction> DIRECTIONS = Arrays.asList(Direction.N, Direction.S, Direction.W, Direction.E);
     private static final List<Biome> BIOMES = Arrays.asList(Forest.INSTANCE, Mountain.INSTANCE, Pasturage.INSTANCE, AgrField.INSTANCE);
-    private List<List<Position>> islands = new ArrayList<>();
+
 
     /**
      * Checks if a position is valid for placing a field.
@@ -25,7 +25,7 @@ public class CreateMap {
      * @return True if the position is within bounds and empty, otherwise false.
      * @throws InvalidPositionException If the position is invalid.
      */
-    private boolean canPlace(Board board, Position pos) throws InvalidPositionException {
+    private static boolean canPlace(Board board, Position pos) throws InvalidPositionException {
         return board.isInGrid(pos) && board.isEmpty(pos);
     }
 
@@ -46,7 +46,7 @@ public class CreateMap {
      * @param board The game board.
      * @return A list of all board positions.
      */
-    private List<Position> makeListPos(Board board) {
+    private static List<Position> makeListPos(Board board) {
         List<Position> pos = new ArrayList<>();
         for (int i = 0; i < board.getYAxis(); i++) {
             for (int y = 0; y < board.getXAxis(); y++) {
@@ -62,20 +62,19 @@ public class CreateMap {
      * @param board The game board.
      * @throws InvalidPositionException If an invalid position is encountered.
      */
-    private void placeFields(Board board) throws InvalidPositionException{
+    private static void placeFields(Board board) throws InvalidPositionException{
         int nbFieldsToPlace = (board.getXAxis() * board.getYAxis()) / P_FIELDS;
         boolean placed;     
         List<Position> lPos = makeListPos(board);
         int nbEltList = board.getYAxis() * board.getXAxis();    
         Direction direction;
-        int nbIsland = 0;
+        
         while(nbFieldsToPlace > 1 && !lPos.isEmpty()){
-            islands.add(new ArrayList<Position>());
+            
             Position pos1 = lPos.get(RANDOM.nextInt(nbEltList));
             board.putCellAt(pos1,new Cell());
             nbFieldsToPlace -= 1;
             lPos.remove(pos1);  
-            islands.get(nbIsland).add(pos1);        
             Collections.shuffle(DIRECTIONS);
             placed = false;
             ListIterator<Direction> iterator= DIRECTIONS.listIterator();            
@@ -92,55 +91,13 @@ public class CreateMap {
                     nbEltList -= 1;                 
                     placed = true;
                     lPos.remove(pos2);
-                    islands.get(nbIsland).add(pos2);
-                }
-            }
-            nbIsland++;
-        }
-    }
-
-    /**
-     * Checks if two islands should be merged.
-     * 
-     * @param i1 The first island.
-     * @param i2 The second island.
-     * @return True if the islands were merged, false otherwise.
-     */
-    private boolean checkAllPos(List<Position> i1, List<Position> i2) {
-        for (Position pos : i2) {
-            for (Direction dir : DIRECTIONS) {
-                Position posNeighbor = new Position(pos.getX() + dir.getDeltaX(), pos.getY() + dir.getDeltaY());
-                if (i1.contains(posNeighbor)) {
-                    return true;
+                   
                 }
             }
         }
-        return false;
     }
 
-    /**
-     * Merges nearby islands to ensure connectivity.
-     * 
-     * @param islands The list of islands on the board.
-     */
-    private void fusionIsland(List<List<Position>> islands) {
-        int i = islands.size() - 1;
-        int save = 0;
-        while(i >0){
-            for (int j = i - 1; j >= 0; j--) {
-                save = i;
-                if (checkAllPos(islands.get(j), islands.get(i))) {
-                    islands.get(i).addAll(islands.get(j));
-                    islands.remove(islands.get(j));
-                    i--;
-                }
-
-            }
-            i = save;
-            i--;
-
-        }
-    }
+   
 
     /**
      * Assigns biomes to board positions.
@@ -148,7 +105,7 @@ public class CreateMap {
      * @param board The game board.
      * @throws InvalidPositionException If an invalid position is encountered.
      */
-    private void setBiomes(Board board) throws InvalidPositionException {
+    private static void setBiomes(Board board) throws InvalidPositionException {
         for (int x = 0; x < board.getXAxis(); x++) {
             for (int y = 0; y < board.getYAxis(); y++) {
                 Position pos = new Position(x, y);
@@ -162,14 +119,7 @@ public class CreateMap {
         }
     }
 
-    /**
-     * Returns the list of generated islands.
-     * 
-     * @return A list of island positions.
-     */
-    public List<List<Position>> getIslands() {
-        return islands;
-    }
+    
 
     /**
      * Generates the game map, placing fields, assigning biomes, and merging islands.
@@ -177,12 +127,12 @@ public class CreateMap {
      * @param board The game board.
      * @throws InvalidPositionException If an invalid position is encountered.
      */
-    public void generateMap(Board board) throws InvalidPositionException {
+    public static void generateMap(Board board) throws InvalidPositionException {
         if (board.getXAxis() <= 0 || board.getYAxis() <= 0) {
             throw new IllegalArgumentException("Board dimensions must be positive.");
         }
         placeFields(board);
         setBiomes(board);
-        fusionIsland(islands);
+       
     }
 }

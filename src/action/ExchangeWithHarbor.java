@@ -1,7 +1,8 @@
 package action;
-import util.Board;
+
 import java.util.List; 
 import gameUtil.item.*;
+import map.GameMap;
 
 public class ExchangeWithHarbor extends Exchange{
     
@@ -10,8 +11,8 @@ public class ExchangeWithHarbor extends Exchange{
      * @param name the name of the action
      * @param board the board on which we
      */
-    public ExchangeWithHarbor(String name, Board board, List<Resource> resources) {
-        super(name, board, resources);
+    public ExchangeWithHarbor(String name, GameMap map, List<Resource> resources) {
+        super(name, map, resources);
         ExchangeWithHarbor.ressourceneeded = 2;
     }
 

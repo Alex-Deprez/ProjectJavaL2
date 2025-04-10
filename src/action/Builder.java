@@ -36,7 +36,7 @@ public abstract class Builder {
             System.out.println("Est-ce que le placement est autorisé ? " + isAllowed);
         } while (!isValidPosition(board, position) || !isAllowed);
         Building building = createInstance(player);
-        player.addConqueredPosition(building, position);
+        player.addConqueredPosition(building.generiqueInstance(), position);
         board.getCellAt(position).setBuilding(building);
         Cost cost = entitiesCost.getCost(referenceEntity());
         for(Item item : cost.getRequirements().keySet()){

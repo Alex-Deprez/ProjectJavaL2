@@ -16,7 +16,7 @@ public class ArmyBuilder extends Builder{
 
     @Override
     public Building createInstance(ConqueringPlayer player) {
-        return new Army(player);
+        return Army.INSTANCE.newInstanceOf(player);
     }
     public boolean canExecute(Board board, ConqueringPlayer player) {
         return getCost().isEnough(player.getInventory()) && hasValidBuildableTile(board);
