@@ -15,7 +15,7 @@ import gameUtil.building.*;
 public abstract class ConqueringPlayer extends Player {
     
     private Map<Building, List<Position>> territory;
-    private Map<Item, Integer> inventory;
+    private final Map<Item, Integer> inventory;
     private  Map<String,Integer> controlTerritory;
     protected List<Action> actions;
     private boolean HaveHarbord = false;
@@ -27,8 +27,8 @@ public abstract class ConqueringPlayer extends Player {
     public ConqueringPlayer(String name) {
         super(name);
         this.territory = new HashMap<>();
+        this.controlTerritory = new HashMap<>();
         this.inventory = new HashMap<>();
-        this.controlTerritory = new HashMap<String,Integer>();
         this.actions = new ArrayList<>();
     }
 

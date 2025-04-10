@@ -3,14 +3,15 @@ package action;
 import gameUtil.building.Building;
 import gameUtil.building.Farm;
 import gameUtil.cost.EntitiesCost;
+import gameUtil.item.rules.construction.Restriction;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 
 
 public class FarmBuilder extends Builder{
 
-    public FarmBuilder(EntitiesCost<Building>entitiesCost){
-        super(entitiesCost);
+    public FarmBuilder(EntitiesCost<Building>entitiesCost, Restriction restriction) {
+        super(entitiesCost,restriction);
     }
 
     @Override

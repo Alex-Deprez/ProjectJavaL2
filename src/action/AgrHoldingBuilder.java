@@ -3,14 +3,15 @@ package action;
 import gameUtil.building.AgrHolding;
 import gameUtil.building.Building;
 import gameUtil.cost.EntitiesCost;
+import gameUtil.item.rules.construction.Restriction;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 
 
 public class AgrHoldingBuilder extends Builder{
 
-    public AgrHoldingBuilder(EntitiesCost<Building>entitiesCost){
-        super(entitiesCost);
+    public AgrHoldingBuilder(EntitiesCost<Building>entitiesCost, Restriction restriction) {
+        super(entitiesCost,restriction);
     }
 
     @Override

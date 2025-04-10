@@ -4,6 +4,7 @@ import gameUtil.biome.Sea;
 import gameUtil.building.Building;
 import gameUtil.building.Harbor;
 import gameUtil.cost.EntitiesCost;
+import gameUtil.item.rules.construction.Restriction;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 import util.InvalidPositionException;
@@ -12,8 +13,8 @@ import java.util.List;
 
 public class HarborBuilder extends Builder {
 
-    public HarborBuilder(EntitiesCost<Building> entitiesCost){
-        super(entitiesCost);
+    public HarborBuilder(EntitiesCost<Building> entitiesCost, Restriction restriction) {
+        super(entitiesCost,restriction);
     }
 
     @Override

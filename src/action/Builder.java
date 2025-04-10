@@ -4,6 +4,7 @@ import gameUtil.biome.Sea;
 import gameUtil.building.Building;
 import gameUtil.cost.*;
 import gameUtil.item.Item;
+import gameUtil.item.rules.construction.Restriction;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.player.ConqueringPlayer;
 import util.*;
@@ -11,9 +12,11 @@ import util.*;
 public abstract class Builder {
 
     private final EntitiesCost<Building> entitiesCost;
+    private final Restriction restriction;
 
-    public Builder(EntitiesCost<Building> entitiesCost) {
+    public Builder(EntitiesCost<Building> entitiesCost, Restriction restriction) {
         this.entitiesCost = entitiesCost;
+        this.restriction = restriction;
     }
 
     public abstract Building referenceEntity();
@@ -24,12 +27,14 @@ public abstract class Builder {
 
     public abstract Building createInstance(ConqueringPlayer player);
 
-    public void execute(ConqueringPlayer player, Board board) throws InvalidPositionException {
+    public void execute(ConqueringPlayer player, Board board) throws Exception {
         Position position;
+        boolean isAllowed = false;
         do {
             position = ChoosePosition.choose(board);
-        } while (!isValidPosition(board, position));
-
+            isAllowed = this.restriction.isPlacementAllowed(board, position, player);
+            System.out.println("Est-ce que le placement est autorisé ? " + isAllowed);
+        } while (!isValidPosition(board, position) || !isAllowed);
         Building building = createInstance(player);
         player.addConqueredPosition(building, position);
         board.getCellAt(position).setBuilding(building);
@@ -37,6 +42,7 @@ public abstract class Builder {
         for(Item item : cost.getRequirements().keySet()){
             player.removeItem(item, cost.getRequirements().get(item));
         }
+        this.restriction.consequence(board,position,player);
         System.out.println(player.getName() + " a construit " + building.getName() + " en " + position);
 
     }

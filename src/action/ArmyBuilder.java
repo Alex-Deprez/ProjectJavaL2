@@ -3,14 +3,15 @@ package action;
 import gameUtil.building.Army;
 import gameUtil.building.Building;
 import gameUtil.cost.EntitiesCost;
+import gameUtil.item.rules.construction.Restriction;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 
 
 public class ArmyBuilder extends Builder{
 
-    public ArmyBuilder(EntitiesCost<Building> entitiesCost){
-        super(entitiesCost);
+    public ArmyBuilder(EntitiesCost<Building> entitiesCost, Restriction restriction) {
+        super(entitiesCost,restriction);
     }
 
     @Override
