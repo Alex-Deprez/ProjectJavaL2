@@ -10,7 +10,7 @@ import gameUtil.building.Building;
  * The ConqueredCellObjective class represents an objective where a player
  * must conquer a specified number of cells on the game map to complete the objective.
  */
-public class ConqueredCellObjective {
+public class ConqueredCellObjective implements Objective{
     private int targetCells;
 
     public ConqueredCellObjective(int targetCells) {
