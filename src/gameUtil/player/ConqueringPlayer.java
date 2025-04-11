@@ -97,10 +97,8 @@ public abstract class ConqueringPlayer extends Player {
      * @return a map of island to the number of building
      */
     public Map<String,Integer> getConqueredIsland(){
-        return this.conqueredIsland;
-    public Map<String,Integer> getConqueredIsland(){
-        return this.conqueredIsland;
-    }
+        return this.conqueredIsland;}
+
     /**
      * Returns the first letter of the player's name, capitalized.
      * @return the capitalized first letter of the player's name
@@ -108,6 +106,10 @@ public abstract class ConqueringPlayer extends Player {
     public String firstLetterName() {
         return ("" + this.getName().charAt(0)).toUpperCase();
     }
+    /**
+     * Checks if the player has more than two buildings on each conquered island.
+     * @return true if the player has more than two buildings on each island, false otherwise
+     */
     public boolean haveMoreThanTwoBuildingsOnEachIsland(){
         for(int i : conqueredIsland.values()){
             if(i<2){
@@ -115,24 +117,14 @@ public abstract class ConqueringPlayer extends Player {
             }
         }
         return true;
-    }    public boolean haveMoreThanTwoBuildingsOnEachIsland(){
-        for(int i : conqueredIsland.values()){
-            if(i<2){
-                return false;
-            }
-        }
-        return true;
-    }
+    }   
+
     /**
      * Adds a conquered position to the player's territory under a specific building.
      * @param b the building to associate with the position
      * @param b the building to associate with the position
      * @param position  the position to be added to the territory
      */
-    private void addConqueredPosition(Building b, Position position) {
-        Building building = b.generiqueInstance();
-        List<Position> builds = this.territory.get(building);
-        if(builds != null && !builds.contains(position)){
     private void addConqueredPosition(Building b, Position position) {
         Building building = b.generiqueInstance();
         List<Position> builds = this.territory.get(building);
