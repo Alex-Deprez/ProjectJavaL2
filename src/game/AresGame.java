@@ -15,6 +15,7 @@ import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
+import gameUtil.listchooser.RandomListChooser;
 import gameUtil.listchooser.util.Input;
 import gameUtil.objective.ConqueredCellObjective;
 import gameUtil.objective.IslandObjective;
@@ -40,7 +41,7 @@ public class AresGame {
     public static void usage() {
         System.out.println("Enter map size (width and height, both >10), then the number of players (must be 2).");
         System.out.println("Restart the game.");
-        System.exit(0);
+        System.exit(1);
     }
 
     public static void main(String[] args) {
@@ -49,18 +50,18 @@ public class AresGame {
         if (args.length != 3) {
             usage();
         }
-        int x = 10;
-        int y = 10;
-        int numberOfPlayers = 2;
+        int x, y , numberOfPlayers;
         try {
             x = Integer.parseInt(args[0]);
             y = Integer.parseInt(args[1]);
             numberOfPlayers = Integer.parseInt(args[2]);
-            if (x < MIN_X || MAX_X < x || y < MIN_Y || MAX_Y < y || numberOfPlayers < 2) {
+            if (x < MIN_X || MAX_X < x || y < MIN_Y || MAX_Y < y || numberOfPlayers > 1) {
                 usage();
+                return;
             }
         } catch (NumberFormatException e) {
-            action.Livrable3Ares.usage();
+            usage();
+            return;
         }
         GameMap map = new GameMap(x, y);
         //Couts
@@ -77,11 +78,9 @@ public class AresGame {
         EntitiesCost<Consumable> costOfItems = new EntitiesCost<>();
         costOfItems.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
 
-
         //Actions
         List<Action> actionsOfTheGame = new ArrayList<>();
         actionsOfTheGame.add(new Build("build", map, buildings));
-        //fixe quand on modifira BuildWithRestriction
         actionsOfTheGame.add(new Exchange("echange", map, ResourcesInGame));
         actionsOfTheGame.add(new UpgradeBuilding("upgrade", map, costOfUpgrades, new ArrayList<>(List.of(Army.INSTANCE))));
         actionsOfTheGame.add(new AddSoldier("adding", map));
@@ -143,7 +142,13 @@ public class AresGame {
         objectives.add(new ConqueredCellObjective(10));
         objectives.add(new IslandObjective(20));
         objectives.add(new SoldierDeployObjective(40));
-
+        Objective objective;
+        RandomListChooser<Objective> randomListChooser =  new RandomListChooser<>();
+        for(ConqueringPlayer player : listOfPlayers) {
+            objective = randomListChooser.choose("Choix d'un objectif aléatoire pour : " + player.getName(), objectives);
+            player.setObjective(objective);
+            System.out.println("L'objectif de " + player.getName() + " est" + objective.toString());
+        }
 
 
         /*
