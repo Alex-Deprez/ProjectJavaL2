@@ -73,8 +73,7 @@ public abstract class ConqueringPlayer {
         if(territory.containsKey(building)){
             return territory.get(building).size();
         }
-        else
-            return 0;
+        return 0;
     }
 
     /**
@@ -160,7 +159,7 @@ public abstract class ConqueringPlayer {
     public void conquer(Building b, Position position,String island) {
         addConqueredPosition(b, position);
         if (island != null) {
-            conqueredIsland.compute(island, (_, current) -> current == null ? 1 : current + 1);
+            conqueredIsland.compute(island, (e, current) -> current == null ? 1 : current + 1);
         }
     }
 
@@ -174,7 +173,7 @@ public abstract class ConqueringPlayer {
     public void destroy(Building b, Position position,String island) {
         removeConqueredPosition(b, position);
         if (island != null) {
-            conqueredIsland.compute(island, (_, current) -> current == null ? 0 : current - 1);
+            conqueredIsland.compute(island, (e, current) -> current == null ? 0 : current - 1);
         }
     }
 
@@ -269,7 +268,6 @@ public abstract class ConqueringPlayer {
      * @param action the action to be removed from the player's actions
      */
     public void removeAction(Action action){
-        this.actions.remove(action);
         this.actions.remove(action);
     }
 
