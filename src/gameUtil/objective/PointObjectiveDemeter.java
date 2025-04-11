@@ -1,4 +1,9 @@
-package Objective;
+package gameUtil.objective;
+
+import gameUtil.player.ConqueringPlayer;
+import map.GameMap;
+import gameUtil.building.*;
+
 
 public class PointObjectiveDemeter implements Objective {
     private int targetPoints;
@@ -10,8 +15,8 @@ public class PointObjectiveDemeter implements Objective {
     @Override
     public boolean isCompleted(ConqueringPlayer player, GameMap map) {
         int currentPoints = 0;
-        currentPoints += player.getNumberOf(Farm.getInstance());
-        currentPoints += player.getNumberOf(AgrHoldinga.getInstance())*2;
+        currentPoints += player.getNumberOf(Farm.INSTANCE);
+        currentPoints += player.getNumberOf(AgrHolding.INSTANCE)*2;
         if(player.getConqueredIsland().size()==2){
             currentPoints++;
         }

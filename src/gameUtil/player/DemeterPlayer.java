@@ -18,6 +18,7 @@ public class DemeterPlayer extends ConqueringPlayer{
 	//Objective objective;
     int nbPoints;
     private List<Action> actions;
+    private int ressourceNeededForExchange;
     /**
      * Constructs a Demeter player with the specified name and put the number of points to 0.
      * @param name the name of the player
@@ -26,6 +27,7 @@ public class DemeterPlayer extends ConqueringPlayer{
         super(name);
         this.nbPoints = 0;
         this.actions = actions;
+        this.ressourceNeededForExchange = 3;
     }
 
     /**
@@ -63,20 +65,15 @@ public class DemeterPlayer extends ConqueringPlayer{
         this.nbPoints += nb;
     }
 
-    public List<Action> actualizeActions() throws Exception {
-        List<Action> actionCanDo = new ArrayList<>();
-        for(Action action : this.actions){
-            if (action.canExecute(this)){
-                actionCanDo.add(action);
-            }
+
+    public void changeRessourceNeeded(){
+        if (this.haveBuilding(Harbor.INSTANCE)){
+            this.ressourceNeededForExchange = 2;
+
         }
-        if(this.haveBuilding(Harbor.INSTANCE)){
-            actionCanDo.removeIf(action -> action.getClass() == Exchange.class);
-        }
-        else{
-            actionCanDo.removeIf(action -> action.getClass() == ExchangeWithHarbor.class);
-        }
-        return actionCanDo;
+    }
+    public int getRessourceNeededForExchange(){
+        return this.ressourceNeededForExchange;
     }
 
 }
