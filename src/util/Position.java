@@ -1,5 +1,6 @@
 package util;
 
+import java.util.*;
 
 /**
  * Represents a position in a 2D environment on the x and y axis.
@@ -62,7 +63,8 @@ public class Position {
     }
     
     public String toLetters() {
-    	return "";
+    	List<String> lc = ConvertCoordinates.toLetters(this.getX(), this.getY());
+    	return "(" + lc.get(0) + "," + lc.get(1) + ")";
     }
 
 }
