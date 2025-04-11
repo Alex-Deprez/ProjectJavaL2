@@ -31,9 +31,9 @@ public class AddSoldierTest {
         assertFalse(action.canExecute(player));
         player.addItem(Soldier.INSTANCE, 1);
         assertFalse(action.canExecute(player));
-        player.addConqueredPosition(Farm.INSTANCE, new Position(0, 1));
+        player.conquer(Farm.INSTANCE, new Position(0, 1),null);
         assertFalse(action.canExecute(player));
-        player.addConqueredPosition(Army.INSTANCE, new Position(0, 0));
+        player.conquer(Army.INSTANCE, new Position(0, 0),null);
         assertTrue(action.canExecute(player));    
     }
 }

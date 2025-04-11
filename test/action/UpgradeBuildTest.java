@@ -40,7 +40,7 @@ public class UpgradeBuildTest {
     @Test
     public void testCanExecute() throws Exception {
         assertFalse(up.canExecute(player));
-        player.addConqueredPosition(Army.INSTANCE, new Position(0,0));
+        player.conquer(Army.INSTANCE, new Position(0,0),null);
         
         assertTrue(up.canExecute(player));
     }

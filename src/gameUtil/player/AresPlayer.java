@@ -15,7 +15,7 @@ import java.util.List;
  */
 
 public class AresPlayer extends ConqueringPlayer{
-
+    private int ressourceNeededForExchange;
     /**
      * Constructs an Ares player with the specified name and start with 30 soldiers.
      * @param name the name of the player
@@ -24,15 +24,13 @@ public class AresPlayer extends ConqueringPlayer{
         super(name);
         this.actions = actions;
         this.addItem(Soldier.INSTANCE, 30);
+        this.ressourceNeededForExchange = 3;
     }
 
-    public List<Action> actualizeActions() throws Exception {
-        List<Action> actionCanDo = new ArrayList<>();
-        for(Action action : this.actions){
-            if (action.canExecute(this)){
-                actionCanDo.add(action);
-            }
-        }
-        return actionCanDo;
+    public void changeRessourceNeeded(){
+        this.ressourceNeededForExchange = 3;
+    }
+    public int getRessourceNeededForExchange(){
+        return this.ressourceNeededForExchange;
     }
 }

@@ -14,7 +14,7 @@ import gameUtil.item.Sheep;
 import gameUtil.item.Wheat;
 import gameUtil.player.AresPlayer;
 import gameUtil.player.ConqueringPlayer;
-import map.CreateMap;
+import map.GameMap;
 import util.Board;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -40,13 +40,9 @@ public class BuildTest {
         player.addItem(Wheat.INSTANCE, 7);
 
 
-        CreateMap create = new CreateMap();
-        board = new Board(5, 5); // taille raisonnable pour test
-        try {
-            create.generateMap(board);
-        } catch (Exception e) {
-            fail("Erreur lors de la génération de la carte");
-        }
+        GameMap map = new GameMap(5, 5);
+        board = map.getBoard(); // taille raisonnable pour test
+
 
         Cost harborCost = new Cost(Map.of(Wood.INSTANCE, 2, Ore.INSTANCE, 2));
         Cost farmCost = new Cost(Map.of(Wood.INSTANCE, 3, Wheat.INSTANCE, 2));
@@ -56,11 +52,11 @@ public class BuildTest {
         entCost.addCost(Farm.INSTANCE, farmCost);
 
 
-        HarborBuilder harborBuilder = new HarborBuilder(entCost);
-        FarmBuilder farmBuilder = new FarmBuilder(entCost);
+        HarborBuilder harborBuilder = new HarborBuilder(entCost,null);
+        FarmBuilder farmBuilder = new FarmBuilder(entCost,null);
         List<Builder> builders = List.of(harborBuilder,farmBuilder);
 
-        buildAction = new Build("build", board ,builders, entCost);
+        buildAction = new Build("build", map ,builders);
     }
 
     @Test

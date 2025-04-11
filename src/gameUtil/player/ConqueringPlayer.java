@@ -20,6 +20,7 @@ public abstract class ConqueringPlayer {
     private final Map<Item, Integer> inventory;
     private final Map<String,Integer> conqueredIsland;
     protected List<Action> actions;
+    private int ressourceNeededForExchange;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -31,6 +32,7 @@ public abstract class ConqueringPlayer {
         this.conqueredIsland = new HashMap<>();
         this.inventory = new HashMap<>();
         this.actions = new ArrayList<>();
+        this.ressourceNeededForExchange = 3;
     }
     
     /**
@@ -71,8 +73,7 @@ public abstract class ConqueringPlayer {
         if(territory.containsKey(building)){
             return territory.get(building).size();
         }
-        else
-            return 0;
+        return 0;
     }
 
     /**
@@ -158,7 +159,7 @@ public abstract class ConqueringPlayer {
     public void conquer(Building b, Position position,String island) {
         addConqueredPosition(b, position);
         if (island != null) {
-            conqueredIsland.compute(island, (_, current) -> current == null ? 1 : current + 1);
+            conqueredIsland.compute(island, (e, current) -> current == null ? 1 : current + 1);
         }
     }
 
@@ -172,7 +173,7 @@ public abstract class ConqueringPlayer {
     public void destroy(Building b, Position position,String island) {
         removeConqueredPosition(b, position);
         if (island != null) {
-            conqueredIsland.compute(island, (_, current) -> current == null ? 0 : current - 1);
+            conqueredIsland.compute(island, (e, current) -> current == null ? 0 : current - 1);
         }
     }
 
@@ -268,7 +269,6 @@ public abstract class ConqueringPlayer {
      */
     public void removeAction(Action action){
         this.actions.remove(action);
-        this.actions.remove(action);
     }
 
     /**
@@ -280,5 +280,20 @@ public abstract class ConqueringPlayer {
         this.actions = allActions;
     }
 
+    public List<Action> actualizeActions() throws Exception {
+        List<Action> actionCanDo = new ArrayList<>();
+        for(Action action : this.actions){
+            if (action.canExecute(this)){
+                actionCanDo.add(action);
+            }
+        }
+        return actionCanDo;
+    }
+
+    public abstract void changeRessourceNeeded();
+
+    public int getRessourceNeededForExchange(){
+        return this.ressourceNeededForExchange;
+    }
 
 }
