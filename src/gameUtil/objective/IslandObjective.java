@@ -4,7 +4,7 @@ import gameUtil.player.ConqueringPlayer;
 import map.GameMap;
 
 public class IslandObjective implements Objective {
-    private int targetIslands;
+    private final int targetIslands;
 
     public IslandObjective(int targetIslands) {
         this.targetIslands = targetIslands;

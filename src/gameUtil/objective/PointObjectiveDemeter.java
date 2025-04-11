@@ -6,7 +6,7 @@ import gameUtil.building.*;
 
 
 public class PointObjectiveDemeter implements Objective {
-    private int targetPoints;
+    private final int targetPoints;
 
     public PointObjectiveDemeter(int targetPoints) {
         this.targetPoints = targetPoints;

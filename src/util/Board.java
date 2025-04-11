@@ -7,9 +7,9 @@ import java.util.List;
  */
 public class Board {
 
-    private int xAxis;
-    private int yAxis;
-    private Cell[][] grid;
+    private final int xAxis;
+    private final int yAxis;
+    private final Cell[][] grid;
 
     /**
      * Constructs a Board with the specified dimensions.
@@ -117,27 +117,33 @@ public class Board {
     /**
      * Returns a string representation of the grid.
      * @return a formatted string representation of the board
-     * @throws InvalidPositionException if an invalid position is accessed while constructing the representation
      */
-    public String displayableGrid() throws InvalidPositionException {
-        String chain = "  ";
+    public String displayableGrid() {
+        try {
+            String chain = "  ";
 
-        for (int colNb = 0; colNb < this.xAxis; colNb++) {
-            char letter = (colNb < 26) ? ((char) ('A' + colNb)) : ((char) ('a' + (colNb % 26)));
-            chain += " " + letter;
-        }
-        chain += "\n";
-
-        for (int row = 0; row < this.yAxis; row++) {
-            char letter = (row < 26) ? ((char) ('A' + row)) : ((char) ('a' + (row % 26)));
-            chain += " " + letter;
-            for (int col = 0; col < this.xAxis; col++) {
-                Cell cell = this.getCellAt(new Position(col, row));
-                chain += cell.display();
-                //chain += cell.getBiome().getBgColor() + "  " + ConsoleColor.RESET;
+            for (int colNb = 0; colNb < this.xAxis; colNb++) {
+                char letter = (colNb < 26) ? ((char) ('A' + colNb)) : ((char) ('a' + (colNb % 26)));
+                chain += " " + letter;
             }
             chain += "\n";
+
+            for (int row = 0; row < this.yAxis; row++) {
+                char letter = (row < 26) ? ((char) ('A' + row)) : ((char) ('a' + (row % 26)));
+                chain += " " + letter;
+                for (int col = 0; col < this.xAxis; col++) {
+                    Cell cell = this.getCellAt(new Position(col, row));
+                    chain += cell.display();
+                    //chain += cell.getBiome().getBgColor() + "  " + ConsoleColor.RESET;
+                }
+                chain += "\n";
+            }
+            return chain;
         }
-        return chain;
+        catch (Exception e) {
+            System.out.println("Problem occured while displaying grid the gamle need to be restarted");
+            System.exit(1);
+        }
+        return " ";
     }
 }

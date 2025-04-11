@@ -8,8 +8,8 @@ import gameUtil.player.ConqueringPlayer;
 import util.Position;
 import map.GameMap;
 
-public class SoldierDeployObjective {
-    private int targetSoldiers;
+public class SoldierDeployObjective implements Objective {
+    private final int targetSoldiers;
 
     public SoldierDeployObjective(int targetSoldiers) {
         this.targetSoldiers = targetSoldiers;
