@@ -11,7 +11,7 @@ import gameUtil.building.Building;
  * must conquer a specified number of cells on the game map to complete the objective.
  */
 public class ConqueredCellObjective implements Objective{
-    private int targetCells;
+    private final int targetCells;
 
     public ConqueredCellObjective(int targetCells) {
         this.targetCells = targetCells;
