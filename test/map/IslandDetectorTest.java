@@ -19,10 +19,8 @@ class IslandDetectorTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        board = new Board(5, 5); 
-        CreateMap createMap = new CreateMap();
-        createMap.generateMap(board);
-        islandDetector = new GameMap(board);
+        this.islandDetector=  new GameMap(5 ,5);
+        this.board = this.islandDetector.getBoard();
     }
 
     @Test
@@ -49,9 +47,20 @@ class IslandDetectorTest {
 
     @Test
     void testNoIslandForSeaPosition() throws InvalidPositionException {
-        Position seaPos = new Position(0, 0); 
-        String islandName = islandDetector.getIslandName(seaPos);
-        assertNull(islandName, "Island name should be null for a sea position");
+        Position pos;
+        for(int i =0;i<board.getXAxis();i++){
+            for(int j =0;j<board.getYAxis();j++){  
+                pos = new Position(i,j);
+                Cell cell = board.getGrid()[j][i];
+                if(cell.getBiome() == Sea.INSTANCE){
+                    String islandName = islandDetector.getIslandName(pos);
+                    assertNull(islandName, "Island name should be null for a sea position");                
+                }
+            }
+        }
+        
+        
+        
     }
 
     @Test
