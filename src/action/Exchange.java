@@ -15,7 +15,6 @@ import java.util.ArrayList;
 public class Exchange extends Action {
     private List<Resource> resources;
     private List<Resource> exchangeableResources;
-    protected  static  int ressourceneeded = 3;
 
     /**
      * Create the Exchange action
@@ -29,6 +28,7 @@ public class Exchange extends Action {
 
    
     public void execute(ConqueringPlayer player ) throws Exception {
+
         InteractiveListChooser<Item> ChooseItem = new InteractiveListChooser<Item>();
         Item wishedItem;
         Item itemToExhange;
@@ -41,8 +41,8 @@ public class Exchange extends Action {
         }while(itemToExhange ==null);
 
         player.addItem(wishedItem,1);
-        player.removeItem(itemToExhange,-Exchange.ressourceneeded);
-        System.out.println(player.getName() + " à échangé " + Exchange.ressourceneeded + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
+        player.removeItem(itemToExhange,-player.getRessourceNeededForExchange());
+        System.out.println(player.getName() + " à échangé " + player.getRessourceNeededForExchange() + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
     }
 
     public void executeRandom(ConqueringPlayer player) throws Exception {
@@ -58,12 +58,13 @@ public class Exchange extends Action {
         }while(itemToExhange ==null);
 
         player.addItem(wishedItem,1);
-        player.removeItem(itemToExhange,-Exchange.ressourceneeded);
-        System.out.println(player.getName() + " à échangé " + Exchange.ressourceneeded + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
+        player.removeItem(itemToExhange,-player.getRessourceNeededForExchange());
+        System.out.println(player.getName() + " à échangé " + player.getRessourceNeededForExchange() + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
 
     }
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {
+        player.changeRessourceNeeded();
         if (this.exchangeableResources == null) {
             this.exchangeableResources = new ArrayList<>();
         }
@@ -71,7 +72,7 @@ public class Exchange extends Action {
         this.exchangeableResources.clear();
         for (Resource resource : this.resources) {
             if(inventory.containsKey(resource)){
-                if(  inventory.get(resource) >=Exchange.ressourceneeded){
+                if(  inventory.get(resource) >=player.getRessourceNeededForExchange()){
                     this.exchangeableResources.add(resource);
                 }
                     

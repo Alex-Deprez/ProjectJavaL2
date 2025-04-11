@@ -85,7 +85,6 @@ public class Livrable3Demeter {
         actionsOfTheGame.add(new Exchange("echange", map,ResourcesInGame));
         actionsOfTheGame.add(new UpgradeBuilding("upgrade",map,costOfUpgrades,new ArrayList<>(List.of(Farm.INSTANCE))));
         actionsOfTheGame.add(new Buy("buy",costOfItems));
-        actionsOfTheGame.add(new ExchangeWithHarbor("echangeWithHarbor", map,ResourcesInGame));
         Harvest harvest = new Harvest("harvest", map);
 
 
@@ -140,6 +139,7 @@ public class Livrable3Demeter {
                 Action act = (Action) chooseAction.choose("Choisissez une action à effectuer : ",listeJoueurs.get(0).actualizeActions());
                 if (act != null){
                     act.execute(listeJoueurs.get(0));
+                    listeJoueurs.get(0).displayInventory();
                 }
                 harvest.execute(listeJoueurs.get(0));
                 System.out.println(map.getBoard().displayableGrid());
