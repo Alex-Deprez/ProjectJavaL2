@@ -14,6 +14,7 @@ import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
 import gameUtil.listchooser.ChoosePosition;
+import gameUtil.listchooser.ChoosePositionField;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.RandomListChooser;
 import gameUtil.listchooser.util.Input;
@@ -85,6 +86,7 @@ public class AresGame {
         actionsOfTheGame.add(new UpgradeBuilding("upgrade", map, costOfUpgrades, new ArrayList<>(List.of(Army.INSTANCE))));
         actionsOfTheGame.add(new AddSoldier("adding", map));
         actionsOfTheGame.add(new Buy("buy", costOfItems));
+        actionsOfTheGame.add(new Attack("attack", map));
 
         List<AresPlayer> listOfPlayers = new ArrayList<>();
         List<String> nameOfPlayers = new ArrayList<>();
@@ -172,7 +174,7 @@ public class AresGame {
     }
     public static void initializePlayerArmy(AresPlayer player, GameMap map){
         System.out.println("Player " + player.getName() + " : " + " Choose a position for your army");
-        Position position = ChoosePosition.choose(map.getBoard());
+        Position position = ChoosePositionField.choose(map.getBoard());
         player.conquer(Army.INSTANCE, position, map.getIslandName(position));
         Army army = new Army(player);
         army.addSoldiers(1);

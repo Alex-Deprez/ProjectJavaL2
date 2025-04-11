@@ -27,7 +27,7 @@ public class Attack extends Action{
     }
 
     public void execute(ConqueringPlayer player) throws Exception {
-        Position positionAtacked = null;
+        Position positionAttacked = null;
         Position position;
         if (!this.canExecute(player)) {
             System.out.println("You cannot execute this action.");
