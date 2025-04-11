@@ -60,17 +60,17 @@ public class AresGame {
         }
         GameMap map = new GameMap(x, y);
         //Couts
-        EntitiesCost<Building> cost = new EntitiesCost<Building>();
+        EntitiesCost<Building> cost = new EntitiesCost<>();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Army.INSTANCE, new Cost(ADRequirements.ARMY.get()));
         //Divers
         AresRestriction restriction = new AresRestriction(map);
-        ArrayList<Builder> buildings = new ArrayList<Builder>(Arrays.asList(new HarborBuilder(cost, restriction), new ArmyBuilder(cost, restriction)));
+        ArrayList<Builder> buildings = new ArrayList<>(Arrays.asList(new HarborBuilder(cost, restriction), new ArmyBuilder(cost, restriction)));
         ArrayList<Resource> ResourcesInGame = new ArrayList<>(Arrays.asList(Wood.INSTANCE, Wheat.INSTANCE, Sheep.INSTANCE, Ore.INSTANCE));
-        EntitiesCost<Building> costOfUpgrades = new EntitiesCost<Building>();
+        EntitiesCost<Building> costOfUpgrades = new EntitiesCost<>();
         costOfUpgrades.addCost(ArmyCamp.INSTANCE, new Cost(ADRequirements.ARMY_CAMP.get()));
 
-        EntitiesCost<Consumable> costOfItems = new EntitiesCost<Consumable>();
+        EntitiesCost<Consumable> costOfItems = new EntitiesCost<>();
         costOfItems.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
 
 
@@ -106,19 +106,30 @@ public class AresGame {
 
 
         System.out.print("The game has started with this map\n");
-        try {
-            System.out.println(map.getBoard().displayableGrid());
-        } catch (InvalidPositionException e) {
-            System.out.println("Problem with the map the game can't be started please reload the game");
-            System.exit(1);
-        }
+        System.out.println(map.getBoard().displayableGrid());
+
         System.out.println("\nAnd with these players");
         for(int i = 0; i < numberOfPlayers; i++) {
             System.out.println("Player " + (i + 1) + ": " + listOfPlayers.get(i).getName());
         }
+
+        System.out.println("\nEach player need to start with two army");
+        for(int i = 0; i < numberOfPlayers; i++) {
+            initializePlayerArmy(listOfPlayers.get(i),map);
+        }
+        System.out.println(map.getBoard().displayableGrid());
+        System.out.println("The second Army now");
+        for(int i = (numberOfPlayers -1); i >= 0; i--) {
+            initializePlayerArmy(listOfPlayers.get(i),map);
+
+        }
+
         /*
         //Premiere action
         boolean done = false;
+
+
+
         while(!done){
             try {
                 System.out.println("Veuillez placer votre premiere armée");
@@ -155,4 +166,20 @@ public class AresGame {
         }
     }*/
     }
+    public static void initializePlayerArmy(ConqueringPlayer player, GameMap map){
+        System.out.println("Player " + player.getName() + " : " + " Choose a position for your army");
+        Position position = ChoosePosition.choose(map.getBoard());
+        player.conquer(Army.INSTANCE, position, map.getIslandName(position));
+        Army army = new Army(player);
+        army.addSoldiers(1);
+        try {
+            map.getBoard().getCellAt(position).setBuilding(army);
+            System.out.println(map.getBoard().displayableGrid());
+        }
+        catch (InvalidPositionException e) {
+            System.out.println("Problem with the map the game can't be started please reload the game");
+            System.exit(1);
+        }
+    }
+
 }
