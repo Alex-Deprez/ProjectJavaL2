@@ -20,6 +20,7 @@ public abstract class ConqueringPlayer {
     private final Map<Item, Integer> inventory;
     private final Map<String,Integer> conqueredIsland;
     protected List<Action> actions;
+    private int ressourceNeededForExchange;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -31,6 +32,7 @@ public abstract class ConqueringPlayer {
         this.conqueredIsland = new HashMap<>();
         this.inventory = new HashMap<>();
         this.actions = new ArrayList<>();
+        this.ressourceNeededForExchange = 3;
     }
     
     /**
@@ -280,5 +282,20 @@ public abstract class ConqueringPlayer {
         this.actions = allActions;
     }
 
+    public List<Action> actualizeActions() throws Exception {
+        List<Action> actionCanDo = new ArrayList<>();
+        for(Action action : this.actions){
+            if (action.canExecute(this)){
+                actionCanDo.add(action);
+            }
+        }
+        return actionCanDo;
+    }
+
+    public abstract void changeRessourceNeeded();
+
+    public int getRessourceNeededForExchange(){
+        return this.ressourceNeededForExchange;
+    }
 
 }
