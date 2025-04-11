@@ -1,14 +1,16 @@
 package action;
 
 
+import action.builder.ArmyBuilder;
+import action.builder.Builder;
+import action.builder.HarborBuilder;
 import gameUtil.cost.ADRequirements;
 import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
-import gameUtil.item.rules.construction.AresRestriction;
+import action.builder.placementRule.AresRestriction;
 import gameUtil.player.AresPlayer;
 import gameUtil.building.*;
-import map.CreateMap;
 import map.GameMap;
 
 
@@ -94,11 +96,11 @@ public class Livrable3Ares {
         Position position = null;
         AresPlayer p1 = new AresPlayer("Routier", actionsOfTheGame);
         p1.setAllActions(actionsOfTheGame);
-        Army arméeBase = new Army(p1);
-        arméeBase.addSoldiers(5);
-        System.out.println(p1.getControlTerritory());
+        Army armeeBase = new Army(p1);
+        armeeBase.addSoldiers(5);
+        System.out.println(p1.getTerritory());
         System.out.println("test3");
-        
+
         //Premiere action
         boolean done = false;
         while(!done){
@@ -107,10 +109,11 @@ public class Livrable3Ares {
 
                 position = ChoosePosition.choose(map.getBoard());
                 System.out.println("test4");
-                p1.addConqueredPosition(Army.INSTANCE, position);
-                map.getBoard().getCellAt(position).setBuilding(arméeBase);
+                p1.conquer(Army.INSTANCE, position,map.getIslandName(position));
+                map.getBoard().getCellAt(position).setBuilding(armeeBase);
                 System.out.println(p1.getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en " + position);
                 done = true;
+                System.out.println(map.getBoard().displayableGrid());
             } catch (Exception e) {
                 System.out.println("Veuillez entrer une coordonnée valide");
             }
@@ -118,13 +121,9 @@ public class Livrable3Ares {
 
 
         //set Ressources
-        p1.updateControlTerritory(map.getIslandName(position));
-        System.out.println(p1.getControlTerritory());
         for (Resource r : ResourcesInGame) {
             p1.addItem(r, 10);
         }
-
-        System.out.println(p1.getInventory());
 
         //Chooser
         InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();

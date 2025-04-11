@@ -1,10 +1,10 @@
-package action;
+package action.builder;
 
 import gameUtil.biome.Sea;
 import gameUtil.building.Building;
 import gameUtil.building.Harbor;
 import gameUtil.cost.EntitiesCost;
-import gameUtil.item.rules.construction.Restriction;
+import action.builder.placementRule.Restriction;
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 import util.InvalidPositionException;

@@ -13,12 +13,11 @@ import gameUtil.building.*;
  * This player has an inventory of items and a territory that contains conquered positions.
  */
 public abstract class ConqueringPlayer extends Player {
-    
-    private Map<Building, List<Position>> territory;
+
+    private final Map<Building, List<Position>> territory;
     private final Map<Item, Integer> inventory;
-    private  Map<String,Integer> controlTerritory;
+    private final Map<String,Integer> conqueredIsland;
     protected List<Action> actions;
-    private boolean HaveHarbord = false;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -27,7 +26,7 @@ public abstract class ConqueringPlayer extends Player {
     public ConqueringPlayer(String name) {
         super(name);
         this.territory = new HashMap<>();
-        this.controlTerritory = new HashMap<>();
+        this.conqueredIsland = new HashMap<>();
         this.inventory = new HashMap<>();
         this.actions = new ArrayList<>();
     }
@@ -43,11 +42,19 @@ public abstract class ConqueringPlayer extends Player {
     public List<Action> getActions(){ return this.actions;}
 
 
-    public void SetHaveHarbord(boolean HaveHarbord){
-        this.HaveHarbord = HaveHarbord;
+    public int getNumberOf(Building b){
+        Building building = b.generiqueInstance();
+        if(territory.containsKey(building)){
+            return territory.get(building).size();
+        }
+        else
+            return 0;
     }
-    public boolean getHaveHarbord(){
-        return this.HaveHarbord;
+    public boolean haveBuilding(Building building){
+        return getNumberOf(building) > 0;
+    }
+    public boolean hasBuiltOnIsland(String island){
+        return this.conqueredIsland.containsKey(island);
     }
     /**
      * Returns the inventory of items the player owns, mapped to quantities.
@@ -61,8 +68,8 @@ public abstract class ConqueringPlayer extends Player {
      * Return control map of the player
      * @return a map of island to the number of building
      */
-    public Map<String,Integer> getControlTerritory(){
-        return this.controlTerritory;
+    public Map<String,Integer> getConqueredIsland(){
+        return this.conqueredIsland;
     }
     /**
      * Returns the first letter of the player's name, capitalized.
@@ -71,34 +78,36 @@ public abstract class ConqueringPlayer extends Player {
     public String firstLetterName() {
         return ("" + this.getName().charAt(0)).toUpperCase();
     }
-
+    public boolean haveMoreThanTwoBuildingsOnEachIsland(){
+        for(int i : conqueredIsland.values()){
+            if(i<2){
+                return false;
+            }
+        }
+        return true;
+    }
     /**
      * Adds a conquered position to the player's territory under a specific building.
-     * @param bat the building to associate with the position
+     * @param b the building to associate with the position
      * @param position  the position to be added to the territory
      */
-    public void addConqueredPosition(Building bat, Position position) {
-        List<Position> builds=this.territory.get(bat);
-        if(builds != null ){
+    private void addConqueredPosition(Building b, Position position) {
+        Building building = b.generiqueInstance();
+        List<Position> builds = this.territory.get(building);
+        if(builds != null && !builds.contains(position)){
             builds.add(position);
         }
         else{
-            this.territory.put(bat,new ArrayList<Position>());
-            this.territory.get(bat).add(position);
+            List<Position> newList = new ArrayList<>();
+            newList.add(position);
+            this.territory.put(building, newList);
         }
-
     }
 
-    /**
-     * Updates the control of a territory by the player.
-     * @param island the island to update the control of
-     */
-    public void updateControlTerritory(String island){
-        if(controlTerritory.containsKey(island)){
-            controlTerritory.put(island,controlTerritory.get(island)+1);
-        }
-        else{
-            controlTerritory.put(island,1);
+    public void conquer(Building b, Position position,String island) {
+        addConqueredPosition(b, position);
+        if (island != null) {
+            conqueredIsland.compute(island, (_, current) -> current == null ? 1 : current + 1);
         }
     }
 
@@ -108,15 +117,12 @@ public abstract class ConqueringPlayer extends Player {
      * @param position  the position to be removed from the territory
      */
     public void removeConqueredPosition(Building bat, Position position) {
-        List<Position> builds=this.territory.get(bat);
-        if(builds != null ){
+        List<Position> builds = this.territory.get(bat.generiqueInstance());
+        if(builds != null){
             builds.remove(position);
-            if (builds.size() == 0){
-                this.territory.remove(bat.generiqueInstance());
             }
         }
 
-    }
 
     /**
      * Upgrades a conquered position from one building to another.
@@ -144,7 +150,6 @@ public abstract class ConqueringPlayer extends Player {
      * @param number    the number of the item to remove
      */
     public void removeItem(Item item, Integer number) {
-
         this.updateItem(item, -abs(number));
 
     }
@@ -180,9 +185,7 @@ public abstract class ConqueringPlayer extends Player {
     }
 
     public void removeAction(Action action){
-        if (this.actions.contains(action)){
-            this.actions.remove(action);
-        }
+        this.actions.remove(action);
     }
 
     public void setAllActions(List<Action> allActions){

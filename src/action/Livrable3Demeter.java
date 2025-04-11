@@ -1,13 +1,15 @@
 package action;
 
 
+import action.builder.Builder;
+import action.builder.FarmBuilder;
+import action.builder.HarborBuilder;
 import gameUtil.building.*;
 import gameUtil.cost.ADRequirements;
 import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
 import gameUtil.item.*;
-import gameUtil.item.rules.construction.AresRestriction;
-import gameUtil.item.rules.construction.DemeterRestriction;
+import action.builder.placementRule.DemeterRestriction;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.util.Input;
@@ -110,11 +112,12 @@ public class Livrable3Demeter {
                 System.out.println("Veuillez placer votre premiere ferme");
 
                 position = ChoosePosition.choose(map.getBoard());
-                listeJoueurs.get(0).addConqueredPosition(Farm.INSTANCE,position);
+                listeJoueurs.get(0).conquer(Farm.INSTANCE,position, map.getIslandName(position));
                 listeJoueurs.get(0).setAllActions(actionsOfTheGame);
                 map.getBoard().getCellAt(position).setBuilding(farmBase);
                 System.out.println(listeJoueurs.get(0).getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en "+ position);
                 done = true;
+                map.getBoard().displayableGrid();
             } catch (Exception e) {
                 System.out.println("Veuillez entrer une coordonnée valide");
             }

@@ -49,8 +49,7 @@ public class AddSoldier extends Action{
         ((Army) this.map.getBoard().getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
         if(((Army) this.map.getBoard().getCellAt(position).getBuilding()).getNbSoldiers() > 5){
             this.map.getBoard().getCellAt(position).setBuilding(((Army) this.map.getBoard().getCellAt(position).getBuilding()).upgrade());
-            player.addConqueredPosition(ArmyCamp.INSTANCE,position);
-            player.removeConqueredPosition(Army.INSTANCE,position);
+            player.upgradeConqueredPosition(Army.INSTANCE,ArmyCamp.INSTANCE,position);
         }
 
         (player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );
@@ -81,8 +80,7 @@ public class AddSoldier extends Action{
         ((Army) this.map.getBoard().getCellAt(position).getBuilding()).updateSoldiers(nbSoldiers);
         if(((Army) this.map.getBoard().getCellAt(position).getBuilding()).getNbSoldiers() > 5){
             this.map.getBoard().getCellAt(position).setBuilding(((Army) this.map.getBoard().getCellAt(position).getBuilding()).upgrade());
-            player.addConqueredPosition(ArmyCamp.INSTANCE,position);
-            player.removeConqueredPosition(Army.INSTANCE,position);
+            player.upgradeConqueredPosition(Army.INSTANCE,ArmyCamp.INSTANCE,position);
         }
 
         (player).getInventory().replace(Soldier.INSTANCE,(player).getInventory().get(Soldier.INSTANCE) - nbSoldiers );

@@ -1,13 +1,14 @@
-package action;
+package action.builder;
 
 import gameUtil.biome.Sea;
 import gameUtil.building.Building;
 import gameUtil.cost.*;
 import gameUtil.item.Item;
-import gameUtil.item.rules.construction.Restriction;
+import action.builder.placementRule.Restriction;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.player.ConqueringPlayer;
 import util.*;
+import static java.lang.System.exit;
 
 public abstract class Builder {
 
@@ -27,17 +28,24 @@ public abstract class Builder {
 
     public abstract Building createInstance(ConqueringPlayer player);
 
-    public void execute(ConqueringPlayer player, Board board) throws Exception {
+    public void execute(ConqueringPlayer player, Board board)  {
         Position position;
-        boolean isAllowed = false;
+        boolean isAllowed;
         do {
             position = ChoosePosition.choose(board);
             isAllowed = this.restriction.isPlacementAllowed(board, position, player);
-            System.out.println("Est-ce que le placement est autorisé ? " + isAllowed);
+            if(!isAllowed){
+                System.out.println("Le placement n’est pas autorisé. Vérifiez que vous avez saisi les bonnes coordonnées ou que la position respecte les règles.");
+            }
         } while (!isValidPosition(board, position) || !isAllowed);
         Building building = createInstance(player);
-        player.addConqueredPosition(building.generiqueInstance(), position);
-        board.getCellAt(position).setBuilding(building);
+        try {
+            board.getCellAt(position).setBuilding(building);
+        }
+        catch (Exception e) {
+            System.out.println("Problème majeur normalement impossible fin de partie obligatoire ici");
+            exit(1);
+        }
         Cost cost = entitiesCost.getCost(referenceEntity());
         for(Item item : cost.getRequirements().keySet()){
             player.removeItem(item, cost.getRequirements().get(item));
