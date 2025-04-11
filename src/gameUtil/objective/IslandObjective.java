@@ -11,7 +11,19 @@ public class IslandObjective implements Objective {
     }
 
     public boolean isCompleted(ConqueringPlayer player,GameMap map) {
-        return player.getConqueredIsland().size() >= targetIslands;
+        if(player.getConqueredIsland().size() >= targetIslands){
+            for(String island : map.getIslands().keySet()) {
+                if(player.getConqueredIsland().get(island)!= null) {
+                    if (player.getConqueredIsland().get(island) >= map.getIslands().get(island).size()) {
+                        return true; 
+                    } else {
+                        return false; 
+                        
+                    }
+                }
+            }
+        }
+        return false;     
     }
 
     public String toString() {
