@@ -31,9 +31,18 @@ public class AddSoldier extends Action{
         Integer decision;
         int nbSoldiers;
         InteractiveListChooser<Integer> chooser = new InteractiveListChooser<Integer>();
-
+        String allPos;
         do{
-            System.out.println(player.getTerritory());
+            allPos = "";
+            for(Building build : player.getTerritory().keySet()){
+                for(Position pos : player.getTerritory().get(build)){
+                    allPos += pos.toLetters();
+                    allPos += " ";
+                }
+
+
+            }
+            System.out.println(allPos);
             decision = chooser.choose("\"Voulez vous vraiment ajouter des soldats à un batiment ? :\"",options);
             if(decision == null){
                 return ;

@@ -88,6 +88,8 @@ public class AresGame {
         actionsOfTheGame.add(new Buy("buy", costOfItems));
         actionsOfTheGame.add(new Attack("attack", map));
 
+        Harvest harvest = new Harvest("Harvest", map);
+
         List<AresPlayer> listOfPlayers = new ArrayList<>();
         List<String> nameOfPlayers = new ArrayList<>();
         String name = " ";
@@ -166,6 +168,8 @@ public class AresGame {
                 if (act != null) {
                     act.execute(isPlaying);
                 }
+                harvest.execute(isPlaying);
+                isPlaying.displayInventory();
             } catch (Exception e){
                 throw new RuntimeException(e);
             }

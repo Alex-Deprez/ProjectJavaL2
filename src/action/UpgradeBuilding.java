@@ -9,6 +9,7 @@ import gameUtil.listchooser.ChoosePositionOfBuilding;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.ConqueringPlayer;
 import map.GameMap;
+import util.ConvertCoordinates;
 import util.Position;
 
 import java.util.ArrayList;
@@ -45,7 +46,7 @@ public class UpgradeBuilding extends Action{
                     List<Position> posForBuilding = new ArrayList<>(player.getTerritory().get(building));
                     System.out.println(building);
                     for(Position pos : posForBuilding){
-                        allPos += "[" + (char) (pos.getX() + 65) + " " + (char) (pos.getY() + 65) +"]  ";
+                        allPos += ConvertCoordinates.toLetters(pos.getX(), pos.getY());
                     }
                     System.out.println(allPos);
 

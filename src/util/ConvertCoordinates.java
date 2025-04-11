@@ -23,9 +23,9 @@ public class ConvertCoordinates {
 		List<String> result = new ArrayList<>();
         for (int i : new int[] {x, y}) {
             if (i >= 0 && i < 26) {
-                result.add((String) (i + "A"));
+                result.add(Character.toString((char) ('A' + i)));
             } else if (i >= 26 && i < 52) {
-                result.add((String) (i - 26 + "a"));
+                result.add(Character.toString((char) ('A' + i)));
             } else {
                 throw new IllegalArgumentException("Index must be in range 0–51");
             }
