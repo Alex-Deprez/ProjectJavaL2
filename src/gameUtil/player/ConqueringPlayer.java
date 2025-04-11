@@ -12,8 +12,10 @@ import gameUtil.building.*;
  * Represents a player who's capable of conquering territories and managing items.
  * This player has an inventory of items and a territory that contains conquered positions.
  */
-public abstract class ConqueringPlayer extends Player {
-
+public abstract class ConqueringPlayer {
+	
+	
+	private final String name;
     private final Map<Building, List<Position>> territory;
     private final Map<Item, Integer> inventory;
     private final Map<String,Integer> conqueredIsland;
@@ -24,11 +26,19 @@ public abstract class ConqueringPlayer extends Player {
      * @param name the name of the player
      */
     public ConqueringPlayer(String name) {
-        super(name);
+        this.name = name;
         this.territory = new HashMap<>();
         this.conqueredIsland = new HashMap<>();
         this.inventory = new HashMap<>();
         this.actions = new ArrayList<>();
+    }
+    
+    /**
+     * Returns the name of the player.
+     * @return the player's name
+     */
+    public String getName() {
+        return this.name;
     }
 
     /**
