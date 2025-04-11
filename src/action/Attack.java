@@ -59,8 +59,7 @@ public class Attack extends Action{
             if(armyAtacked.getNbSoldiers() == 0){
                 System.out.println("The ennemy base is destroy ");
                 this.map.getBoard().getCellAt(positionAtacked).setBuilding(null);
-                armyAtacked.getPlayer().removeConqueredPosition(armyAtacked.generiqueInstance(), positionAtacked);
-                //Apres rework de comment on ajoute et retire de sposition a un joueur 
+                armyAtacked.getPlayer().destroy(armyAtacked, positionAtacked,map.getIslandName(positionAtacked));
             }
         }else{
             System.out.println("You loose the battle ! ");
@@ -68,7 +67,7 @@ public class Attack extends Action{
             if(army.getNbSoldiers() == 0){
                 System.out.println("Your base is destroy ");
                 this.map.getBoard().getCellAt(position).setBuilding(null);
-                player.removeConqueredPosition(army.generiqueInstance(), position);
+                player.destroy(armyAtacked, position, map.getIslandName(position));
                //idem
             }
         }

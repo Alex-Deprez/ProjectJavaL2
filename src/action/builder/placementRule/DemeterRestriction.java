@@ -1,4 +1,4 @@
-package gameUtil.item.rules.construction;
+package action.builder.placementRule;
 
 import gameUtil.player.ConqueringPlayer;
 import util.Board;

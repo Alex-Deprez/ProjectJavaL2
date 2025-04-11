@@ -1,8 +1,12 @@
 package action;
 
+import action.builder.ArmyBuilder;
+import action.builder.Builder;
+import action.builder.FarmBuilder;
+import action.builder.HarborBuilder;
 import gameUtil.building.*;
 import gameUtil.cost.*;
-import gameUtil.item.rules.construction.DemeterRestriction;
+import action.builder.placementRule.DemeterRestriction;
 import gameUtil.player.AresPlayer;
 import map.GameMap;
 import gameUtil.item.*;

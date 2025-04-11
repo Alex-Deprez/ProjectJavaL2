@@ -1,6 +1,7 @@
 package gameUtil.player;
 
 import action.*;
+import gameUtil.building.Harbor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,7 +72,7 @@ public class DemeterPlayer extends ConqueringPlayer{
                 actionCanDo.add(action);
             }
         }
-        if(this.getHaveHarbord()){
+        if(this.haveBuilding(Harbor.INSTANCE)){
             actionCanDo.removeIf(action -> action.getClass() == Exchange.class);
         }
         else{

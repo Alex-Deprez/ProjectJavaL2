@@ -1,13 +1,11 @@
-package gameUtil.item.rules.construction;
+package action.builder.placementRule;
 
 import gameUtil.player.ConqueringPlayer;
 import util.Board;
 import util.Position;
 
-import javax.swing.*;
-
 public interface Restriction {
-    boolean isPlacementAllowed(Board board, Position position, ConqueringPlayer player) throws Exception;
+    boolean isPlacementAllowed(Board board, Position position, ConqueringPlayer player) ;
 
     void consequence(Board board, Position position, ConqueringPlayer player);
 }
