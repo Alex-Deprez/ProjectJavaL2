@@ -5,9 +5,6 @@ import gameUtil.player.ConqueringPlayer;
 import map.GameMap;
 
 
-
-
-
 /**
  * Represent an action in the game
  * The Action will be used by Players to interact in the game in many ways
@@ -55,7 +52,7 @@ public abstract class Action {
     public abstract boolean canExecute(ConqueringPlayer player) throws Exception;
 
     /**
-     * Wil execute the action rendomly
+     * Will execute the action randomly
      * @param player the player that will execute the action
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
@@ -64,7 +61,12 @@ public abstract class Action {
     public String toString() {
         return this.getName();
     }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if ((obj == null) || !(obj instanceof Action) || (!obj.getClass().getName().equals(this.getClass().getName())) )
+        	return false;
+        Action other = (Action) obj;
+        return this.getName().equals(other.getName());
+    }
 }
-
-
-

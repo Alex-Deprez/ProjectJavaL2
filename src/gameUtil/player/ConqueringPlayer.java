@@ -71,8 +71,7 @@ public abstract class ConqueringPlayer {
         if(territory.containsKey(building)){
             return territory.get(building).size();
         }
-        else
-            return 0;
+        return 0;
     }
 
     /**
@@ -267,7 +266,6 @@ public abstract class ConqueringPlayer {
      * @param action the action to be removed from the player's actions
      */
     public void removeAction(Action action){
-        this.actions.remove(action);
         this.actions.remove(action);
     }
 
