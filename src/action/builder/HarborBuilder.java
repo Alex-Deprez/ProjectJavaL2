@@ -57,7 +57,7 @@ public class HarborBuilder extends Builder {
                 }
             }
         }
-        catch (InvalidPositionException _){}
+        catch (InvalidPositionException e){}
         return false;
     }
     @Override
@@ -65,7 +65,7 @@ public class HarborBuilder extends Builder {
         try{
             return board.getCellAt(position).fieldIsEmpty() && board.getCellAt(position).getBiome() != Sea.INSTANCE && hasSeaAround(board, position);
         }
-        catch (InvalidPositionException _){
+        catch (InvalidPositionException e){
             return false;
         }
 
