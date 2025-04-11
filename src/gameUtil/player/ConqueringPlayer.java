@@ -98,6 +98,8 @@ public abstract class ConqueringPlayer extends Player {
      */
     public Map<String,Integer> getConqueredIsland(){
         return this.conqueredIsland;
+    public Map<String,Integer> getConqueredIsland(){
+        return this.conqueredIsland;
     }
     /**
      * Returns the first letter of the player's name, capitalized.
@@ -113,12 +115,24 @@ public abstract class ConqueringPlayer extends Player {
             }
         }
         return true;
+    }    public boolean haveMoreThanTwoBuildingsOnEachIsland(){
+        for(int i : conqueredIsland.values()){
+            if(i<2){
+                return false;
+            }
+        }
+        return true;
     }
     /**
      * Adds a conquered position to the player's territory under a specific building.
      * @param b the building to associate with the position
+     * @param b the building to associate with the position
      * @param position  the position to be added to the territory
      */
+    private void addConqueredPosition(Building b, Position position) {
+        Building building = b.generiqueInstance();
+        List<Position> builds = this.territory.get(building);
+        if(builds != null && !builds.contains(position)){
     private void addConqueredPosition(Building b, Position position) {
         Building building = b.generiqueInstance();
         List<Position> builds = this.territory.get(building);
@@ -251,6 +265,7 @@ public abstract class ConqueringPlayer extends Player {
      * @param action the action to be removed from the player's actions
      */
     public void removeAction(Action action){
+        this.actions.remove(action);
         this.actions.remove(action);
     }
 
