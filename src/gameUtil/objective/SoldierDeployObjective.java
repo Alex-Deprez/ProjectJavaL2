@@ -44,7 +44,7 @@ public class SoldierDeployObjective implements Objective {
         return currentSoldiers >= targetSoldiers;
     }
 
-    public String ToString(){
+    public String toString(){
         return "You must have to deploy a number of Soldiers (put Soldier in army or army camp), this game , you must have to deploy" + targetSoldiers+ " soldiers";
     }
 }

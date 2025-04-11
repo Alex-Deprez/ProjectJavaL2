@@ -1,7 +1,7 @@
 package game;
 
 import action.*;
-import action.builder.ArmyBuilder;
+import action.builder.*;
 import action.builder.Builder;
 import action.builder.HarborBuilder;
 import action.builder.placementRule.AresRestriction;
@@ -22,9 +22,9 @@ import gameUtil.objective.IslandObjective;
 import gameUtil.objective.Objective;
 import gameUtil.objective.SoldierDeployObjective;
 import gameUtil.player.AresPlayer;
-import gameUtil.player.ConqueringPlayer;
 import map.GameMap;
 import util.InvalidPositionException;
+import util.NonExistentEntityException;
 import util.Position;
 
 import java.util.ArrayList;
@@ -39,7 +39,7 @@ public class AresGame {
     private static final int MAX_Y = 52;
 
     public static void usage() {
-        System.out.println("Enter map size (width and height, both >10), then the number of players (must be 2).");
+        System.out.println("Enter map size (width and height, both >= 10), then the number of players (at least 2).");
         System.out.println("Restart the game.");
         System.exit(1);
     }
@@ -50,12 +50,12 @@ public class AresGame {
         if (args.length != 3) {
             usage();
         }
-        int x, y , numberOfPlayers;
+        int x, y, numberOfPlayers;
         try {
             x = Integer.parseInt(args[0]);
             y = Integer.parseInt(args[1]);
             numberOfPlayers = Integer.parseInt(args[2]);
-            if (x < MIN_X || MAX_X < x || y < MIN_Y || MAX_Y < y || numberOfPlayers > 1) {
+            if (x < MIN_X || MAX_X < x || y < MIN_Y || MAX_Y < y || numberOfPlayers < 2) {
                 usage();
                 return;
             }
@@ -77,7 +77,7 @@ public class AresGame {
 
         EntitiesCost<Consumable> costOfItems = new EntitiesCost<>();
         costOfItems.addCost(SecretWeapon.INSTANCE, new Cost(ADRequirements.SECRET_WEAPON.get()));
-
+        costOfItems.addCost(Soldier.INSTANCE,new Cost(ADRequirements.ARMY.get()));
         //Actions
         List<Action> actionsOfTheGame = new ArrayList<>();
         actionsOfTheGame.add(new Build("build", map, buildings));
@@ -86,7 +86,7 @@ public class AresGame {
         actionsOfTheGame.add(new AddSoldier("adding", map));
         actionsOfTheGame.add(new Buy("buy", costOfItems));
 
-        List<ConqueringPlayer> listOfPlayers = new ArrayList<>();
+        List<AresPlayer> listOfPlayers = new ArrayList<>();
         List<String> nameOfPlayers = new ArrayList<>();
         String name = " ";
         boolean uniqueName;
@@ -111,65 +111,66 @@ public class AresGame {
         System.out.println(map.getBoard().displayableGrid());
 
         System.out.println("\nAnd with these players");
-        for(int i = 0; i < numberOfPlayers; i++) {
+        for (int i = 0; i < numberOfPlayers; i++) {
             System.out.println("Player " + (i + 1) + ": " + listOfPlayers.get(i).getName());
         }
 
         System.out.println("\nEach player need to start with two army");
-        for(int i = 0; i < numberOfPlayers; i++) {
-            initializePlayerArmy(listOfPlayers.get(i),map);
+        for (int i = 0; i < numberOfPlayers; i++) {
+            initializePlayerArmy(listOfPlayers.get(i), map);
         }
         System.out.println(map.getBoard().displayableGrid());
         System.out.println("The second Army now");
-        for(int i = (numberOfPlayers -1); i >= 0; i--) {
-            initializePlayerArmy(listOfPlayers.get(i),map);
+        for (int i = (numberOfPlayers - 1); i >= 0; i--) {
+            initializePlayerArmy(listOfPlayers.get(i), map);
 
         }
 
 
-
         //set Ressources
-        for(ConqueringPlayer player : listOfPlayers) {
+        for (AresPlayer player : listOfPlayers) {
             for (Resource r : ResourcesInGame) {
                 player.addItem(r, 10);
             }
         }
-        for(ConqueringPlayer player : listOfPlayers) {
+        for (AresPlayer player : listOfPlayers) {
             player.displayInventory();
         }
         // mise en place de l'objectif secret
         List<Objective> objectives = new ArrayList<>();
         objectives.add(new ConqueredCellObjective(10));
-        objectives.add(new IslandObjective(20));
-        objectives.add(new SoldierDeployObjective(40));
+        objectives.add(new IslandObjective(4));
+        objectives.add(new SoldierDeployObjective(20));
         Objective objective;
-        RandomListChooser<Objective> randomListChooser =  new RandomListChooser<>();
-        for(ConqueringPlayer player : listOfPlayers) {
-            objective = randomListChooser.choose("Choix d'un objectif aléatoire pour : " + player.getName(), objectives);
+        RandomListChooser<Objective> randomListChooser = new RandomListChooser<>();
+        for (AresPlayer player : listOfPlayers) {
+            objective = randomListChooser.choose("Random choose of your objective : " + player.getName(), objectives);
             player.setObjective(objective);
-            System.out.println("L'objectif de " + player.getName() + " est" + objective.toString());
+            System.out.println( player.getName() + " your objective is :" + objective.toString());
         }
 
 
-        /*
         //Chooser
         InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
+        AresPlayer isPlaying = listOfPlayers.getLast();
 
-
-        try {
-            for (int i = 0; i < 3; i++) {
-                Action act = (Action) chooseAction.choose("Choisissez une action à effectuer : ", p1.actualizeActions());
+        while (!isPlaying.isWinner(map)) {
+            
+            try {
+                isPlaying = nextPlayer(isPlaying, listOfPlayers);
+                System.out.println("Player " + isPlaying.getName() + " it's your turn !");
+                System.out.println("Your objective this game is : " + isPlaying.getObjective());
+                Action act = (Action) chooseAction.choose("Choose the Action to Execute : ", isPlaying.actualizeActions());
                 if (act != null) {
-                    act.execute(p1);
+                    act.execute(isPlaying);
                 }
+            } catch (Exception e){
+                throw new RuntimeException(e);
             }
-            p1.displayInventory();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
-    }*/
+        System.out.println("Player " + isPlaying.getName() + " is the winner !");
     }
-    public static void initializePlayerArmy(ConqueringPlayer player, GameMap map){
+    public static void initializePlayerArmy(AresPlayer player, GameMap map){
         System.out.println("Player " + player.getName() + " : " + " Choose a position for your army");
         Position position = ChoosePosition.choose(map.getBoard());
         player.conquer(Army.INSTANCE, position, map.getIslandName(position));
@@ -183,6 +184,16 @@ public class AresGame {
             System.out.println("Problem with the map the game can't be started please reload the game");
             System.exit(1);
         }
+    }
+    public static AresPlayer nextPlayer(AresPlayer player, List<AresPlayer> listOfPlayer) throws NonExistentEntityException {
+        int i =0;
+        for(AresPlayer AresPlayer : listOfPlayer){
+            if(AresPlayer.equals(player)){
+                return listOfPlayer.get((i + 1) % listOfPlayer.size());    
+            }
+            i++;
+        }
+        throw new NonExistentEntityException("Le joueur suivant n'existe pas");
     }
 
 }

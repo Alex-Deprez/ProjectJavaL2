@@ -27,7 +27,7 @@ public class ConqueredCellObjective implements Objective{
         return conqueredCells >= targetCells;
     }
 
-    public String ToString(){
+    public String toString(){
         return "You must have to conquered a number of Cell (put build on a cell), this game , you must have to conquered" + targetCells+ " cells";
     }
 }
