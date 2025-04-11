@@ -19,4 +19,5 @@ public class PointObjectiveDemeter implements Objective {
             currentPoints+=2;
         }
         return currentPoints >= targetPoints;
+    }
 }
