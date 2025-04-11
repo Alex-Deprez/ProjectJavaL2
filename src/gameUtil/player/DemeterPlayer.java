@@ -8,8 +8,6 @@ import java.util.List;
 
 import static java.lang.Math.abs;
 
-// FIXME
-// TODO finish class
 /**
  * Represent a player made for the Demeter game
  * This player got an objective based on Demeter's objective possibilities
@@ -31,7 +29,7 @@ public class DemeterPlayer extends ConqueringPlayer{
     }
 
     /**
-     * Return the number of points of the plaer
+     * Return the number of points of the player
      * @return the player's points
      */
     public int getNbPoints(){

@@ -34,14 +34,4 @@ public class AresRestriction implements Restriction {
         }
        return false;
     }
-
-    public void consequence(Board board, Position position, ConqueringPlayer player)  {
-        try{
-            player.conquer(board.getCellAt(position).getBuilding().generiqueInstance(),position,islandDetector.getIslandName(position));
-        }
-        catch(InvalidPositionException e){
-            System.out.println("Invalid position, problème majeur fin de partie");
-            exit(1);
-        }
-    }
 }

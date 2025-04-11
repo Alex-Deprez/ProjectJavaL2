@@ -2,7 +2,6 @@ package gameUtil.player;
 
 
 import action.Action;
-import action.Build;
 
 import gameUtil.item.Soldier;
 
@@ -15,7 +14,6 @@ import java.util.List;
  * And a number of soldiers initialized to 30 
  */
 
-// TODO start & finish class, based on the same pattern as demeter player
 public class AresPlayer extends ConqueringPlayer{
 
     /**

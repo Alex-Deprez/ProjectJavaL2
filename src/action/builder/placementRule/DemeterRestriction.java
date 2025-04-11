@@ -12,6 +12,5 @@ public class DemeterRestriction implements Restriction {
         return true;
     }
 
-    @Override
-    public void consequence(Board board, Position position, ConqueringPlayer player) {}
+
 }

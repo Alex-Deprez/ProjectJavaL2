@@ -20,7 +20,7 @@ public class Build extends Action {
     }
 
     public void execute(ConqueringPlayer player) {
-        List<Builder> availableBuilders = getAvailableBuilders(player, map.getBoard());
+        List<Builder> availableBuilders = getAvailableBuilders(player,map.getBoard());
         try {
             System.out.println(map.getBoard().displayableGrid());
 
@@ -37,7 +37,7 @@ public class Build extends Action {
         if (chosenBuilder == null) {
             return;
         }
-        chosenBuilder.execute(player, map.getBoard());
+        chosenBuilder.execute(player, map);
     }
 
     /**
