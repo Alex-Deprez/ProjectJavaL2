@@ -7,9 +7,9 @@ import java.util.List;
  */
 public class Board {
 
-    private int xAxis;
-    private int yAxis;
-    private Cell[][] grid;
+    private final int xAxis;
+    private final int yAxis;
+    private final Cell[][] grid;
 
     /**
      * Constructs a Board with the specified dimensions.
