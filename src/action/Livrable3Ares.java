@@ -49,12 +49,10 @@ public class Livrable3Ares {
             Livrable3Ares.usage();
         }
 
-        System.out.println("Test1");
         GameMap map = new GameMap(x, y);
 
 
         try {
-            System.out.println("test2");
             System.out.println(map.getBoard().displayableGrid());
 
         } catch (Exception e) {
@@ -99,7 +97,6 @@ public class Livrable3Ares {
         Army armeeBase = new Army(p1);
         armeeBase.addSoldiers(5);
         System.out.println(p1.getTerritory());
-        System.out.println("test3");
 
         //Premiere action
         boolean done = false;
@@ -108,7 +105,6 @@ public class Livrable3Ares {
                 System.out.println("Veuillez placer votre premiere armée");
 
                 position = ChoosePosition.choose(map.getBoard());
-                System.out.println("test4");
                 p1.conquer(Army.INSTANCE, position,map.getIslandName(position));
                 map.getBoard().getCellAt(position).setBuilding(armeeBase);
                 System.out.println(p1.getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en " + position);

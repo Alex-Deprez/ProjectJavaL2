@@ -1,7 +1,5 @@
 package gameUtil.listchooser;
 
-import gameUtil.player.ConqueringPlayer;
-
 import java.util.List;
 
 import gameUtil.biome.Sea;
@@ -14,7 +12,7 @@ import util.Position;
 /**
  * Represent a class to make the player choose a position
  */
-public class ChoosePositionUpgrade extends ChoosePosition{
+public class ChoosePositionOfBuilding extends ChoosePosition{
 	
 	/*public ChoosePositionUpgrade(ConqueringPlayer player) {
 		super(player);
@@ -28,7 +26,7 @@ public class ChoosePositionUpgrade extends ChoosePosition{
 	}
 	
 	protected static void demande() {
-		System.out.println("Entrez les coordonnées (x, y) pour ameliorer le bâtiment :");
+		System.out.println("Entrez les coordonnées (x, y) d'un batiment le bâtiment :");
 	}
 	
 	protected static boolean condition(Board board, Position position) throws InvalidPositionException{

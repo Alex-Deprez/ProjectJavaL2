@@ -4,7 +4,7 @@ package action;
 import gameUtil.building.*;
 import gameUtil.item.Soldier;
 import gameUtil.listchooser.ChooseAmountArmy;
-import gameUtil.listchooser.ChoosePositionUpgrade;
+import gameUtil.listchooser.ChoosePositionOfBuilding;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.RandomListChooser;
 import gameUtil.player.ConqueringPlayer;
@@ -39,8 +39,8 @@ public class AddSoldier extends Action{
                 return ;
             }
 
-            ChoosePositionUpgrade choosePositionUpgrade = new ChoosePositionUpgrade();
-            position = choosePositionUpgrade.choose(map.getBoard());
+            ChoosePositionOfBuilding ChoosePositionOfBuilding = new ChoosePositionOfBuilding();
+            position = gameUtil.listchooser.ChoosePositionOfBuilding.choose(map.getBoard());
 
 
         }while(!player.getTerritory().get(Army.INSTANCE).contains(position));
@@ -70,8 +70,8 @@ public class AddSoldier extends Action{
                 return ;
             }
 
-            ChoosePositionUpgrade choosePositionUpgrade = new ChoosePositionUpgrade();
-            position = choosePositionUpgrade.choose(map.getBoard());
+            ChoosePositionOfBuilding ChoosePositionOfBuilding = new ChoosePositionOfBuilding();
+            position = gameUtil.listchooser.ChoosePositionOfBuilding.choose(map.getBoard());
 
 
         }while(!player.getTerritory().get(Army.INSTANCE).contains(position));

@@ -1,5 +1,6 @@
 package action;
 
+import action.builder.HarborBuilder;
 import gameUtil.biome.Forest;
 import gameUtil.biome.Sea;
 import gameUtil.building.Building;
@@ -53,7 +54,7 @@ public class BuilderHarborTest {
         entitiesCost.addCost(Harbor.INSTANCE, harborCost);
         entitiesCost.addCost(Farm.INSTANCE, farmCost);
 
-        harborBuilder = new HarborBuilder(entitiesCost);
+        harborBuilder = new HarborBuilder(entitiesCost,null);
     }
 
     @Test

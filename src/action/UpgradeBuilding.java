@@ -5,7 +5,7 @@ import gameUtil.building.Building;
 
 
 import gameUtil.cost.EntitiesCost;
-import gameUtil.listchooser.ChoosePositionUpgrade;
+import gameUtil.listchooser.ChoosePositionOfBuilding;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.player.ConqueringPlayer;
 import map.GameMap;
@@ -23,7 +23,7 @@ public class UpgradeBuilding extends Action{
      * Create an Action UpgradeBuilding with a name
      *
      * @param name  the name of the Action
-     * @param map.getBoard()
+     * @param map the map of the game
      */
     public UpgradeBuilding(String name, GameMap map, EntitiesCost<Building> upgradeCost,List<Building> upgradableBuildings) {
         super(name, map);
@@ -57,7 +57,7 @@ public class UpgradeBuilding extends Action{
             }
 
             
-            position =  ChoosePositionUpgrade.choose(map.getBoard());
+            position =  ChoosePositionOfBuilding.choose(map.getBoard());
 
 
         }while(!this.upgradableBuildings.contains(this.map.getBoard().getCellAt(position).getBuilding()) && this.map.getBoard().getCellAt(position).getBuilding().getPlayer() != player);
