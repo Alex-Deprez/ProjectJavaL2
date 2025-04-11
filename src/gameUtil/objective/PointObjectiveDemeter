@@ -20,4 +20,8 @@ public class PointObjectiveDemeter implements Objective {
         }
         return currentPoints >= targetPoints;
     }
+
+    public String toString() {
+        return "You must have "+ targetPoints + " points";
+    }
 }

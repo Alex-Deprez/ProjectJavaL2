@@ -18,23 +18,33 @@ public class SoldierDeployObjective {
     public boolean isCompleted(ConqueringPlayer player, GameMap map) {
         int currentSoldiers = 0;
         List<Position> territory = player.getTerritory().get(Army.INSTANCE);
-        for (Position soldiers : territory) {
-            try{
-                Army b = (Army) map.getBoard().getCellAt(soldiers).getBuilding();
-                currentSoldiers += b.getNbSoldiers();
-            }catch(Exception e){
-                System.out.println("Error in SoldierDeployObjective: " + e.getMessage());
+        
+        if(territory != null){
+            for (Position soldiers : territory) {
+                try{
+                    Army b = (Army) map.getBoard().getCellAt(soldiers).getBuilding();
+                    currentSoldiers += b.getNbSoldiers();
+                }catch(Exception e){
+                    System.out.println("Error in SoldierDeployObjective: " + e.getMessage());
+                }
             }
         }
+        
         territory = player.getTerritory().get(ArmyCamp.INSTANCE);
-        for (Position soldiers : territory) {
-            try{
-                Army b = (Army) map.getBoard().getCellAt(soldiers).getBuilding();
-                currentSoldiers += b.getNbSoldiers();
-            }catch(Exception e){
-                System.out.println("Error in SoldierDeployObjective: " + e.getMessage());
+        if(territory != null){
+            for (Position soldiers : territory) {
+                try{
+                    ArmyCamp b = (ArmyCamp) map.getBoard().getCellAt(soldiers).getBuilding();
+                    currentSoldiers += b.getNbSoldiers();
+                }catch(Exception e){
+                    System.out.println("Error in SoldierDeployObjective: " + e.getMessage());
+                }
             }
         }
         return currentSoldiers >= targetSoldiers;
+    }
+
+    public String ToString(){
+        return "You must have to deploy a number of Soldiers (put Soldier in army or army camp), this game , you must have to deploy" + targetSoldiers+ " soldiers";
     }
 }
