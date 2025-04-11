@@ -16,6 +16,10 @@ import gameUtil.item.*;
 import gameUtil.listchooser.ChoosePosition;
 import gameUtil.listchooser.InteractiveListChooser;
 import gameUtil.listchooser.util.Input;
+import gameUtil.objective.ConqueredCellObjective;
+import gameUtil.objective.IslandObjective;
+import gameUtil.objective.Objective;
+import gameUtil.objective.SoldierDeployObjective;
 import gameUtil.player.AresPlayer;
 import gameUtil.player.ConqueringPlayer;
 import map.GameMap;
@@ -82,7 +86,6 @@ public class AresGame {
         actionsOfTheGame.add(new UpgradeBuilding("upgrade", map, costOfUpgrades, new ArrayList<>(List.of(Army.INSTANCE))));
         actionsOfTheGame.add(new AddSoldier("adding", map));
         actionsOfTheGame.add(new Buy("buy", costOfItems));
-        Position position = null;
 
         List<ConqueringPlayer> listOfPlayers = new ArrayList<>();
         List<String> nameOfPlayers = new ArrayList<>();
@@ -124,31 +127,26 @@ public class AresGame {
 
         }
 
-        /*
-        //Premiere action
-        boolean done = false;
 
 
-
-        while(!done){
-            try {
-                System.out.println("Veuillez placer votre premiere armée");
-                position = ChoosePosition.choose(map.getBoard());
-                System.out.println("test4");
-                p1.conquer(Army.INSTANCE, position,map.getIslandName(position));
-                map.getBoard().getCellAt(position).setBuilding(armeeBase);
-                System.out.println(p1.getName() + " a construit " + map.getBoard().getCellAt(position).getBuilding().getName() + " en " + position);
-                done = true;
-                System.out.println(map.getBoard().displayableGrid());
-            } catch (Exception e) {
-                System.out.println("Veuillez entrer une coordonnée valide");
+        //set Ressources
+        for(ConqueringPlayer player : listOfPlayers) {
+            for (Resource r : ResourcesInGame) {
+                player.addItem(r, 10);
             }
         }
-        //set Ressources
-        for (Resource r : ResourcesInGame) {
-            p1.addItem(r, 10);
+        for(ConqueringPlayer player : listOfPlayers) {
+            player.displayInventory();
         }
+        // mise en place de l'objectif secret
+        List<Objective> objectives = new ArrayList<>();
+        objectives.add(new ConqueredCellObjective(10));
+        objectives.add(new IslandObjective(20));
+        objectives.add(new SoldierDeployObjective(40));
 
+
+
+        /*
         //Chooser
         InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
 
