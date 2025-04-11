@@ -1,8 +1,6 @@
 package gameUtil.listchooser;
 
 import gameUtil.listchooser.util.ScannerSingleton;
-import gameUtil.player.ConqueringPlayer;
-import gameUtil.biome.Sea;
 import util.Board;
 import util.ConvertCoordinates;
 import util.InvalidPositionException;
@@ -18,12 +16,6 @@ import java.util.Scanner;
  */
 public class ChoosePosition {
 	
-	//private ConqueringPlayer player;
-	
-	/*public ChoosePosition(ConqueringPlayer player) {
-		this.player = player;
-	}*/
-	
 	/**
 	 * Send a message giving input indication
 	 */
@@ -36,11 +28,11 @@ public class ChoosePosition {
 	 * Send a message indicating a problem in the given position
 	 */
 	protected static void badField() {
-		System.out.println("La position choisie pour ce bâtiment doit être sur un biome terrestre et sur une position non occupé par un autre bâtiment");
+		System.out.println("La position choisie doit être une position non occupée");
 	}
 
 	protected static void demande() {
-		System.out.println("Entrez les coordonnées (x, y) pour placer le bâtiment :");
+		System.out.println("Entrez les coordonnées (x, y) de la position souhaitée :");
 	}
 	
 	protected static String[] read(){
@@ -91,8 +83,8 @@ public class ChoosePosition {
         return position;
     }
 	
-	private static  boolean condition(Board board, Position position) throws InvalidPositionException{
-		return board.getCellAt(position).getBiome() == Sea.INSTANCE || !board.getCellAt(position).fieldIsEmpty();
+	protected static boolean condition(Board board, Position position) throws InvalidPositionException{
+		return !board.getCellAt(position).fieldIsEmpty();
 	}
 	
 }
