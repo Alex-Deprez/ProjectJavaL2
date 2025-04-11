@@ -3,6 +3,9 @@ package gameUtil.player;
 import action.Action;
 import util.*;
 import gameUtil.item.*;
+import gameUtil.objective.Objective;
+import map.GameMap;
+
 import java.util.*;
 import static java.lang.Math.abs;
 import gameUtil.building.*;
@@ -21,6 +24,7 @@ public abstract class ConqueringPlayer {
     private final Map<String,Integer> conqueredIsland;
     protected List<Action> actions;
     private int ressourceNeededForExchange;
+    protected Objective objective;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -33,6 +37,7 @@ public abstract class ConqueringPlayer {
         this.inventory = new HashMap<>();
         this.actions = new ArrayList<>();
         this.ressourceNeededForExchange = 3;
+        this.objective = null;
     }
     
     /**
@@ -60,6 +65,35 @@ public abstract class ConqueringPlayer {
         return this.actions;
     }
 
+    /**
+     * Retrieves the objective of the player.
+     *
+     * @return the player's objective, or null if not set.
+     */
+    public Objective getObjective() {
+        return this.objective;
+    }
+
+    /**
+     * Sets the objective for the player.
+     *
+     * @param objective the objective to be assigned to the player.
+     */
+    public void setObjective(Objective objective) {
+        this.objective = objective;
+    }
+
+    /**
+     * check if the player is the winner
+     * @param map the game map
+     * @return true if the player is the winner, false otherwise
+     */
+    public boolean isWinner(GameMap map){
+        if(this.objective != null){
+            return this.objective.isCompleted(this, map);
+        }
+        return false;
+    }
 
     /**
      * Retrieves the number of instances of a specific type of building in the player's territory.
