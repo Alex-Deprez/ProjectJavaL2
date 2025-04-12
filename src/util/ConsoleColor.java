@@ -9,20 +9,20 @@ public class ConsoleColor {
     /**
      * Reset
      */
-    public static final String RESET = "\033[0m";  // Text color reset
+    public static final String RESET = "\u001B[0m";  // Text color reset
 
     
     /**
      * Regular Colors
      */
-    public static final String BLACK = "\033[0;30m";   // BLACK
-    public static final String RED = "\033[0;31m";     // RED
-    public static final String GREEN = "\033[0;32m";   // GREEN
-    public static final String YELLOW = "\033[0;33m";  // YELLOW
-    public static final String BLUE = "\033[0;34m";    // BLUE
-    public static final String PURPLE = "\033[0;35m";  // PURPLE
-    public static final String CYAN = "\033[0;36m";    // CYAN
-    public static final String WHITE = "\033[0;37m";   // WHITE
+    public static final String BLACK  = "\u001B[30m";
+    public static final String RED    = "\u001B[31m";
+    public static final String GREEN  = "\u001B[32m";
+    public static final String YELLOW = "\u001B[33m";
+    public static final String BLUE   = "\u001B[34m";
+    public static final String PURPLE = "\u001B[35m";
+    public static final String CYAN   = "\u001B[36m";
+    public static final String WHITE  = "\u001B[37m";
 
     /**
      * Bold
@@ -51,26 +51,26 @@ public class ConsoleColor {
     /**
      * Background
      */
-    public static final String BLACK_BG = "\033[40m";  // BLACK
-    public static final String RED_BG = "\033[41m";    // RED
-    public static final String GREEN_BG = "\033[42m";  // GREEN
-    public static final String YELLOW_BG = "\033[43m"; // YELLOW
-    public static final String BLUE_BG = "\033[44m";   // BLUE
-    public static final String PURPLE_BG = "\033[45m"; // PURPLE
-    public static final String CYAN_BG = "\033[46m";   // CYAN
-    public static final String WHITE_BG = "\033[47m";  // WHITE
+    public static final String BLACK_BG  = "\u001B[40m";
+    public static final String RED_BG    = "\u001B[41m";
+    public static final String GREEN_BG  = "\u001B[42m";
+    public static final String YELLOW_BG = "\u001B[43m";
+    public static final String BLUE_BG   = "\u001B[44m";
+    public static final String PURPLE_BG = "\u001B[45m";
+    public static final String CYAN_BG   = "\u001B[46m";
+    public static final String WHITE_BG  = "\u001B[47m";
 
     /**
      * High Intensity
      */
-    public static final String BLACK_BRIGHT = "\033[0;90m";  	// BLACK
-    public static final String RED_BRIGHT = "\033[0;91m";    	// RED
-    public static final String GREEN_BRIGHT = "\033[0;92m";  	// GREEN
-    public static final String YELLOW_BRIGHT = "\033[0;93m"; 	// YELLOW
-    public static final String BLUE_BRIGHT = "\033[0;94m";   	// BLUE
-    public static final String PURPLE_BRIGHT = "\033[0;95m"; 	// PURPLE
-    public static final String CYAN_BRIGHT = "\033[0;96m";   	// CYAN
-    public static final String WHITE_BRIGHT = "\033[0;97m";  	// WHITE
+    public static final String BLACK_BRIGHT  = "\u001B[90m";
+    public static final String RED_BRIGHT    = "\u001B[91m";
+    public static final String GREEN_BRIGHT  = "\u001B[92m";
+    public static final String YELLOW_BRIGHT = "\u001B[93m";
+    public static final String BLUE_BRIGHT   = "\u001B[94m";
+    public static final String PURPLE_BRIGHT = "\u001B[95m";
+    public static final String CYAN_BRIGHT   = "\u001B[96m";
+    public static final String WHITE_BRIGHT  = "\u001B[97m";
 
     /**
      * Bold High Intensity
@@ -87,12 +87,21 @@ public class ConsoleColor {
     /**
      * High Intensity backgrounds
      */
-    public static final String BLACK_BG_BRIGHT = "\033[0;100m";	// BLACK
-    public static final String RED_BG_BRIGHT = "\033[0;101m";	// RED
-    public static final String GREEN_BG_BRIGHT = "\033[0;102m";	// GREEN
-    public static final String YELLOW_BG_BRIGHT = "\033[0;103m";// YELLOW
-    public static final String BLUE_BG_BRIGHT = "\033[0;104m";	// BLUE
-    public static final String PURPLE_BG_BRIGHT = "\033[0;105m";// PURPLE
-    public static final String CYAN_BG_BRIGHT = "\033[0;106m";  // CYAN
-    public static final String WHITE_BG_BRIGHT = "\033[0;107m"; // WHITE
+    public static final String BLACK_BG_BRIGHT  = "\u001B[100m";
+    public static final String RED_BG_BRIGHT    = "\u001B[101m";
+    public static final String GREEN_BG_BRIGHT  = "\u001B[102m";
+    public static final String YELLOW_BG_BRIGHT = "\u001B[103m";
+    public static final String BLUE_BG_BRIGHT   = "\u001B[104m";
+    public static final String PURPLE_BG_BRIGHT = "\u001B[105m";
+    public static final String CYAN_BG_BRIGHT   = "\u001B[106m";
+    public static final String WHITE_BG_BRIGHT  = "\u001B[107m";
+
+
+    public static final String[] FOREGROUNDS = {
+       BLACK,RED,GREEN,YELLOW,
+       BLUE,PURPLE,CYAN,WHITE,
+       BLACK_BRIGHT,RED_BRIGHT,GREEN_BRIGHT,YELLOW_BRIGHT,
+       BLUE_BRIGHT,PURPLE_BRIGHT,CYAN_BRIGHT,WHITE_BRIGHT 
+      };
+    
 }

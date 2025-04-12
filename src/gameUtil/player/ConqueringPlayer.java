@@ -25,6 +25,7 @@ public abstract class ConqueringPlayer {
     protected List<Action> actions;
     private int ressourceNeededForExchange;
     protected Objective objective;
+    private  String color;
 
     /**
      * Constructs a ConqueringPlayer with the specified name.
@@ -45,9 +46,15 @@ public abstract class ConqueringPlayer {
      * @return the player's name
      */
     public String getName() {
-        return this.name;
+        return this.name ;
+    }
+    public String getColor(){
+        return this.color;
     }
 
+    public void setColor(String color){
+        this.color = color;
+    }
     /**
      * Returns the territory of the player, organized by building and positions.
      * @return a map of buildings to lists of positions

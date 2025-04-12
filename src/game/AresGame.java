@@ -24,6 +24,7 @@ import gameUtil.objective.Objective;
 import gameUtil.objective.SoldierDeployObjective;
 import gameUtil.player.AresPlayer;
 import map.GameMap;
+import util.ConsoleColor;
 import util.InvalidPositionException;
 import util.NonExistentEntityException;
 import util.Position;
@@ -103,6 +104,7 @@ public class AresGame {
                 if (!nameOfPlayers.contains(name)) {
                     nameOfPlayers.add(name);
                     listOfPlayers.add(new AresPlayer(name, actionsOfTheGame));
+                    listOfPlayers.get(i).setColor(ConsoleColor.FOREGROUNDS[i% ConsoleColor.FOREGROUNDS.length]);
                     uniqueName = true;
                 } else {
                     System.out.println("Player names must be unique.");

@@ -89,12 +89,16 @@ public class Cell {
         if (this.biome == null) {
         	str += "  ";
         } else {
+            str = this.getBiome().getBgColor() ;
             if (this.building != null) {
-                str += this.getBuilding().getPlayer().getName().charAt(0) + " "; //building symbol
+                str += this.getBuilding().getPlayer().getColor();
+                str += this.getBuilding().getPlayer().getName().charAt(0)+ " "; //building symbol
             } else {
+                
             	str += "  ";
             }
-            str = this.getBiome().getBgColor() + str + ConsoleColor.RESET;
+            
+            str += ConsoleColor.RESET;
         }
         return str;
     }
