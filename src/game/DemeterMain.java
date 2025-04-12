@@ -57,7 +57,7 @@ public class DemeterMain {
     }
 
     public static void main(String[] args) {
-        System.out.println("Starting AresGame");
+        System.out.println("Starting DemeterGame");
 
         if (args.length != 3) {
             usage();
@@ -77,7 +77,7 @@ public class DemeterMain {
         }
         GameMap map = new GameMap(x, y);
         //Couts
-        EntitiesCost<Building> cost = new EntitiesCost<>();
+        EntitiesCost<Building> cost = new EntitiesCost<Building>();
         cost.addCost(Harbor.INSTANCE, new Cost(ADRequirements.HARBOR.get()));
         cost.addCost(Farm.INSTANCE, new Cost(ADRequirements.FARM.get()));
         //Divers
@@ -96,7 +96,6 @@ public class DemeterMain {
         actionsOfTheGame.add(new Exchange("echange", map, ResourcesInGame));
         actionsOfTheGame.add(new UpgradeBuilding("upgrade", map, costOfUpgrades, new ArrayList<>(List.of(Farm.INSTANCE))));
         actionsOfTheGame.add(new Buy("buy", costOfItems));
-        actionsOfTheGame.add(new Attack("attack", map));
 
         Harvest harvest = new Harvest("Harvest", map);
 
@@ -155,7 +154,6 @@ public class DemeterMain {
         Objective objective = new PointObjectiveDemeter(12);
         for (DemeterPlayer player : listOfPlayers) {
             player.setObjective(objective);
-            
         }
         System.out.println( " To win the game  :" + objective.toString());
 

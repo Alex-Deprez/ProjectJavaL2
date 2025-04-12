@@ -3,10 +3,8 @@ package gameUtil.player;
 import action.*;
 import gameUtil.building.Harbor;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import static java.lang.Math.abs;
 
 /**
  * Represent a player made for the Demeter game
@@ -15,9 +13,8 @@ import static java.lang.Math.abs;
  */
 public class DemeterPlayer extends ConqueringPlayer{
 	
-	//Objective objective;
-    int nbPoints;
-    private List<Action> actions;
+
+   
     private int ressourceNeededForExchange;
     /**
      * Constructs a Demeter player with the specified name and put the number of points to 0.
@@ -25,44 +22,8 @@ public class DemeterPlayer extends ConqueringPlayer{
      */
     public DemeterPlayer(String name,List<Action> actions){
         super(name);
-        this.nbPoints = 0;
         this.actions = actions;
         this.ressourceNeededForExchange = 3;
-    }
-
-    /**
-     * Return the number of points of the player
-     * @return the player's points
-     */
-    public int getNbPoints(){
-        return this.nbPoints;
-
-    }
-
-    /**
-     * Adds point to the player.
-     * The number of point added cannot be negative.
-     * @param nb the number of point to add
-     */
-    public void addPoints(int nb) {
-        this.updatePoints(abs(nb));
-    }
-
-   /**
-     * Removes point from the Player .
-     * The number of point removed cannot be negative.
-     * @param nb the number of Point to remove
-     */
-    public void removePoints(int nb) {
-        this.updatePoints(-abs(nb));
-    }
-
-    /**
-     * Updates the number of point of player.
-     * @param nb the number of point to update (can be positive or negative)
-     */
-    private void updatePoints(int nb) {
-        this.nbPoints += nb;
     }
 
 
