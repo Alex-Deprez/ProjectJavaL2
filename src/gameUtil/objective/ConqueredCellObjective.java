@@ -28,6 +28,6 @@ public class ConqueredCellObjective implements Objective{
     }
 
     public String toString(){
-        return "You must have to conquered a number of Cell (put build on a cell), this game , you must have to conquered" + targetCells+ " cells";
+        return "You must have to conquered a number of Cell (put build on a cell), this game , you need to conquer " + targetCells+ " cells";
     }
 }

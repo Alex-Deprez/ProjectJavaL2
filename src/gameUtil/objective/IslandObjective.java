@@ -27,7 +27,7 @@ public class IslandObjective implements Objective {
     }
 
     public String toString() {
-        return "You have to be on  "+ targetIslands + " islands";
+        return "You have to be on "+ targetIslands + " islands";
     }
 
 }

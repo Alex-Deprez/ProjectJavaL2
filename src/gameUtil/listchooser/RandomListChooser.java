@@ -25,12 +25,7 @@ public class RandomListChooser<T> implements ListChooser<T> {
 			return null;
 		}
 		System.out.println(msg);
-		System.out.print("[0 - none");
-		int index = 1;
-		for (T element : list) {
-			System.out.print(", " + (index++) + " - " + element);
-		}
-		System.out.println("]");
+
 		return list.get(random.nextInt(list.size()));
 	}
 
