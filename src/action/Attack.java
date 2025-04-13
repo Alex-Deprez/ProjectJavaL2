@@ -45,14 +45,16 @@ public class Attack extends Action{
         }while(positionAttacked == null);
         System.out.println(position.toString()+ " est la position de l'armée qui va attaquer");
         Army army = (Army) this.map.getBoard().getCellAt(position).getBuilding();
-        System.out.println("You have " + nbDes(army));
+        int nbDesArmyAttacker = nbDes(army);
+        System.out.println("You have " + nbDesArmyAttacker + " dés");
         Army armyAttacked = (Army) this.map.getBoard().getCellAt(positionAttacked).getBuilding();
-        System.out.println(armyAttacked.getPlayer().getName() +" have " + nbDes(armyAttacked));
+        int nbDesArmyAttacked = nbDes(armyAttacked);
+        System.out.println(armyAttacked.getPlayer().getName() +" have " + nbDesArmyAttacked);
         
 
         System.out.println("L'armée de " + player.getName() + " attaque l'armée de " + armyAttacked.getPlayer().getName());
-        int score = scores(army);
-        int scoreadv = scores(armyAttacked);
+        int score = scores(army,nbDesArmyAttacker);
+        int scoreadv = scores(armyAttacked,nbDesArmyAttacked);
         System.out.println("Score de l'armée de " + player.getName() + " : " + score);
         System.out.println("Score de l'armée de " + armyAttacked.getPlayer().getName() + " : " + scoreadv);
         if (score >scoreadv){
@@ -123,21 +125,27 @@ public class Attack extends Action{
             nbDes += 3;
         }
         if (building.getPlayer().getInventory().get(SecretWeapon.INSTANCE) != null){
-            InteractiveListChooser<String> list = new InteractiveListChooser<String>();
-            String rep = list.choose("Voulez vous utilisé une armes secrete ? ",new ArrayList<>(Arrays.asList("Oui")));
-            if(rep != null){
-                nbDes++;
-                building.getPlayer().removeItem(SecretWeapon.INSTANCE,1 );
+            if(building.getPlayer().getInventory().get(SecretWeapon.INSTANCE) != 0){
+                InteractiveListChooser<String> list = new InteractiveListChooser<String>();
+                String rep = list.choose(building.getPlayer().getName() + " voulez vous utiliser une arme secrete ? ",new ArrayList<>(Arrays.asList("Oui")));
+                if(rep != null){
+                    nbDes++;
+                    building.getPlayer().removeItem(SecretWeapon.INSTANCE,1 );
+                }
             }
+
         }
         
         return nbDes;
     }
 
-    private int scores(Army building){
+    private int scores(Army building,int nbDes){
         int score = 0;
-        for (int i =0; i < nbDes(building); i++){
-            score += Math.floor(Math.random() * 6 + 1);
+        int scoreActu = 0;
+        for (int i =0; i < nbDes; i++){
+            scoreActu = (int) Math.floor(Math.random() * 6 + 1);
+            score += scoreActu;
+            System.out.println(building.getPlayer().getName() + " got " + scoreActu);
         }
         return score;
     }
