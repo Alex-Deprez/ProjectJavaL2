@@ -56,7 +56,7 @@ public class BuildTest {
         FarmBuilder farmBuilder = new FarmBuilder(entCost,null);
         List<Builder> builders = List.of(harborBuilder,farmBuilder);
 
-        buildAction = new Build("build", map ,builders);
+        buildAction = new Build("build", map ,builders,true);
     }
 
     @Test

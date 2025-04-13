@@ -38,7 +38,7 @@ public class MainTempAction {
         FarmBuilder f1 = new FarmBuilder(costBuilding,restriction);
         ArrayList<Builder> Liste = new ArrayList<Builder>(Arrays.asList(a1, h1, f1));
 
-        Build placeB1= new Build("place",board,Liste);
+        Build placeB1= new Build("place",board,Liste,true);
 
         EntitiesCost<Consumable> costConsumable = new EntitiesCost<Consumable>();
         costConsumable.addCost(Thief.INSTANCE, new Cost(ADRequirements.THIEF.get()));

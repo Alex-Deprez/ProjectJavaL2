@@ -82,7 +82,7 @@ public class Livrable3Ares {
         //Actions
         List<Action> actionsOfTheGame = new ArrayList<>();
 
-        actionsOfTheGame.add(new Build("build", map, buildings));
+        actionsOfTheGame.add(new Build("build", map, buildings,true));
         //fixe quand on modifira BuildWithRestriction
         actionsOfTheGame.add(new Exchange("echange", map, ResourcesInGame));
         actionsOfTheGame.add(new UpgradeBuilding("upgrade", map, costOfUpgrades, new ArrayList<>(List.of(Army.INSTANCE))));

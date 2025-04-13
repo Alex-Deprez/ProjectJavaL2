@@ -92,7 +92,7 @@ public class DemeterMain {
         
         //Actions
         List<Action> actionsOfTheGame = new ArrayList<>();
-        actionsOfTheGame.add(new Build("build", map, buildings));
+        actionsOfTheGame.add(new Build("build", map, buildings,true));
         actionsOfTheGame.add(new Exchange("echange", map, ResourcesInGame));
         actionsOfTheGame.add(new UpgradeBuilding("upgrade", map, costOfUpgrades, new ArrayList<>(List.of(Farm.INSTANCE))));
         actionsOfTheGame.add(new Buy("buy", costOfItems));

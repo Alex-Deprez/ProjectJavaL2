@@ -337,4 +337,26 @@ public abstract class ConqueringPlayer {
         return this.ressourceNeededForExchange;
     }
 
+    public int nbFullIsland(GameMap map){
+        int nbFull = 0;
+        int nbPlaceTakenForIsland = 0;
+        for(String island : map.getIslands().keySet()) {
+            if(this.getConqueredIsland().get(island)!= null) {
+                for(Position pos : map.getIslands().get(island)){
+                    try {
+                        if (map.getBoard().getCellAt(pos).getBuilding() != null) {
+                            nbPlaceTakenForIsland += 1;
+                        }
+                    } catch (InvalidPositionException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+
+            }
+            nbFull += nbPlaceTakenForIsland == map.getIslands().get(island).size() ? 1 : 0 ;
+            nbPlaceTakenForIsland = 0;
+        }
+        return nbFull;
+    }
+
 }

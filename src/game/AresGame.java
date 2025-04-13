@@ -82,7 +82,7 @@ public class AresGame {
         costOfItems.addCost(Soldier.INSTANCE,new Cost(ADRequirements.ARMY.get()));
         //Actions
         List<Action> actionsOfTheGame = new ArrayList<>();
-        actionsOfTheGame.add(new Build("build", map, buildings));
+        actionsOfTheGame.add(new Build("build", map, buildings,false));
         actionsOfTheGame.add(new Exchange("echange", map, ResourcesInGame));
         actionsOfTheGame.add(new UpgradeBuilding("upgrade", map, costOfUpgrades, new ArrayList<>(List.of(Army.INSTANCE))));
         actionsOfTheGame.add(new AddSoldier("adding", map));
