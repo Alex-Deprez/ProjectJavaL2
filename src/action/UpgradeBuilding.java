@@ -63,8 +63,10 @@ public class UpgradeBuilding extends Action{
 
         }while(!this.upgradableBuildings.contains(this.map.getBoard().getCellAt(position).getBuilding()) && this.map.getBoard().getCellAt(position).getBuilding().getPlayer() != player);
 
+        player.destroy(map.getBoard().getCellAt(position).getBuilding().generiqueInstance(),position,map.getIslandName(position));
         this.map.getBoard().getCellAt(position).setBuilding(this.map.getBoard().getCellAt(position).getBuilding().upgrade());
         this.buildingCost.buyEntity(player,this.map.getBoard().getCellAt(position).getBuilding().generiqueInstance());
+        player.conquer(map.getBoard().getCellAt(position).getBuilding().generiqueInstance(),position,map.getIslandName(position));
         System.out.println("Vous avez maintenant : " + this.map.getBoard().getCellAt(position).getBuilding().getName());
     }
 
