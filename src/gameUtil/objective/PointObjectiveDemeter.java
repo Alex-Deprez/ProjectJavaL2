@@ -23,6 +23,7 @@ public class PointObjectiveDemeter implements Objective {
         if(player.getConqueredIsland().size()>2){
             currentPoints+=2;
         }
+        System.out.println(player.getName() + " currently have " + currentPoints + " points");
         return currentPoints >= targetPoints;
     }
 

@@ -16,7 +16,7 @@ public class AresRestriction implements Restriction {
     }
     @Override
     public boolean isPlacementAllowed(Board board, Position position, ConqueringPlayer player){
-        System.out.println(islandDetector.getIslands());
+        //System.out.println(islandDetector.getIslands());
         String targetIsland = islandDetector.getIslandName(position);
         if (targetIsland == null) {
             return false;

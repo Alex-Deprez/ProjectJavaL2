@@ -24,6 +24,7 @@ public class ConqueredCellObjective implements Objective{
             conqueredCells += player.getTerritory().get(building).size();
             
         }
+        System.out.println(player.getName() + "as conquered " + conqueredCells + " cells");
         return conqueredCells >= targetCells;
     }
 

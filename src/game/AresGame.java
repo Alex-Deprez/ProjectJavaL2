@@ -145,8 +145,8 @@ public class AresGame {
         // mise en place de l'objectif secret
         List<Objective> objectives = new ArrayList<>();
         objectives.add(new ConqueredCellObjective(10));
-        objectives.add(new IslandObjective(4));
-        objectives.add(new SoldierDeployObjective(20));
+        objectives.add(new IslandObjective(map.getIslands().size()/2));
+        objectives.add(new SoldierDeployObjective(100));
         Objective objective;
         RandomListChooser<Objective> randomListChooser = new RandomListChooser<>();
         for (AresPlayer player : listOfPlayers) {
