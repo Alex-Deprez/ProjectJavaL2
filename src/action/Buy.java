@@ -77,7 +77,6 @@ public class Buy extends Action {
      * Check if the player can at least buy one of the item based on his actual resources
      * @param player the player that will execute the action
      * @return boolean true if the conditions are fulfilled, false in the other case
-     * @throws Exception
      */
     public boolean canExecute(ConqueringPlayer player) {
         this.consumablesAvailable.clear();

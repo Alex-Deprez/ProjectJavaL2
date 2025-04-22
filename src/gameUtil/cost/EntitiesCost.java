@@ -104,7 +104,6 @@ public class EntitiesCost<T extends Entity> {
 
     /**
      * Returns a string representation of the cost for the specified entity.
-     * Format: <entity_name> => resource:qty resource:qty...
      * @param entity the entity whose cost is to be represented as a string
      * @return a formatted string of the entity's cost
      * @throws NonExistentEntityException if the entity does not exist in the cost table
