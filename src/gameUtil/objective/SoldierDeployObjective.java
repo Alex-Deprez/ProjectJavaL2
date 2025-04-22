@@ -11,10 +11,20 @@ import map.GameMap;
 public class SoldierDeployObjective implements Objective {
     private final int targetSoldiers;
 
+    /**
+     * construct the entity with a number of soldiers that need to be deployed
+     * @param targetSoldiers the number of soldiers that need to be deployed
+     */
     public SoldierDeployObjective(int targetSoldiers) {
         this.targetSoldiers = targetSoldiers;
     }
 
+    /**
+     * Will check if the player has deployed enough soldiers
+     * @param player the player we want to check the objective
+     * @param map the actual map of the game
+     * @return true if the condition is fulfilled false in the other case
+     */
     public boolean isCompleted(ConqueringPlayer player, GameMap map) {
         int currentSoldiers = 0;
         List<Position> territory = player.getTerritory().get(Army.INSTANCE);

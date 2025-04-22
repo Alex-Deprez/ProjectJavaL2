@@ -53,7 +53,6 @@ public abstract class Action {
 
     /**
      * Will execute the action randomly
-     * @param player the player that will execute the action
      * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
      */
     //public abstract void executeRandom(ConqueringPlayer player) throws Exception;

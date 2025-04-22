@@ -31,6 +31,12 @@ public class UpgradeBuilding extends Action{
         this.buildingCost = upgradeCost;
         this.upgradableBuildings = upgradableBuildings;
     }
+
+    /**
+     * Execute the upgrade building for the player, ask the coordinates of an upgradable building and ask for confirmation
+     * @param player the player that will execute the action
+     * @throws Exception
+     */
     public void execute(ConqueringPlayer player) throws Exception {
         Position position;
         List<Integer> options = Arrays.asList(1);
@@ -70,6 +76,12 @@ public class UpgradeBuilding extends Action{
         System.out.println("Vous avez maintenant : " + this.map.getBoard().getCellAt(position).getBuilding().getName());
     }
 
+    /**
+     * Check if the player have at least one upgradable building
+     * @param player the player that will execute the action
+     * @return boolean true if the conditions are fulfilled, false in the other case
+     * @throws Exception
+     */
     public boolean canExecute(ConqueringPlayer player) throws Exception {
         for (Building building : player.getTerritory().keySet()){
             if(this.upgradableBuildings.contains(building)){

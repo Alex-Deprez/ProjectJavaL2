@@ -24,8 +24,9 @@ public class GameMap {
 
 
     /**
-     * Constructs an IslandDetector with the specified bord.
-     * @param board the islands to detect
+     * Will construct the map and make the list of the islands
+     * @param x number of columns in our game
+     * @param y number of lines in our game
      */
     public GameMap(int x , int y ) {
         

@@ -75,8 +75,12 @@ public class Army extends Building {
             this.nbSoldiers = 0;
         }
     }
-    
-    // JAVADOC
+
+    /**
+     * Create a new instance of an army by asking the player the amount of soldiers he want to deploy on this new army
+     * @param player the player that will create a new army
+     * @return the new army created
+     */
     public Army newInstanceOf(ConqueringPlayer player) {
         ChooseAmountArmy chooseAmountArmy = new ChooseAmountArmy();
         int nbSoldiers;
@@ -98,6 +102,9 @@ public class Army extends Building {
         return new Army(player,this.getName(),this.getHarvestRate(),nbSoldiers);
     }
 
+    /**
+     * @return the instance of the entity
+     */
     public Army generiqueInstance() {
         return INSTANCE;
     }

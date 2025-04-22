@@ -44,7 +44,7 @@ public class ChoosePosition {
 	/**
 	 * Make the player choose a position
 	 * @param board the board we will use the given position on
-	 * @return the position choosed by the player
+	 * @return the position chose by the player
 	 */
 	public static Position choose(Board board) {
         
@@ -82,7 +82,14 @@ public class ChoosePosition {
         }
         return position;
     }
-	
+
+	/**
+	 * The condition that need to be fulfilled so the input is taken in consideration
+	 * @param board the board of the game
+	 * @param position the position given by the input
+	 * @return boolean true if the condition is fulfilled false in the other case
+	 * @throws InvalidPositionException the position is outside the grid
+	 */
 	protected static boolean condition(Board board, Position position) throws InvalidPositionException{
 		return !board.getCellAt(position).fieldIsEmpty();
 	}

@@ -31,11 +31,18 @@ public class Farm extends Building {
         super(player, name, harvestRate);
     }
 
-	// JAVADOC
+    /**
+     * Create a new instance of a Farm for the player
+     * @param player the player that will create this new instance
+     * @return the new instance of Farm of the player
+     */
     public Farm newInstanceOf(ConqueringPlayer player) {
         return new Farm(player);
     }
 
+    /**
+     * @return the instance of the entity
+     */
     public Farm generiqueInstance() {
         return INSTANCE;
     }

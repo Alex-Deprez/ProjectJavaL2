@@ -11,10 +11,22 @@ import static java.lang.System.exit;
 public class AresRestriction implements Restriction {
     private final GameMap islandDetector;
 
+    /**
+     * Create the entity AresRestriction
+     * @param islandDetector the islandDetector that can detect every islands
+     */
     public AresRestriction(GameMap islandDetector) {
         this.islandDetector = islandDetector;
     }
     @Override
+    /**
+     * Check if the player can place on a new island based on if the player have a harbor and at least two buildings
+     * on each conquered islands
+     * @param board the board of the game
+     * @param position the position where the player want to place
+     * @param the player that want to place
+     * @return boolean true if the condition are fulfilled
+     */
     public boolean isPlacementAllowed(Board board, Position position, ConqueringPlayer player){
         //System.out.println(islandDetector.getIslands());
         String targetIsland = islandDetector.getIslandName(position);

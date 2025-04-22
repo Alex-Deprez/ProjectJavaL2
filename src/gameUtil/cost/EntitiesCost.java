@@ -80,7 +80,13 @@ public class EntitiesCost<T extends Entity> {
         return !res.isEmpty();
     }
 
-
+    /**
+     * Make the player buy an entity
+     * @param player the player that will buy an entity
+     * @param entity the entity the player will buy
+     * @throws NonExistentEntityException the entity doesn't exist
+     * @throws NotEnougthItem the player doesn't have enough item to buy the entity
+     */
     public void buyEntity(ConqueringPlayer player,T entity) throws NonExistentEntityException, NotEnougthItem {
         
         if (this.tableCost.get(entity) == null){

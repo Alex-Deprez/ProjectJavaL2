@@ -26,13 +26,20 @@ public class DemeterPlayer extends ConqueringPlayer{
         this.ressourceNeededForExchange = 3;
     }
 
-
+    /**
+     * Will change the number of ressource needed for an exchange if the player have an harbor
+     */
     public void changeRessourceNeeded(){
         if (this.haveBuilding(Harbor.INSTANCE)){
             this.ressourceNeededForExchange = 2;
 
         }
     }
+
+    /**
+     * get the number of resource needed for an exchange
+     * @return int the amount of resources needed
+     */
     public int getRessourceNeededForExchange(){
         return this.ressourceNeededForExchange;
     }

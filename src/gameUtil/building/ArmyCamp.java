@@ -42,6 +42,9 @@ public class ArmyCamp extends Army {
         super(player, name, harvestRate, nbSoldiers);
     }
 
+    /**
+     * @return the instance of the entity
+     */
     public ArmyCamp generiqueInstance() {
         return INSTANCE;
     }

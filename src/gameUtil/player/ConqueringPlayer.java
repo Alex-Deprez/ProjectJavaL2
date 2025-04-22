@@ -337,6 +337,12 @@ public abstract class ConqueringPlayer {
         return this.ressourceNeededForExchange;
     }
 
+
+    /**
+     * Will check if the number of island is full of buildings of the player
+     * @param map
+     * @return the number of island full of buildings for a player
+     */
     public int nbFullIsland(GameMap map){
         int nbFull = 0;
         int nbPlaceTakenForIsland = 0;

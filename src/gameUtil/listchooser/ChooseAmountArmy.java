@@ -63,7 +63,12 @@ public class ChooseAmountArmy {
         return amount;
     }
 
-	public  int chooseRandom(ConqueringPlayer player) {
+	/**
+	 * Choose a random amount of soldiers
+	 * @param player the player that will add Soldiers
+	 * @return int the number of soldiers added
+	 */
+	public int chooseRandom(ConqueringPlayer player) {
         
 		int amount = (int)(Math.random() * player.getInventory().get(Soldier.INSTANCE)) + 1 ; 
 		return amount;

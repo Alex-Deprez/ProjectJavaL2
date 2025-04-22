@@ -29,6 +29,11 @@ public class HarborBuilder extends Builder {
         return getCost().isEnough(player.getInventory()) && hasValidBuildableTile(board) && canBePlaced(board);
     }
 
+    /**
+     * Check if the harbor can be placed (on the grid)
+     * @param board the board of the game
+     * @return boolean true if the conditions are fulfilled
+     */
     private boolean canBePlaced(Board board) {
         int x, y = -1;
         Position position;
@@ -47,6 +52,12 @@ public class HarborBuilder extends Builder {
         return canPlace;
     }
 
+    /**
+     * Check if the harbor can be placed (sea near the given position)
+     * @param board the board of the game
+     * @param position the given position
+     * @return boolean true if the conditions are fulfilled
+     */
     private boolean hasSeaAround(Board board ,Position position) {
         List<Position> neighbours;
         neighbours = board.getNeighbours(position);
@@ -61,6 +72,12 @@ public class HarborBuilder extends Builder {
         return false;
     }
     @Override
+    /**
+     * Check all condition of the harborBuilder
+     * @param board the board of the game
+     * @param position the given position
+     * @return boolean true if the conditions are fulfilled
+     */
     public boolean isValidPosition(Board board, Position position) {
         try{
             return board.getCellAt(position).fieldIsEmpty() && board.getCellAt(position).getBiome() != Sea.INSTANCE && hasSeaAround(board, position);

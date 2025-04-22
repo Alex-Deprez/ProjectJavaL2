@@ -19,12 +19,17 @@ public class AddSoldier extends Action{
      * Create an Action with a name
      *
      * @param name  the name of the Action
-     * @param map
+     * @param map the map of the game
      */
     public AddSoldier(String name, GameMap map) {
         super(name, map);
     }
 
+    /**
+     * Execute the addSoldier Action, will add a given number of soldier to a given army or armyCamp
+     * @param player the player that will execute the action
+     * @throws Exception
+     */
     public void execute(ConqueringPlayer player) throws Exception {
         Position position;
         List<Integer> options = Arrays.asList(1);
@@ -65,6 +70,11 @@ public class AddSoldier extends Action{
         System.out.println(this.map.getBoard().getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.map.getBoard().getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
     }
 
+    /**
+     * Will add a random amount of soldier to a random army or armyCamp
+     * @param player the player that will execute the action
+     * @throws Exception
+     */
     public void executeRandom(ConqueringPlayer player) throws Exception {
         Position position;
         List<Integer> options = Arrays.asList(1);
@@ -96,6 +106,12 @@ public class AddSoldier extends Action{
         System.out.println(this.map.getBoard().getCellAt(position).getBuilding().getName() + " a maintenant " +  ((Army) this.map.getBoard().getCellAt(position).getBuilding()).getNbSoldiers() + " soldats");
     }
 
+    /**
+     * Check if the player have at least one soldier in his inventory and if he got at least one army/ArmyCamp
+     * @param player the player that will execute the action
+     * @return boolean true if the conditions are fulfilled, false in the other case
+     * @throws Exception
+     */
     public boolean canExecute(ConqueringPlayer player) throws Exception {
         return player.getTerritory().containsKey(Army.INSTANCE) && player.getInventory().get(Soldier.INSTANCE) > 0;
     }

@@ -31,6 +31,9 @@ public class AgrHolding extends Farm {
         super(player, name, harvestRate);
     }
 
+    /**
+     * @return the instance of the entity
+     */
     public AgrHolding generiqueInstance() {
         return INSTANCE;
     }

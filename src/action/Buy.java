@@ -25,7 +25,7 @@ public class Buy extends Action {
     }
 
     /**
-     * Will buy a consumable  by a player
+     * Will execute the buy action for the player by providing him a list of things he can buy
      * @param player the player that will execute the action
      */
     public void execute(ConqueringPlayer player) {
@@ -48,7 +48,10 @@ public class Buy extends Action {
         player.addItem(wishedItem,1);
     }
 
-
+    /**
+     * Will execute the buy action for the player by providing him a list of things he can buy, the chosen item is random
+     * @param player the player that will execute the action
+     */
     public void executeRandom(ConqueringPlayer player) {
         RandomListChooser<Consumable> ChooseItem = new RandomListChooser<Consumable>();
         Consumable wishedItem = ChooseItem.choose("le consomable que vous voulez acheter",this.consumablesAvailable);
@@ -70,6 +73,12 @@ public class Buy extends Action {
         player.addItem(wishedItem,1);
     }
 
+    /**
+     * Check if the player can at least buy one of the item based on his actual resources
+     * @param player the player that will execute the action
+     * @return boolean true if the conditions are fulfilled, false in the other case
+     * @throws Exception
+     */
     public boolean canExecute(ConqueringPlayer player) {
         this.consumablesAvailable.clear();
         this.consumablesCost.getTableCost().forEach( (entity, cost) -> {

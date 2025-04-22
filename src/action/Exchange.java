@@ -19,14 +19,19 @@ public class Exchange extends Action {
     /**
      * Create the Exchange action
      * @param name the name of the action
-     * @param board the board on which we
+     * @param map the map of the game
+     * @param resources the list of all resources of the game
      */
     public Exchange(String name, GameMap map,List<Resource> resources) {
         super(name, map);
         this.resources = resources;
     }
 
-   
+    /**
+     * Execute the exchange action, asking the player which item he wants, and the one he's trading with
+     * @param player the player that will execute the action
+     * @throws Exception
+     */
     public void execute(ConqueringPlayer player ) throws Exception {
 
         InteractiveListChooser<Item> ChooseItem = new InteractiveListChooser<Item>();
@@ -62,6 +67,13 @@ public class Exchange extends Action {
         System.out.println(player.getName() + " à échangé " + player.getRessourceNeededForExchange() + " " + itemToExhange + " avec " + 1 + " " + wishedItem);
 
     }
+
+    /**
+     * Check if the player have the resources to exchange at least one resource
+     * @param player the player that will execute the action
+     * @return boolean true if the conditions are fulfilled, false in the other case
+     * @throws Exception
+     */
 
     public boolean canExecute(ConqueringPlayer player) throws Exception {
         player.changeRessourceNeeded();

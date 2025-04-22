@@ -96,9 +96,11 @@ public class ConsoleColor {
     public static final String CYAN_BG_BRIGHT   = "\u001B[106m";
     public static final String WHITE_BG_BRIGHT  = "\u001B[107m";
 
-
+    /**
+     * The colors applied to the different players for the game
+     */
     public static final String[] FOREGROUNDS = {
-        RED_BOLD,GREEN_BOLD,BLUE_BOLD,YELLOW_BOLD,
+        RED_BOLD,BLUE_BOLD,YELLOW_BOLD,
         PURPLE_BOLD,CYAN_BOLD,WHITE_BOLD ,BLACK_BOLD,
       };
     

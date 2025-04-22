@@ -49,7 +49,11 @@ public abstract class Building extends Entity{
      */
     public abstract Building upgrade();
 
-    // JAVADOC
+    /**
+     * Will create a new instance of the building for the player
+     * @param player the player that will create this new instance
+     * @return the new instance of the building
+     */
     public abstract Building newInstanceOf(ConqueringPlayer player);
 
     /**

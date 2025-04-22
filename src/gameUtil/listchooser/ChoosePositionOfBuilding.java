@@ -28,11 +28,23 @@ public class ChoosePositionOfBuilding extends ChoosePosition{
 	protected static void demande() {
 		System.out.println("Entrez les coordonnées (x, y) d'un batiment le bâtiment :");
 	}
-	
+
+	/**
+	 * Check if the biome is a sea or if the position fulfill the condition of ChoosePosition
+	 * @param board the board of the game
+	 * @param position the position given by the input
+	 * @return boolean true if the condition is fulfilled false in the other case
+	 * @throws InvalidPositionException the given position is outside the grid
+	 */
 	protected static boolean condition(Board board, Position position) throws InvalidPositionException{
 		return board.getCellAt(position).getBiome() == Sea.INSTANCE || board.getCellAt(position).fieldIsEmpty();
 	}
 
+	/**
+	 * Ask to give the coordinates of an occupied cell
+	 * @param board the board of the game
+	 * @return Position the position given as an input
+	 */
 	public static Position choose(Board board) {
         
         Position position = null;

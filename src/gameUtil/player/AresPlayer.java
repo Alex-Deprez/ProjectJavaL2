@@ -27,9 +27,15 @@ public class AresPlayer extends ConqueringPlayer{
         this.ressourceNeededForExchange = 3;
     }
 
+
     public void changeRessourceNeeded(){
         this.ressourceNeededForExchange = 3;
     }
+
+    /**
+     * get the number of resource needed for an exchange
+     * @return int the amount of resources needed
+     */
     public int getRessourceNeededForExchange(){
         return this.ressourceNeededForExchange;
     }

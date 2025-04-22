@@ -22,6 +22,11 @@ public class ChoosePositionField extends ChoosePosition{
 		System.out.println("La position choisie pour ce bâtiment doit être sur un biome terrestre et sur une position non occupée par un autre bâtiment");
 	}
 
+	/**
+	 * Ask to give the coordinates of a non-occupied cell
+	 * @param board the board of the game
+	 * @return Position the position given as an input
+	 */
 	public static Position choose(Board board) {
 
 		Position position = null;
@@ -63,7 +68,14 @@ public class ChoosePositionField extends ChoosePosition{
 	protected static void demande() {
 		System.out.println("Entrez les coordonnées (x, y) pour placer le bâtiment :");
 	}
-	
+
+	/**
+	 * Check if the biome is not a sea and if the position fulfill the condition of ChoosePosition
+	 * @param board the board of the game
+	 * @param position the position given by the input
+	 * @return boolean true if the condition is fulfilled false in the other case
+	 * @throws InvalidPositionException the given position is outside the grid
+	 */
 	protected static boolean condition(Board board, Position position) throws InvalidPositionException{
 		return board.getCellAt(position).getBiome() != Sea.INSTANCE && !ChoosePosition.condition(board, position);
 	}

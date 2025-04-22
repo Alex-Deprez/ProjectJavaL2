@@ -27,6 +27,9 @@ public class Harbor extends Building {
         return new Harbor(player);
     }
 
+    /**
+     * @return the instance of the entity
+     */
     public Harbor generiqueInstance() {
         return INSTANCE;
     }

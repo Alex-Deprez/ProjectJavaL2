@@ -21,11 +21,21 @@ import map.GameMap;
 import util.Position;
 
 public class Attack extends Action{
-    
+
+    /**
+     * Create an entity Action of Attack
+     * @param name the name of the action that will be displayed in the action chooser
+     * @param map the map of the game
+     */
     public Attack(String name, GameMap map) {
         super(name, map);
     }
 
+    /**
+     * Execute the Attack Action on a position in the neighbourhood of the attacking army chosen by the attacker
+     * @param player the player that will execute the action
+     * @throws Exception
+     */
     public void execute(ConqueringPlayer player) throws Exception {
         Position positionAttacked = null;
         Position position;
@@ -79,6 +89,12 @@ public class Attack extends Action{
         
     }
 
+    /**
+     * Check if the player have at least one army of another player in the neighbourhood
+     * @param player the player that will execute the action
+     * @return boolean true if the conditions are fulfilled, false in the other case
+     * @throws Exception
+     */
     public boolean canExecute(ConqueringPlayer player) throws Exception {
         List<Position> p = player.getTerritory().get(Army.INSTANCE);
         if(p!= null){
@@ -99,6 +115,13 @@ public class Attack extends Action{
         return false;
     }
 
+    /**
+     * Create a list of the buildings that can be attacked (army of another player)
+     * @param position the position of the attackers
+     * @param player the player that will attack
+     * @return the list of all position the player can attack
+     * @throws Exception
+     */
     private List<Position> attackedPosition(Position position, ConqueringPlayer player) throws Exception {
         List<Position> attacked = new ArrayList<Position>();
             for (Position neighbor : this.map.getBoard().getNeighbours(position)) {
@@ -114,6 +137,11 @@ public class Attack extends Action{
         return attacked;
     }
 
+    /**
+     * Give the amount of dice the player have for his attack/defense
+     * @param building the building from where the attack start
+     * @return the number of dice
+     */
     private int nbDes(Army building){
         int nbDes = 0;
         int  NbSoldier = building.getNbSoldiers();
@@ -139,6 +167,12 @@ public class Attack extends Action{
         return nbDes;
     }
 
+    /**
+     * Generate the score of the player with the given amount of dices
+     * @param building the building that attack/defend
+     * @param nbDes the number of dice of the building
+     * @return int the score
+     */
     private int scores(Army building,int nbDes){
         int score = 0;
         int scoreActu = 0;

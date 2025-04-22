@@ -19,6 +19,11 @@ public abstract class Builder {
     private final EntitiesCost<Building> entitiesCost;
     private final Restriction restriction;
 
+    /**
+     * Create a builder
+     * @param entitiesCost the cost of the buildings
+     * @param restriction the restriction of the game on placement
+     */
     public Builder(EntitiesCost<Building> entitiesCost, Restriction restriction) {
         this.entitiesCost = entitiesCost;
         this.restriction = restriction;
@@ -32,6 +37,11 @@ public abstract class Builder {
 
     public abstract Building createInstance(ConqueringPlayer player);
 
+    /**
+     * Execute the building placement
+     * @param player the player that build
+     * @param map the map of the game
+     */
     public void execute(ConqueringPlayer player, GameMap map) {
         Position position;
         boolean isAllowed;
@@ -58,6 +68,13 @@ public abstract class Builder {
         System.out.println(player.getName() + " a construit " + building.getName() + " en " + position);
 
     }
+
+    /**
+     * Will update the conquered territory list of the player
+     * @param map the map of the game
+     * @param position the position of the new building
+     * @param player the player that build
+     */
     public void updatePlayer(GameMap map, Position position, ConqueringPlayer player)  {
         try{
             player.conquer(map.getBoard().getCellAt(position).getBuilding().generiqueInstance(),position,map.getIslandName(position));
@@ -69,6 +86,12 @@ public abstract class Builder {
     }
     public abstract boolean canExecute(Board board, ConqueringPlayer player);
 
+    /**
+     * Check if the position is on an empty cell and the biome is not a sea
+     * @param board the board of the game
+     * @param position the position where we want to build
+     * @return boolean true if the conditions are fulfilled
+     */
     public boolean isValidPosition(Board board, Position position) {
         try{
         Cell cell = board.getCellAt(position);
@@ -78,6 +101,11 @@ public abstract class Builder {
         }
     }
 
+    /**
+     * Check if at least one cell can have a building
+     * @param board the board of the game
+     * @return boolean true if the conditions are fulfilled
+     */
     public boolean hasValidBuildableTile(Board board) {
         for (Cell[] row : board.getGrid()) {
             for (Cell cell : row) {
