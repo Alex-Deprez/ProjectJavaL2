@@ -51,10 +51,6 @@ public abstract class Action {
      */
     public abstract boolean canExecute(ConqueringPlayer player) throws Exception;
 
-    /**
-     * Will execute the action randomly
-     * @throws Exception based on what the Action is about (action with consequences on the board can give an InvalidPositionException)
-     */
     //public abstract void executeRandom(ConqueringPlayer player) throws Exception;
 
     public String toString() {
