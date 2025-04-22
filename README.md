@@ -11,6 +11,9 @@
 
 [Le sujet 2025](https://www.fil.univ-lille.fr/~varre/portail/l2s4-projet/sujet2025.pdf)
 
+# Information Importante
+Pour lancer le jeu, se réferer aux commandes de la section Livrable 4 [ici](#livrable-4)
+
 # Livrables
 
 Les paragraphes concernant les livrables doivent être rempli avant la date de rendu du livrable. A chaque fois on décrira l'état du projet par rapport aux objectifs du livrable. Il est attendu un texte de plusieurs lignes qui explique la modélisation choisie, et/ou les algorithmes choisis et/ou les modifications apportées à la modélisation du livrable précédent.
@@ -103,6 +106,16 @@ Passer une liste d'action pour chaque joueur et proposer seulement celles pouvan
 ### Atteinte des objectifs
 
 ### Difficultés restant à résoudre
+
+#### COMMANDES 
+- Création des deux .jar : ```make```
+- Création de ares.jar : ```make ares.jar```
+- Création de demeter.jar :  ```make demeter.jar```
+- générer la javadoc : ```make doc```
+- nettoyer les .class : ```make clean```
+- compil et execution des tests : ``` make test```
+- ```make cls```
+
 
 # Journal de bord
 
