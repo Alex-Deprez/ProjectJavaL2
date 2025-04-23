@@ -7,10 +7,10 @@ import util.Position;
 public class DemeterRestriction implements Restriction {
 
     public DemeterRestriction() {}
-    @Override
     /**
      * Demeter got no restriction
      */
+    @Override
     public boolean isPlacementAllowed(Board board, Position position, ConqueringPlayer player) {
         return true;
     }

@@ -2,7 +2,7 @@ package action.builder;
 
 import gameUtil.biome.Forest;
 import gameUtil.biome.Sea;
-import gameUtil.building.AgrHolding;
+import gameUtil.building.Farm;
 import gameUtil.building.Building;
 import gameUtil.cost.Cost;
 import gameUtil.cost.EntitiesCost;
@@ -21,9 +21,9 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class AgrHoldingBuilderTest {
+public class FarmBuilderTest {
 
-    private AgrHoldingBuilder agrHoldingBuilder;
+    private FarmBuilder FarmBuilder;
     private AresPlayer aresPlayer;
     private Board board;
 
@@ -37,17 +37,17 @@ public class AgrHoldingBuilderTest {
         aresPlayer.addItem(Wheat.INSTANCE, 5);
 
         EntitiesCost<Building> entitiesCost = new EntitiesCost<>();
-        Cost agrHoldingCost = new Cost(Map.of(Wood.INSTANCE, 2, Wheat.INSTANCE, 2));
-        entitiesCost.addCost(AgrHolding.INSTANCE, agrHoldingCost);
+        Cost FarmCost = new Cost(Map.of(Wood.INSTANCE, 2, Wheat.INSTANCE, 2));
+        entitiesCost.addCost(Farm.INSTANCE, FarmCost);
 
-        agrHoldingBuilder = new AgrHoldingBuilder(entitiesCost, null); // pas de restriction
+        FarmBuilder = new FarmBuilder(entitiesCost, null); // pas de restriction
     }
 
     @Test
     public void testCanExecute() {
-        assertTrue(agrHoldingBuilder.canExecute(board, aresPlayer), "Le joueur devrait pouvoir construire une exploitation agricole avec les ressources requises");
+        assertTrue(FarmBuilder.canExecute(board, aresPlayer), "Le joueur devrait pouvoir construire une exploitation agricole avec les ressources requises");
         aresPlayer.removeItem(Wood.INSTANCE, 5);
-        assertFalse(agrHoldingBuilder.canExecute(board, aresPlayer), "Le joueur ne devrait pas pouvoir construire sans ressources");
+        assertFalse(FarmBuilder.canExecute(board, aresPlayer), "Le joueur ne devrait pas pouvoir construire sans ressources");
     }
 
     @Test
@@ -57,13 +57,13 @@ public class AgrHoldingBuilderTest {
         Position pos2 = new Position(0, 1);
         smallBoard.putCellAt(pos1, new Cell(Sea.INSTANCE));
         smallBoard.putCellAt(pos2, new Cell(Forest.INSTANCE));
-        assertFalse(agrHoldingBuilder.isValidPosition(smallBoard, pos1), "Impossible de construire sur la mer");
-        assertTrue(agrHoldingBuilder.isValidPosition(smallBoard, pos2), "Devrait pouvoir construire sur une forêt vide");
+        assertFalse(FarmBuilder.isValidPosition(smallBoard, pos1), "Impossible de construire sur la mer");
+        assertTrue(FarmBuilder.isValidPosition(smallBoard, pos2), "Devrait pouvoir construire sur une forêt vide");
     }
 
     @Test
     public void testHasValidBuildableTile() throws InvalidPositionException {
-        assertTrue(agrHoldingBuilder.hasValidBuildableTile(board));
+        assertTrue(FarmBuilder.hasValidBuildableTile(board));
         Board seaBoard = new Board(3, 3);
         Cell seaCell = new Cell(Sea.INSTANCE);
         for (int i = 0; i < seaBoard.getXAxis(); i++) {
@@ -71,20 +71,20 @@ public class AgrHoldingBuilderTest {
                 seaBoard.putCellAt(new Position(i, j), seaCell);
             }
         }
-        assertFalse(agrHoldingBuilder.hasValidBuildableTile(seaBoard), "Toutes les cases sont de la mer donc aucune construction possible");
+        assertFalse(FarmBuilder.hasValidBuildableTile(seaBoard), "Toutes les cases sont de la mer donc aucune construction possible");
     }
 
     @Test
     public void testReferenceEntity() {
-        Building building = agrHoldingBuilder.referenceEntity();
+        Building building = FarmBuilder.referenceEntity();
         assertNotNull(building);
-        assertInstanceOf(AgrHolding.class, building, "L'entité de référence devrait être une AgrHolding");
+        assertInstanceOf(Farm.class, building, "L'entité de référence devrait être une Farm");
     }
 
     @Test
     public void testCreateInstance() {
-        Building building = agrHoldingBuilder.createInstance(aresPlayer);
+        Building building = FarmBuilder.createInstance(aresPlayer);
         assertNotNull(building);
-        assertEquals(AgrHolding.class, building.getClass());
+        assertEquals(Farm.class, building.getClass());
     }
 }
