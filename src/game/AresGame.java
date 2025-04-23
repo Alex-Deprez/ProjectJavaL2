@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+
 public class AresGame {
 
     private static final int MIN_X = 10;
@@ -158,7 +159,7 @@ public class AresGame {
 
         //Chooser
         InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
-        AresPlayer isPlaying = listOfPlayers.getLast();
+        AresPlayer isPlaying = listOfPlayers.get(listOfPlayers.size() - 1);
 
         while (!isPlaying.isWinner(map)) {
             

@@ -55,7 +55,7 @@ public abstract class Building extends Entity{
      * @return the new instance of the building
      */
     public abstract Building newInstanceOf(ConqueringPlayer player);
-
+    
     /**
      * Returns a string representation of the building.
      * @return a string describing the building, its owner, and its harvest rate
@@ -75,9 +75,9 @@ public abstract class Building extends Entity{
      * @param obj the object to compare with
      * @return true if the object is a building with the same name and player, false otherwise
      */
-    public boolean equals(Object obj) {
-        if (obj instanceof Building building) {
-            return this.getName().equals(building.getName());
+    public boolean equals(Building obj) {
+        if (obj instanceof Building) {
+            return this.getName().equals(obj.getName());
         }
         return false;
     }

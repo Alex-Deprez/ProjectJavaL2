@@ -160,7 +160,7 @@ public class DemeterMain {
 
         //Chooser
         InteractiveListChooser<Action> chooseAction = new InteractiveListChooser<Action>();
-        DemeterPlayer isPlaying = listOfPlayers.getLast();
+        DemeterPlayer isPlaying = listOfPlayers.get(listOfPlayers.size() -1);
 
         while (!isPlaying.isWinner(map)) {
             
