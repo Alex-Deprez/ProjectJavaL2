@@ -126,8 +126,9 @@ Pour chaque semaine on y trouvera :
 - la liste des objectifs à réaliser d'ici à la prochaine séance encadrée
 
 ## UML
-[LucidChart : UML Diagram](https://lucid.app/lucidchart/36c2de95-641b-4f96-a240-348c1bc9b026/edit?view_items=EY8HoqgV.m3v&invitationId=inv_259f2f97-9eee-4309-bf2f-817356e93e57)
 
+[LucidChart : UML Diagram Rendu final partie 1](https://lucid.app/lucidchart/36c2de95-641b-4f96-a240-348c1bc9b026/edit?view_items=EY8HoqgV.m3v&invitationId=inv_259f2f97-9eee-4309-bf2f-817356e93e57)
+[LucidChart : UML Diagram Rendu final partie 2](https://lucid.app/lucidchart/2c6e39c6-91dc-402b-bd05-f60687a0bcb6/edit?viewport_loc=-351%2C-201%2C2333%2C1147%2C0_0&invitationId=inv_3149e9e1-2d53-4e49-ac8c-acca895ea77e)
 ## Semaine 1 
 
 ### Ce qui a été réalisé
